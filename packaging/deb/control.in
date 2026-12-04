@@ -1,0 +1,16 @@
+Package: tirail
+Version: @VERSION@
+Architecture: @ARCH@
+Maintainer: Taxis Instruments <franzhefekranz@users.noreply.github.com>
+Section: misc
+Priority: optional
+Depends: python3 (>= 3.10)
+Recommends: python3-pyqt6, python3-pyqt6.qtwebsockets, python3-gpiozero, can-utils, i2c-tools
+Installed-Size: @SIZE@
+Homepage: https://github.com/franzhefekranz/tirail
+Description: Märklin-Modellbahnsteuerung mit Raspberry Pi und Gleisbox 60116
+ TiRail steuert eine Märklin-Anlage über die Gleisbox 60116 am CAN-Bus,
+ stellt Weichen mit Servos (PCA9685), schaltet Signale und Relais
+ (MCP23017, PCF8574, GPIO) und liest Gleisbesetztmelder und Reedkontakte.
+ Bedienung im Browser (Port 8080) und mit der Qt-Oberfläche; can2lan
+ für Rocrail, JMRI und die Märklin-App ist eingebaut.

@@ -159,4 +159,7 @@ def make_bus(cfg: dict) -> BaseBus:
     iface = cfg.get("interface", "can0")
     if iface == "sim":
         return SimBus()
+    if not hasattr(socket, "AF_CAN"):
+        log.warning("SocketCAN gibt es nur unter Linux – CAN läuft im Simulationsmodus")
+        return SimBus()
     return SocketCanBus(iface)

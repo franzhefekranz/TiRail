@@ -3,10 +3,12 @@
 """PyQt6-Oberfläche: Fahrpult, Gleisbild-Stellpult und Verwaltung."""
 from __future__ import annotations
 
+import os
 import sys
+from pathlib import Path
 
 from PyQt6.QtCore import QSettings, Qt, QTimer
-from PyQt6.QtGui import QAction, QKeySequence, QShortcut
+from PyQt6.QtGui import QAction, QIcon, QKeySequence, QShortcut
 from PyQt6.QtWidgets import (QApplication, QComboBox, QDockWidget, QGridLayout, QGroupBox,
                              QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMessageBox,
                              QPushButton, QScrollArea, QSizePolicy, QSlider, QToolBar,
@@ -414,8 +416,14 @@ def main():
     app.setApplicationName(APP)
     app.setOrganizationName("Taxis Instruments")
     app.setStyleSheet(STYLE)
+    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+    icon = base / "assets" / "tirail.png"
+    if icon.exists():
+        app.setWindowIcon(QIcon(str(icon)))
     w = MainWindow()
     w.show()
+    if os.environ.get("TIRAIL_SELFTEST"):      # Build-Test: Fenster öffnen und gleich beenden
+        QTimer.singleShot(2000, app.quit)
     sys.exit(app.exec())
 
 

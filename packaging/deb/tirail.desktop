@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=TiRail
+GenericName=Modellbahnsteuerung
+Comment=Märklin-Anlage mit Gleisbox, Servos und Meldern steuern
+Exec=tirail
+Icon=tirail
+Terminal=false
+Categories=Utility;Electronics;
+Keywords=Märklin;Modellbahn;Gleisbox;Rocrail;

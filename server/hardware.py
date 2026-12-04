@@ -15,7 +15,6 @@ Eingänge (Melder) genauso, MCP23017/PCF8574/GPIO können beides.
 from __future__ import annotations
 
 import asyncio
-import fcntl
 import logging
 import os
 import time
@@ -32,6 +31,7 @@ class I2CDevice:
     def __init__(self, bus: int, address: int):
         self.bus = bus
         self.address = address
+        import fcntl  # nur unter Linux vorhanden
         self.fd = os.open(f"/dev/i2c-{bus}", os.O_RDWR)
         fcntl.ioctl(self.fd, I2C_SLAVE, address)
 

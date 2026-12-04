@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ]; then
+  if ! getent passwd tirail >/dev/null; then
+    adduser --system --group --home /var/lib/tirail --no-create-home tirail >/dev/null
+  fi
+  for g in i2c gpio spi dialout; do
+    if getent group "$g" >/dev/null; then adduser tirail "$g" >/dev/null 2>&1 || true; fi
+  done
+  mkdir -p /etc/tirail /var/lib/tirail
+  if [ ! -e /etc/tirail/config.json ]; then
+    sed 's|"data_dir": "data"|"data_dir": "/var/lib/tirail"|' /usr/lib/tirail/config.example.json > /etc/tirail/config.json
+  fi
+  chown -R tirail:tirail /etc/tirail /var/lib/tirail
+  if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    if systemctl is-enabled --quiet tirail.service 2>/dev/null; then
+      systemctl restart tirail.service || true
+    fi
+  fi
+  cat <<MSG
+
+TiRail ist installiert.
+  Konfiguration:     /etc/tirail/config.json
+  Testen ohne HW:    tirail-server --sim --config /tmp/tirail.json
+  Dienst auf dem Pi: sudo systemctl enable --now tirail-can0 tirail
+  Oberfläche:        http://<rechner>:8080/  oder Programm "TiRail"
+
+MSG
+fi
+exit 0

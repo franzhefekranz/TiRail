@@ -1,0 +1,8 @@
+#!/bin/sh
+# TiRail-Server starten (Gleisbox, Servos, Melder, can2lan, Weboberfläche)
+export PYTHONPATH=/usr/lib/tirail${PYTHONPATH:+:$PYTHONPATH}
+CONFIG="${TIRAIL_CONFIG:-/etc/tirail/config.json}"
+case " $* " in
+  *" --config "*) exec /usr/bin/python3 -m server "$@" ;;
+  *)              exec /usr/bin/python3 -m server --config "$CONFIG" "$@" ;;
+esac

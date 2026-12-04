@@ -1,0 +1,9 @@
+#!/bin/sh
+# TiRail Qt-Oberfläche starten
+export PYTHONPATH=/usr/lib/tirail${PYTHONPATH:+:$PYTHONPATH}
+if ! /usr/bin/python3 -c "import PyQt6.QtWebSockets" 2>/dev/null; then
+  echo "TiRail braucht PyQt6 mit QtWebSockets:" >&2
+  echo "  sudo apt install python3-pyqt6 python3-pyqt6.qtwebsockets" >&2
+  exit 1
+fi
+exec /usr/bin/python3 -m client "$@"

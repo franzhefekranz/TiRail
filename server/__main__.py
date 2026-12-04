@@ -8,6 +8,7 @@ import asyncio
 import json
 import logging
 import shutil
+import sys
 from pathlib import Path
 
 from .can2lan import Can2Lan
@@ -15,8 +16,12 @@ from .canbus import CanHub, SimBus, make_bus
 from .controller import Controller
 from .hardware import Hardware
 from .webserver import WebServer
+from . import __version__
 
-ROOT = Path(__file__).resolve().parent.parent
+# Programmdateien (bei der Windows-EXE im entpackten Temp-Ordner)
+ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+# Konfiguration: neben der EXE bzw. im Projektordner
+CONF_DIR = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else ROOT
 
 
 async def main_async(cfg_path: Path, sim: bool):
@@ -38,16 +43,18 @@ async def main_async(cfg_path: Path, sim: bool):
 
 def main():
     ap = argparse.ArgumentParser(description="TiRail-Server (Märklin Gleisbox + Pi-Hardware)")
-    ap.add_argument("--config", default=str(ROOT / "config.json"))
+    ap.add_argument("--config", default=str(CONF_DIR / "config.json"))
     ap.add_argument("--sim", action="store_true", help="ohne Gleisbox und ohne Hardware testen")
     ap.add_argument("-v", "--verbose", action="store_true")
+    ap.add_argument("--version", action="version", version=f"TiRail {__version__}")
     a = ap.parse_args()
     logging.basicConfig(level=logging.DEBUG if a.verbose else logging.INFO,
                         format="%(asctime)s %(levelname)-7s %(name)s: %(message)s")
     cfg_path = Path(a.config)
     if not cfg_path.exists():
+        cfg_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / "config.example.json", cfg_path)
-        logging.info("config.json aus config.example.json angelegt")
+        logging.info("%s aus config.example.json angelegt", cfg_path)
     try:
         asyncio.run(main_async(cfg_path, a.sim))
     except KeyboardInterrupt:

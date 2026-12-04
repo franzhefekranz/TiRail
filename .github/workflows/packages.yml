@@ -1,0 +1,117 @@
+# TiRail – Pakete bauen
+#  - .deb für arm64 (Raspberry Pi OS 64 Bit) und amd64 (PC)
+#  - portable Windows-Version (ZIP mit TiRail.exe und TiRail-Server.exe)
+#  - Dokumentation als PDF
+# Auslöser: Tag "v*" (dann zusätzlich GitHub-Release mit allen Dateien) oder von Hand.
+name: Pakete bauen
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deb:
+    name: Debian-Pakete + PDF
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Werkzeuge installieren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc fonts-dejavu-core
+
+      - name: Tests
+        run: python3 -m unittest discover tests
+
+      - name: Debian-Pakete bauen
+        run: tools/build_deb.sh
+
+      - name: Paket prüfen (amd64 installieren und Server starten)
+        run: |
+          sudo apt-get install -y --no-install-recommends ./dist/tirail_*_amd64.deb
+          tirail-server --version
+          tirail-server --sim --config "$RUNNER_TEMP/test.json" &
+          sleep 4
+          curl -sf http://127.0.0.1:8080/api/state | head -c 200; echo
+          kill %1
+
+      - name: Dokumentation als PDF
+        run: |
+          VERSION="$(ls dist/*_amd64.deb | sed -E 's/.*tirail_(.*)_amd64\.deb/\1/')"
+          tools/build_docs_pdf.sh "dist/TiRail-Dokumentation-${VERSION}.pdf"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tirail-linux
+          path: |
+            dist/*.deb
+            dist/*.pdf
+
+  windows:
+    name: Windows portabel
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: PyInstaller und PyQt6 installieren
+        run: pip install pyinstaller PyQt6
+
+      - name: EXE bauen
+        run: python packaging/windows/build_windows.py
+
+      - name: Server-EXE prüfen
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist\TiRail-windows\TiRail-Server.exe" `
+               -ArgumentList "--sim","--config","$env:RUNNER_TEMP\test.json" -PassThru
+          Start-Sleep -Seconds 10
+          $r = Invoke-WebRequest -Uri "http://127.0.0.1:8080/api/state" -UseBasicParsing
+          $r.Content.Substring(0, 150)
+          Stop-Process -Id $p.Id -Force
+
+      - name: Qt-EXE prüfen (startet ohne Fenster und beendet sich)
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = "offscreen"
+          $env:TIRAIL_SELFTEST = "1"
+          $p = Start-Process -FilePath "dist\TiRail-windows\TiRail.exe" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "TiRail.exe Exit-Code $($p.ExitCode)" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tirail-windows
+          path: dist/TiRail-*-windows-x64.zip
+
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [deb, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+
+      - name: Release anlegen und Dateien anhängen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la out
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+                 --title "TiRail $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --clobber
