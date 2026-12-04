@@ -46,7 +46,26 @@ Die ausführliche Anleitung mit Hardware-Aufbau steht in [docs/anleitung.md](doc
 | MCP23017 | I2C | 0x20–0x27 |
 | PCF8574-Relaiskarte | I2C | 0x20–0x27 (PCF8574A: 0x38–0x3F). Die Adresse darf nicht mit dem MCP23017 kollidieren. `"invert": true` |
 
-## Installation auf dem Pi
+## Pakete
+
+Fertige Pakete gibt es unter **Releases**. Gebaut werden sie vom Workflow „Pakete bauen“ bei jedem Tag `v*`:
+
+| Datei | Für |
+| --- | --- |
+| `tirail_<Version>_arm64.deb` | Raspberry Pi OS 64 Bit (Server + Qt-Oberfläche) |
+| `tirail_<Version>_amd64.deb` | Linux-PC (Debian/Ubuntu) |
+| `TiRail-<Version>-windows-x64.zip` | Windows, portabel: `TiRail.exe` und `TiRail-Server.exe` (Simulation) |
+| `TiRail-Dokumentation-<Version>.pdf` | Anleitung mit Schaltplänen |
+
+```bash
+sudo apt install ./tirail_0.2.0_arm64.deb
+sudo nano /etc/tirail/config.json
+sudo systemctl enable --now tirail-can0 tirail
+```
+
+Selbst bauen: `tools/build_deb.sh` bzw. `python packaging/windows/build_windows.py` (unter Windows, mit `pip install pyinstaller PyQt6`).
+
+## Installation auf dem Pi (aus dem Repository)
 
 1. **CAN und I2C aktivieren.** In `/boot/firmware/config.txt` eintragen:
    ```

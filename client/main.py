@@ -423,8 +423,32 @@ def main():
     w = MainWindow()
     w.show()
     if os.environ.get("TIRAIL_SELFTEST"):      # Build-Test: Fenster öffnen und gleich beenden
-        QTimer.singleShot(2000, app.quit)
+        QTimer.singleShot(2500, lambda: _selftest(app, w))
     sys.exit(app.exec())
+
+
+def _selftest(app: QApplication, w: "MainWindow"):
+    """Wird von den Build-Workflows benutzt. Mit TIRAIL_SELFTEST=connect muss ein Server
+    erreichbar sein; dann werden zusätzlich alle Dialoge und der Gleisbild-Editor geöffnet."""
+    mode = os.environ.get("TIRAIL_SELFTEST")
+    if mode == "connect":
+        if not w.api.is_connected or not w.api.locos:
+            print("SELFTEST: keine Verbindung zum Server", file=sys.stderr)
+            app.exit(2)
+            return
+        for kind in ("locos", "turnouts", "signals", "switches", "sensors"):
+            d = ItemsDialog(w.api, kind, w)
+            d.show()
+            d.close()
+        w.panel.btnEdit.setChecked(True)
+        w.panel.view.selected = (5, 3)
+        w.panel._show_props()
+        w.panel.dirty = False
+        w.panel.btnEdit.setChecked(False)
+        lid = next(iter(w.api.locos))
+        w.api.send({"cmd": "loco_speed", "id": lid, "speed": 300})
+        print(f"SELFTEST: ok ({len(w.api.locos)} Loks, {len(w.api.layout.get('tiles', []))} Kacheln)")
+    app.exit(0)
 
 
 if __name__ == "__main__":

@@ -211,23 +211,26 @@ def pi_header(s: Sheet, x, y, pins, w=150):
 
 
 def can_gleisbox():
-    s = Sheet(760, 360, "CAN-Verbindung zwischen Pi und Gleisbox 60116",
-              "Drei Adern genügen. Die Versorgung der MS2-Buchse bleibt frei.")
+    s = Sheet(760, 400, "CAN-Verbindung zwischen Pi und Gleisbox 60116",
+              "Drei Adern: CAN-H und CAN-L verdrillt, dazu GND. Pin 1 (Versorgung der MS2) bleibt frei.")
     hat = s.ic(40, 80, 190, "RS485/CAN-HAT", sub="MCP2515, auf dem Pi",
-               right=["CAN-H", "CAN-L", "GND", ""])
-    s.text(135, 182, "Jumper 120 Ω: EIN", size=11, color=ACCENT, anchor="middle")
-    gb = s.ic(440, 80, 180, "Gleisbox 60116", sub="MS2-Buchse",
-              left=["CAN-H", "CAN-L", "GND", "Versorgung MS2"],
+               right=["CAN-H (H)", "CAN-L (L)", "GND", ""])
+    s.text(135, 186, "Jumper 120 Ω: EIN", size=11, color=ACCENT, anchor="middle")
+    gb = s.ic(440, 80, 180, "Gleisbox 60116", sub="10-pol. Mini-DIN (MS2)",
+              left=["Pin 4  CAN-H", "Pin 6  CAN-L", "Pin 2  GND", "Pin 1  +18 V"],
               right=["Gleis rot (B)", "Gleis braun (0)", "", ""])
-    for k in ("CAN-H", "CAN-L", "GND"):
-        (x1, y1), (x2, y2) = hat[k], gb[k]
-        s.wire((x1, y1), (x2, y2))
-    s.text(350, hat["CAN-H"][1] - 6, "verdrillt, max. einige Meter", size=10.5, color=MUTED, anchor="middle")
-    vx, vy = gb["Versorgung MS2"]
+    pairs = (("CAN-H (H)", "Pin 4  CAN-H"), ("CAN-L (L)", "Pin 6  CAN-L"), ("GND", "Pin 2  GND"))
+    for a, b in pairs:
+        s.wire(hat[a], gb[b])
+    # Verdrillung andeuten
+    y1, y2 = hat["CAN-H (H)"][1], hat["CAN-L (L)"][1]
+    for x in range(282, 380, 24):
+        s.add(f'<path d="M{x},{y1} C{x+6},{y1} {x+6},{y2} {x+12},{y2}" fill="none" stroke="{MUTED}" stroke-width="0.8"/>')
+    s.text(335, y1 - 8, "verdrilltes Paar", size=10.5, color=MUTED, anchor="middle")
+    vx, vy = gb["Pin 1  +18 V"]
     s.wire((vx, vy), (vx - 40, vy), dash="4 3", color=RED)
     s.add(f'<path d="M{vx-48},{vy-8}l16,16M{vx-48},{vy+8}l16,-16" stroke="{RED}" stroke-width="2"/>')
     s.warn(262, vy + 4, "nicht anschließen")
-    # Gleis
     rx, ry = gb["Gleis rot (B)"]
     bx, by = gb["Gleis braun (0)"]
     s.wire((rx, ry), (rx + 20, ry), color=RED)
@@ -236,12 +239,16 @@ def can_gleisbox():
     s.text(bx + 26, by + 4, "→ Schienen", size=11, color=BROWN)
     s.rect(440, 250, 180, 46)
     s.text(530, 270, "Märklin-Schaltnetzteil", size=12, anchor="middle", weight="600")
-    s.text(530, 287, "an die Gleisbox", size=10.5, color=MUTED, anchor="middle")
+    s.text(530, 287, "an die rechte Buchse", size=10.5, color=MUTED, anchor="middle")
     s.wire((530, 250), (530, 214))
-    s.note(40, 260, ["Prüfen: candump can0 zeigt alle 10 s",
-                     "Ping und Antwort der Gleisbox.",
-                     "Pinbelegung der Buchse vorher messen",
-                     "(Stummiforum: „Gleisbox als Zentrale“)."])
+    s.note(40, 250, ["Stecker: MS2-Ersatzkabel (Märklin E146781)",
+                     "oder 10-poliger Mini-DIN-Stecker.",
+                     "Pin 1 unten links, Pin 2 in der Mitte",
+                     "(unten = runde Seite ohne Abflachung).",
+                     "Vor dem Anschließen mit dem Multimeter",
+                     "prüfen: Pin 1 gegen Pin 2 ≈ 18 V."])
+    s.note(440, 330, ["Prüfen nach dem Start von TiRail:",
+                      "candump can0 zeigt alle 10 s Ping und Antwort."])
     s.save("sch_can_gleisbox.svg")
 
 

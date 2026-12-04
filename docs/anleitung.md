@@ -38,9 +38,11 @@ Für eine kleine Anlage reichen ein Pi mit CAN-HAT, die Gleisbox und je ein Baus
 | Reedkontakte + kleine Neodym-Magnete | Kontaktmelder, Blöcke | Reed zwischen die Schwellen, Magnet unter Lok oder Wagen |
 | ULN2803 (optional) | LED-Streifen, 12-V-Lampen | 8 Darlington-Ausgänge, schaltet gegen GND |
 
-# Raspberry Pi vorbereiten
+# Raspberry Pi vorbereiten und TiRail installieren
 
-CAN und I2C werden in der Boot-Konfiguration eingeschaltet. Danach läuft TiRail als Dienst und startet mit dem Pi.
+CAN und I2C werden in der Boot-Konfiguration eingeschaltet. Danach installierst du TiRail aus dem Paket oder aus dem Git-Repository.
+
+**CAN und I2C einschalten**
 
 1. In `/boot/firmware/config.txt` eintragen und neu starten:
 
@@ -53,39 +55,104 @@ CAN und I2C werden in der Boot-Konfiguration eingeschaltet. Danach läuft TiRail
 2. Prüfen, ob alles da ist:
     - `ip link show can0` muss das Interface zeigen.
     - `i2cdetect -y 1` (Paket `i2c-tools`) muss die Adressen deiner Boards zeigen, z. B. 20, 27, 40.
-3. Programm holen und Konfiguration anlegen:
 
-    ```bash
-    git clone https://github.com/franzhefekranz/tirail ~/tirail
-    cd ~/tirail
-    cp config.example.json config.json
-    ```
+**Variante A: Debian-Paket (empfohlen)**
 
-4. Erst ohne Hardware testen: `python3 -m server --sim -v` starten und im Browser `http://<pi>:8080/` öffnen.
-5. Als Dienst einrichten:
+Unter „Releases“ im Repository liegen fertige Pakete: `tirail_<Version>_arm64.deb` für Raspberry Pi OS 64 Bit und `tirail_<Version>_amd64.deb` für einen Linux-PC. TiRail ist reines Python, der Inhalt beider Pakete ist gleich.
 
-    ```bash
-    sudo usermod -aG i2c,gpio $USER
-    sudo cp systemd/can0-up.service systemd/tirail.service /etc/systemd/system/
-    sudo systemctl daemon-reload
-    sudo systemctl enable --now can0-up tirail
-    journalctl -u tirail -f
-    ```
+```bash
+sudo apt install ./tirail_0.2.0_arm64.deb
+sudo nano /etc/tirail/config.json          # Boards, Loks, Weichen … eintragen
+sudo systemctl enable --now tirail-can0 tirail
+```
+
+| Was | Wo |
+| --- | --- |
+| Programm | `/usr/lib/tirail` |
+| Konfiguration | `/etc/tirail/config.json` (wird bei der Installation angelegt) |
+| Zustand, Gleisbild | `/var/lib/tirail` |
+| Dienste | `tirail.service` (Server), `tirail-can0.service` (CAN mit 250 kbit/s) |
+| Befehle | `tirail-server` (Server), `tirail` (Qt-Oberfläche, auch im Startmenü) |
+
+Das Paket legt den Systembenutzer `tirail` an und trägt ihn in die Gruppen `i2c`, `gpio` und `spi` ein, soweit es sie gibt. Die Qt-Oberfläche braucht die Pakete `python3-pyqt6` und `python3-pyqt6.qtwebsockets`; `apt` installiert sie als Empfehlung mit.
+
+**Variante B: aus dem Git-Repository**
+
+```bash
+git clone https://github.com/franzhefekranz/tirail ~/tirail
+cd ~/tirail
+cp config.example.json config.json
+python3 -m server --sim -v                 # erst ohne Hardware testen
+```
+
+Als Dienst einrichten:
+
+```bash
+sudo usermod -aG i2c,gpio $USER
+sudo cp systemd/can0-up.service systemd/tirail.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now can0-up tirail
+journalctl -u tirail -f
+```
 
 In `tirail.service` Benutzer und Pfad anpassen, wenn sie nicht `pi` bzw. `/home/pi/tirail` sind.
+
+**Windows (portabel)**
+
+`TiRail-<Version>-windows-x64.zip` entpacken. Ein Installer ist nicht nötig.
+
+- `TiRail.exe` ist die Qt-Oberfläche. Oben die Adresse des Pi eintragen, z. B. `raspberrypi.local:8080`.
+- `TiRail-Server.exe` ist der Server zum Ausprobieren. Unter Windows gibt es kein SocketCAN und keinen I2C-Bus, darum läuft er dort immer im Simulationsmodus. Die `config.json` entsteht neben der EXE.
 
 Pi, Gleisbox, Servo-Netzteil und alle Module brauchen eine gemeinsame Masse. Die Gleisspannung selbst darf nie direkt an den Pi.
 
 # Gleisbox und Delta-Loks anschließen
 
-Die Gleisbox hängt mit drei Adern am CAN-HAT: CAN-H, CAN-L und GND. Der Pi ersetzt damit die Mobile Station.
+Die Gleisbox hängt mit drei Adern am CAN-HAT: CAN-H, CAN-L und GND. Der Pi ersetzt damit die Mobile Station. Die Steuerbefehle laufen nach Märklins CAN-Protokoll für die Kommunikation zwischen Bedienteil und Gleisformat-Prozessor.
 
-![Schaltplan: CAN-Verbindung zur Gleisbox](img/sch_can_gleisbox.svg)
+## Buchse, Stecker und Pinbelegung
 
-- **Stecker:** Ein MS2-Verlängerungskabel aufschneiden und die Adern mit dem Multimeter zuordnen. Die Pinbelegung findest du im Stummiforum („Gleisbox als Zentrale“). Den Versorgungspin der Buchse **nicht** anschließen.
-- **Abschluss:** Am CAN-HAT den 120-Ω-Widerstand einschalten, weil der Pi ein Busende ist.
-- **Test:** `candump can0` (Paket `can-utils`) zeigt nach dem Start von TiRail alle 10 s einen Ping und die Antwort der Gleisbox. In der Oberfläche steht dann unten „Gleisbox (SW x.y)“.
-- **MS2 zusätzlich:** An die zweite Buchse der 60116 kannst du eine MS2 anschließen. TiRail zeigt deren Fahrbefehle mit an.
+Die 60116 hat zwei 10-polige Mini-DIN-Buchsen für Mobile Stations. Die rechte Buchse ist für das Schaltnetzteil reserviert. TiRail belegt eine der beiden MS2-Buchsen, an der anderen kann weiter eine MS2 hängen.
+
+| Pin | Signal | Anschließen? |
+| --- | --- | --- |
+| 1 | Versorgung für die MS2 (+, ca. 18 V) | **nein**, gut isolieren |
+| 2 | Masse (GND) | ja, an GND des CAN-HAT bzw. des Pi |
+| 4 | CAN-H | ja, an H des CAN-HAT |
+| 6 | CAN-L | ja, an L des CAN-HAT |
+| 3, 5, 7–10 | nicht belegt | nein |
+
+Lage der Pins: Pin 1 sitzt unten links, Pin 2 in der Mitte. „Unten“ ist die runde Seite ohne Abflachung. Prüfe die Belegung trotzdem vor dem ersten Anschließen. Bei eingeschalteter Gleisbox muss zwischen Pin 1 und Pin 2 die Versorgungsspannung anliegen, an Pin 4 und Pin 6 nicht.
+
+![Schaltplan: CAN-Verbindung zur Gleisbox mit Pinbelegung](img/sch_can_gleisbox.svg)
+
+**Woher bekommst du den Stecker?**
+
+| Möglichkeit | Vorteil | Nachteil |
+| --- | --- | --- |
+| MS2-Ersatzkabel von Märklin („Kabel m. Stecker u. Zugentlastung“, E146781) | passt sicher, Zugentlastung dabei | über den Märklin-Ersatzteilservice bestellen |
+| Altes MS2-Verlängerungskabel aufschneiden | schnell, günstig | Aderfarben vorher durchmessen |
+| 10-poliger Mini-DIN-Stecker zum Selbstlöten | frei wählbare Kabellänge | sehr enge Lötstellen |
+| Litzen innen an die Buchse der Gleisbox löten und eine eigene Buchse (z. B. Sub-D) ins Gehäuse setzen | robuste, steckbare Verbindung | Gehäuse öffnen, Garantie erlischt |
+
+**Kabel**
+
+- CAN-H und CAN-L als verdrilltes Paar führen, z. B. ein Adernpaar aus einem Netzwerkkabel. GND auf einer dritten Ader.
+- Bei 250 kbit/s sind einige Meter problemlos. Halte das Kabel trotzdem kurz und lege es nicht direkt neben Gleis- oder Lichtleitungen.
+- Wer eine steckbare Verbindung am Pi möchte, nimmt eine 9-polige Sub-D-Buchse mit der üblichen CAN-Belegung (Pin 7 = CAN-H, Pin 2 = CAN-L, Pin 3 = GND). Dann passen auch handelsübliche USB-CAN-Adapter.
+
+**Am CAN-HAT**
+
+- CAN-H an die Klemme **H**, CAN-L an die Klemme **L**.
+- GND an die GND-Klemme des HAT. Hat der HAT keine, nimmst du einen GND-Pin der Stiftleiste (z. B. Pin 6).
+- Den 120-Ω-Abschlusswiderstand am HAT einschalten (Jumper), weil der Pi ein Busende ist.
+- Kontrolle bei ausgeschalteter Anlage: Zwischen CAN-H und CAN-L misst du etwa 60 Ω, wenn beide Busenden abgeschlossen sind, und etwa 120 Ω, wenn nur eines abgeschlossen ist. Beides funktioniert bei kurzen Kabeln.
+
+**Test**
+
+- `candump can0` (Paket `can-utils`) zeigt nach dem Start von TiRail alle 10 s einen Ping und die Antwort der Gleisbox.
+- In der Oberfläche steht dann unten „Gleisbox (SW x.y)“.
+- Kommt nichts an, sind meist CAN-H und CAN-L vertauscht oder der Quarzwert im Overlay ist falsch.
 
 **Delta-Loks anlegen** (Verwaltung → Loks … oder direkt in `config.json`):
 

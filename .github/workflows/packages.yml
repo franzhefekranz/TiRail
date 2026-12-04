@@ -40,6 +40,9 @@ jobs:
           tirail-server --sim --config "$RUNNER_TEMP/test.json" &
           sleep 4
           curl -sf http://127.0.0.1:8080/api/state | head -c 200; echo
+          # Qt-Oberfläche gegen den laufenden Server testen (ohne Bildschirm)
+          sudo apt-get install -y --no-install-recommends python3-pyqt6 python3-pyqt6.qtwebsockets
+          QT_QPA_PLATFORM=offscreen TIRAIL_SELFTEST=connect timeout 60 tirail
           kill %1
 
       - name: Dokumentation als PDF
