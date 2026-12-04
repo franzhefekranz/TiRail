@@ -1,0 +1,56 @@
+{
+  "data_dir": "data",
+  "simulate_hardware": false,
+  "can": {
+    "interface": "can0",
+    "uid": "0x54495241",
+    "power_on_start": false
+  },
+  "can2lan": {
+    "enabled": true,
+    "udp_listen_port": 15731,
+    "udp_dest_port": 15730,
+    "tcp_port": 15731,
+    "broadcast": "255.255.255.255"
+  },
+  "web": {
+    "host": "0.0.0.0",
+    "port": 8080
+  },
+  "boards": {
+    "pwm1": { "type": "pca9685", "bus": 1, "address": "0x40", "freq": 50 },
+    "mcp1": { "type": "mcp23017", "bus": 1, "address": "0x20", "invert": false },
+    "rel1": { "type": "pcf8574", "bus": 1, "address": "0x27", "invert": true },
+    "pi":   { "type": "gpio", "invert": false }
+  },
+  "locos": [
+    { "id": "L1", "name": "Delta-Lok 1", "address": 78, "protocol": "mm", "vmax": 1000,
+      "functions": [ { "fn": 0, "name": "Licht" } ] },
+    { "id": "L2", "name": "Delta-Lok 2", "address": 72, "protocol": "mm", "vmax": 1000,
+      "functions": [ { "fn": 0, "name": "Licht" } ] }
+  ],
+  "turnouts": [
+    { "id": "W1", "name": "Weiche 1", "board": "pwm1", "channel": 0,
+      "straight_us": 1300, "turn_us": 1700, "move_ms": 800, "detach": true },
+    { "id": "W2", "name": "Weiche 2", "board": "pwm1", "channel": 1,
+      "straight_us": 1700, "turn_us": 1300, "move_ms": 800, "detach": true,
+      "feedback_output": "mcp1:B7" }
+  ],
+  "signals": [
+    { "id": "S1", "name": "Einfahrsignal A", "default": "Hp0",
+      "aspects": {
+        "Hp0": { "mcp1:A0": 1, "mcp1:A1": 0 },
+        "Hp1": { "mcp1:A0": 0, "mcp1:A1": 1 }
+      } },
+    { "id": "S2", "name": "Ausfahrsignal B", "default": "Hp0",
+      "aspects": {
+        "Hp0": { "pi:17": 1, "pi:27": 0, "pi:22": 0 },
+        "Hp1": { "pi:17": 0, "pi:27": 1, "pi:22": 0 },
+        "Hp2": { "pi:17": 0, "pi:27": 1, "pi:22": 1 }
+      } }
+  ],
+  "switches": [
+    { "id": "SW1", "name": "Bahnhofsbeleuchtung", "output": "mcp1:B0" },
+    { "id": "SW2", "name": "Abstellgleis stromlos (Relais)", "output": "rel1:0" }
+  ]
+}

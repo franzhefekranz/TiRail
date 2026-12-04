@@ -1,0 +1,2 @@
+# Nur für die Qt-Oberfläche. Der Server braucht keine Fremdpakete.
+PyQt6>=6.4

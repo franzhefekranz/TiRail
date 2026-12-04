@@ -1,0 +1,15 @@
+[Unit]
+Description=TiRail – Märklin-Steuerung (Gleisbox, Servos, Signale, can2lan, Web)
+After=network-online.target can0-up.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/tirail
+ExecStart=/usr/bin/python3 -m server --config /home/pi/tirail/config.json
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

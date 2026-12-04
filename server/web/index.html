@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TiRail</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">TiRail</div>
+  <div id="status" class="status off" title="Verbindung">getrennt</div>
+  <div class="spacer"></div>
+  <button id="btnStopAll" class="btn">Alle Loks halt</button>
+  <button id="btnPower" class="btn power">Gleis</button>
+</header>
+
+<nav>
+  <button data-tab="drive" class="tab active">Fahrpult</button>
+  <button data-tab="panel" class="tab">Gleisbild</button>
+  <button data-tab="items" class="tab">Weichen &amp; Signale</button>
+</nav>
+
+<main>
+  <section id="tab-drive" class="tabpane active">
+    <div id="locos" class="grid"></div>
+  </section>
+  <section id="tab-panel" class="tabpane">
+    <div class="canvaswrap"><canvas id="panel"></canvas></div>
+    <p class="hint">Weiche oder Signal antippen zum Schalten. Bearbeiten im Qt-Programm.</p>
+  </section>
+  <section id="tab-items" class="tabpane">
+    <h2>Weichen</h2><div id="turnouts" class="list"></div>
+    <h2>Signale</h2><div id="signals" class="list"></div>
+    <h2>Schalter</h2><div id="switches" class="list"></div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
