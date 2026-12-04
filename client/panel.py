@@ -21,6 +21,7 @@ DIM = QColor("#3b434c")
 GREEN = QColor("#2ea043")
 YELLOW = QColor("#d29922")
 RED = QColor("#da3633")
+OCC = QColor("#f85149")
 BG = QColor("#0f1215")
 GRID = QColor("#1a1f24")
 
@@ -67,8 +68,9 @@ class Renderer:
         cx, cy = rect.center().x(), rect.center().y()
         rot = int(tile.get("rot", 0))
         w = max(3.0, s / 9)
+        occ = bool(tile.get("sensor")) and self.api.sensors.get(tile["sensor"], {}).get("occupied", False)
         for path in d.get("base", []):
-            self._path(p, cx, cy, s, path, rot, TRACK, w)
+            self._path(p, cx, cy, s, path, rot, OCC if occ else TRACK, w)
         if d.get("end"):
             ax, ay = DIRVEC[self.rot_dir("E", rot)]
             nx, ny = -ay, ax
@@ -83,7 +85,8 @@ class Renderer:
             for path in d.get(other, []):
                 self._path(p, cx, cy, s, path, rot, DIM, w * .7)
             for path in d.get(st, []):
-                self._path(p, cx, cy, s, path, rot, YELLOW if st == "turn" else GREEN, w)
+                self._path(p, cx, cy, s, path, rot,
+                           OCC if occ else YELLOW if st == "turn" else GREEN, w)
         elif ref == "signal":
             sig = self.api.signals.get(tile.get("ref"), {})
             ax, ay = DIRVEC[self.rot_dir("N", rot)]
@@ -102,13 +105,18 @@ class Renderer:
             p.setFont(f)
             p.drawText(QRectF(rect.left() + 3, rect.top(), 2000, s),
                        Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, tile["text"])
-        if show_ref and tile.get("ref"):
+        if show_ref and (tile.get("ref") or tile.get("sensor")):
             p.setPen(QColor("#8b949e"))
             f = QFont()
             f.setPixelSize(max(7, int(s * .24)))
             p.setFont(f)
-            p.drawText(rect.adjusted(2, 1, -2, -1),
-                       Qt.AlignmentFlag.AlignBottom | Qt.AlignmentFlag.AlignRight, tile["ref"])
+            if tile.get("ref"):
+                p.drawText(rect.adjusted(2, 1, -2, -1),
+                           Qt.AlignmentFlag.AlignBottom | Qt.AlignmentFlag.AlignRight, tile["ref"])
+            if tile.get("sensor"):
+                p.setPen(OCC)
+                p.drawText(rect.adjusted(2, 1, -2, -1),
+                           Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft, tile["sensor"])
 
     def icon(self, tile_type: str, size: int = 40) -> QIcon:
         pm = QPixmap(size, size)
@@ -295,6 +303,7 @@ class PanelEditor(QWidget):
         form = QFormLayout(self.props)
         self.lblType = QLabel("–")
         self.cbRef = QComboBox()
+        self.cbSensor = QComboBox()
         self.edText = QLineEdit()
         rotRow = QHBoxLayout()
         self.btnRotL = QPushButton("⟲ 45°")
@@ -304,11 +313,13 @@ class PanelEditor(QWidget):
         self.btnDel = QPushButton("Kachel löschen")
         form.addRow("Typ", self.lblType)
         form.addRow("Zuordnung", self.cbRef)
+        form.addRow("Melder", self.cbSensor)
         form.addRow("Text", self.edText)
         form.addRow("Drehen", rotRow)
         form.addRow(self.btnDel)
         help_ = QLabel("Werkzeug wählen und ins Raster klicken.\n"
-                       "Rechtsklick oder R: drehen\nEntf: löschen · Esc: Auswahlwerkzeug")
+                       "Rechtsklick oder R: drehen\nEntf: löschen · Esc: Auswahlwerkzeug\n"
+                       "Melder: Gleiskacheln eines Abschnitts demselben Melder zuordnen")
         help_.setStyleSheet("color: gray")
         help_.setWordWrap(True)
 
@@ -341,6 +352,7 @@ class PanelEditor(QWidget):
         self.view.selectionChanged.connect(self._show_props)
         self.view.edited.connect(self._mark_dirty)
         self.cbRef.activated.connect(self._ref_changed)
+        self.cbSensor.activated.connect(self._sensor_changed)
         self.edText.editingFinished.connect(self._text_changed)
         self.btnRotL.clicked.connect(lambda: self._rotate(-1))
         self.btnRotR.clicked.connect(lambda: self._rotate(1))
@@ -428,6 +440,7 @@ class PanelEditor(QWidget):
         t = self.view.selected_tile()
         self.props.setEnabled(t is not None)
         self.cbRef.clear()
+        self.cbSensor.clear()
         self.edText.clear()
         if not t:
             self.lblType.setText("–")
@@ -445,6 +458,12 @@ class PanelEditor(QWidget):
         self.cbRef.setCurrentIndex(max(0, idx))
         self.edText.setEnabled(bool(d.get("text")))
         self.edText.setText(t.get("text", ""))
+        has_track = bool(d.get("base") or d.get("straight"))
+        self.cbSensor.setEnabled(has_track)
+        self.cbSensor.addItem("(keiner)", None)
+        for sid, sn in self.api.sensors.items():
+            self.cbSensor.addItem(f"{sid} – {sn.get('name', '')}", sid)
+        self.cbSensor.setCurrentIndex(max(0, self.cbSensor.findData(t.get("sensor"))))
 
     def _ref_changed(self):
         t = self.view.selected_tile()
@@ -454,6 +473,17 @@ class PanelEditor(QWidget):
                 t["ref"] = ref
             else:
                 t.pop("ref", None)
+            self.dirty = True
+            self.view.update()
+
+    def _sensor_changed(self):
+        t = self.view.selected_tile()
+        if t:
+            sid = self.cbSensor.currentData()
+            if sid:
+                t["sensor"] = sid
+            else:
+                t.pop("sensor", None)
             self.dirty = True
             self.view.update()
 

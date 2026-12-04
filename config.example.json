@@ -18,39 +18,208 @@
     "port": 8080
   },
   "boards": {
-    "pwm1": { "type": "pca9685", "bus": 1, "address": "0x40", "freq": 50 },
-    "mcp1": { "type": "mcp23017", "bus": 1, "address": "0x20", "invert": false },
-    "rel1": { "type": "pcf8574", "bus": 1, "address": "0x27", "invert": true },
-    "pi":   { "type": "gpio", "invert": false }
+    "pwm1": {
+      "type": "pca9685",
+      "bus": 1,
+      "address": "0x40",
+      "freq": 50
+    },
+    "mcp1": {
+      "type": "mcp23017",
+      "bus": 1,
+      "address": "0x20",
+      "invert": false
+    },
+    "rel1": {
+      "type": "pcf8574",
+      "bus": 1,
+      "address": "0x27",
+      "invert": true
+    },
+    "pi": {
+      "type": "gpio",
+      "invert": false
+    }
   },
   "locos": [
-    { "id": "L1", "name": "Delta-Lok 1", "address": 78, "protocol": "mm", "vmax": 1000,
-      "functions": [ { "fn": 0, "name": "Licht" } ] },
-    { "id": "L2", "name": "Delta-Lok 2", "address": 72, "protocol": "mm", "vmax": 1000,
-      "functions": [ { "fn": 0, "name": "Licht" } ] }
+    {
+      "id": "L1",
+      "name": "Delta-Lok 1",
+      "address": 78,
+      "protocol": "mm",
+      "vmax": 1000,
+      "functions": [
+        {
+          "fn": 0,
+          "name": "Licht"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "name": "Delta-Lok 2",
+      "address": 72,
+      "protocol": "mm",
+      "vmax": 1000,
+      "functions": [
+        {
+          "fn": 0,
+          "name": "Licht"
+        }
+      ]
+    }
   ],
   "turnouts": [
-    { "id": "W1", "name": "Weiche 1", "board": "pwm1", "channel": 0,
-      "straight_us": 1300, "turn_us": 1700, "move_ms": 800, "detach": true },
-    { "id": "W2", "name": "Weiche 2", "board": "pwm1", "channel": 1,
-      "straight_us": 1700, "turn_us": 1300, "move_ms": 800, "detach": true,
-      "feedback_output": "mcp1:B7" }
+    {
+      "id": "W1",
+      "name": "Weiche 1",
+      "board": "pwm1",
+      "channel": 0,
+      "straight_us": 1300,
+      "turn_us": 1700,
+      "move_ms": 800,
+      "detach": true
+    },
+    {
+      "id": "W2",
+      "name": "Weiche 2",
+      "board": "pwm1",
+      "channel": 1,
+      "straight_us": 1700,
+      "turn_us": 1300,
+      "move_ms": 800,
+      "detach": true,
+      "feedback_output": "mcp1:B7"
+    }
   ],
   "signals": [
-    { "id": "S1", "name": "Einfahrsignal A", "default": "Hp0",
+    {
+      "id": "S1",
+      "name": "Einfahrsignal A",
+      "default": "Hp0",
       "aspects": {
-        "Hp0": { "mcp1:A0": 1, "mcp1:A1": 0 },
-        "Hp1": { "mcp1:A0": 0, "mcp1:A1": 1 }
-      } },
-    { "id": "S2", "name": "Ausfahrsignal B", "default": "Hp0",
+        "Hp0": {
+          "mcp1:A0": 1,
+          "mcp1:A1": 0
+        },
+        "Hp1": {
+          "mcp1:A0": 0,
+          "mcp1:A1": 1
+        }
+      }
+    },
+    {
+      "id": "S2",
+      "name": "Ausfahrsignal B",
+      "default": "Hp0",
       "aspects": {
-        "Hp0": { "pi:17": 1, "pi:27": 0, "pi:22": 0 },
-        "Hp1": { "pi:17": 0, "pi:27": 1, "pi:22": 0 },
-        "Hp2": { "pi:17": 0, "pi:27": 1, "pi:22": 1 }
-      } }
+        "Hp0": {
+          "pi:17": 1,
+          "pi:27": 0,
+          "pi:22": 0
+        },
+        "Hp1": {
+          "pi:17": 0,
+          "pi:27": 1,
+          "pi:22": 0
+        },
+        "Hp2": {
+          "pi:17": 0,
+          "pi:27": 1,
+          "pi:22": 1
+        }
+      }
+    },
+    {
+      "id": "S3",
+      "name": "Formsignal (Spulen)",
+      "default": "Hp0",
+      "pulse_ms": 400,
+      "aspects": {
+        "Hp0": {
+          "rel1:2": 1
+        },
+        "Hp1": {
+          "rel1:3": 1
+        }
+      }
+    }
   ],
   "switches": [
-    { "id": "SW1", "name": "Bahnhofsbeleuchtung", "output": "mcp1:B0" },
-    { "id": "SW2", "name": "Abstellgleis stromlos (Relais)", "output": "rel1:0" }
+    {
+      "id": "SW1",
+      "name": "Bahnhofsbeleuchtung",
+      "output": "mcp1:B0"
+    },
+    {
+      "id": "SW2",
+      "name": "Abstellgleis stromlos (Relais)",
+      "output": "rel1:0"
+    },
+    {
+      "id": "SW3",
+      "name": "Entkupplungsgleis Gleis 2",
+      "output": "rel1:4",
+      "pulse_ms": 800
+    },
+    {
+      "id": "SW4",
+      "name": "Rauchgenerator",
+      "output": "mcp1:B2",
+      "max_on_s": 120
+    }
+  ],
+  "sensor_poll_ms": 20,
+  "sensors": [
+    {
+      "id": "B1",
+      "name": "Hauptgleis Bahnhof",
+      "kind": "occupancy",
+      "input": "mcp1:B4",
+      "active_low": true,
+      "on_ms": 0,
+      "off_ms": 600
+    },
+    {
+      "id": "B2",
+      "name": "Abstellgleis oben",
+      "kind": "occupancy",
+      "input": "mcp1:B5",
+      "active_low": true,
+      "on_ms": 0,
+      "off_ms": 600
+    },
+    {
+      "id": "B3",
+      "name": "Ausfahrt rechts (Link S88)",
+      "kind": "occupancy",
+      "input": "s88:3",
+      "off_ms": 300
+    },
+    {
+      "id": "R1",
+      "name": "Reed Einfahrt Strecke",
+      "kind": "contact",
+      "input": "mcp1:B6",
+      "active_low": true,
+      "hold_ms": 1000
+    },
+    {
+      "id": "R2",
+      "name": "Reed Ende Strecke",
+      "kind": "contact",
+      "input": "pi:6",
+      "active_low": true,
+      "hold_ms": 1000
+    },
+    {
+      "id": "K1",
+      "name": "Streckenblock (Reed)",
+      "kind": "block",
+      "toggle_by": [
+        "R1",
+        "R2"
+      ]
+    }
   ]
 }

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Taxis Instruments
 "use strict";
 
-const S = { locos: {}, turnouts: {}, signals: {}, switches: {}, layout: null,
+const S = { locos: {}, turnouts: {}, signals: {}, switches: {}, sensors: {}, layout: null,
             tileDefs: {}, dirs: [], power: null, devices: [], can: null };
 let ws = null;
 const $ = (q) => document.querySelector(q);
@@ -32,7 +32,7 @@ function onMessage(m) {
   switch (m.type) {
     case "state":
       S.locos = byId(m.locos); S.turnouts = byId(m.turnouts); S.signals = byId(m.signals);
-      S.switches = byId(m.switches); S.layout = m.layout; S.tileDefs = m.tile_defs;
+      S.switches = byId(m.switches); S.sensors = byId(m.sensors || []); S.layout = m.layout; S.tileDefs = m.tile_defs;
       S.dirs = m.directions; S.power = m.power; S.devices = m.devices; S.can = m.can;
       renderAll(); break;
     case "power": S.power = m.on; if (m.overload) toast("Überlast / Kurzschluss – Gleis aus"); renderPower(); break;
@@ -40,6 +40,7 @@ function onMessage(m) {
     case "turnout": if (S.turnouts[m.id]) S.turnouts[m.id].state = m.state; renderItems(); drawPanel(); break;
     case "signal": if (S.signals[m.id]) S.signals[m.id].aspect = m.aspect; renderItems(); drawPanel(); break;
     case "switch": if (S.switches[m.id]) S.switches[m.id].on = m.on; renderItems(); drawPanel(); break;
+    case "sensor": if (S.sensors[m.id]) S.sensors[m.id].occupied = m.occupied; renderItems(); drawPanel(); break;
     case "layout": S.layout = m.layout; drawPanel(); break;
     case "devices": S.devices = m.devices; renderFooter(); break;
     case "error": toast(m.message); break;
@@ -152,9 +153,25 @@ function renderItems() {
   }
   const sw = $("#switches"); sw.innerHTML = "";
   for (const o of Object.values(S.switches)) {
-    const d = item(o.name, o.on ? "ein" : "aus", o.on ? "#d29922" : "#8b949e");
-    d.append(btn(o.on ? "Aus" : "Ein", () => send({ cmd: "switch", id: o.id, on: !o.on }), o.on));
+    const pulse = +o.pulse_ms > 0;
+    const d = item(o.name, pulse ? (o.on ? "Impuls …" : `Impuls ${o.pulse_ms} ms`) : (o.on ? "ein" : "aus"),
+                   o.on ? "#d29922" : "#8b949e");
+    d.append(btn(pulse ? "Auslösen" : (o.on ? "Aus" : "Ein"),
+                 () => send({ cmd: "switch", id: o.id, on: !o.on }), o.on));
     sw.appendChild(d);
+  }
+  const se = $("#sensors"); se.innerHTML = "";
+  for (const b of Object.values(S.sensors)) {
+    if (b.kind === "contact") {
+      se.appendChild(item(b.name + " (Reed)", b.occupied ? "ausgelöst" : "bereit", b.occupied ? "#d29922" : "#8b949e"));
+      continue;
+    }
+    const d = item(b.name + (b.kind === "block" ? " (Block)" : ""), b.occupied ? "besetzt" : "frei",
+                   b.occupied ? "#f85149" : "#2ea043");
+    if (b.kind === "block")
+      d.append(btn(b.occupied ? "Freigeben" : "Besetzen",
+                   () => send({ cmd: "sensor_set", id: b.id, occupied: !b.occupied })));
+    se.appendChild(d);
   }
 }
 function item(name, state, color) {
@@ -202,7 +219,8 @@ function drawPath(g, cx, cy, path, rot, color, width) {
 function drawTile(g, t) {
   const def = S.tileDefs[t.type]; if (!def) return;
   const s = tileSize, cx = t.x * s + s / 2, cy = t.y * s + s / 2, rot = t.rot || 0;
-  const track = "#c9d1d9", w = Math.max(3, s / 9);
+  const occ = t.sensor && S.sensors[t.sensor] && S.sensors[t.sensor].occupied;
+  const track = occ ? "#f85149" : "#c9d1d9", w = Math.max(3, s / 9);
   for (const p of def.base || []) drawPath(g, cx, cy, p, rot, track, w);
   if (def.end) { // Prellbock
     const a = DIRVEC[rotDir("E", rot)]; const n = [-a[1], a[0]];
@@ -213,7 +231,7 @@ function drawTile(g, t) {
     const st = (S.turnouts[t.ref] || {}).state || "straight";
     const other = st === "turn" ? "straight" : "turn";
     for (const p of def[other]) drawPath(g, cx, cy, p, rot, "#3b434c", w * .7);
-    for (const p of def[st]) drawPath(g, cx, cy, p, rot, st === "turn" ? "#d29922" : "#2ea043", w);
+    for (const p of def[st]) drawPath(g, cx, cy, p, rot, occ ? "#f85149" : st === "turn" ? "#d29922" : "#2ea043", w);
   }
   if (def.ref === "signal") {
     const sig = S.signals[t.ref];

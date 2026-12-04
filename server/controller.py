@@ -16,7 +16,7 @@ from typing import Any, Callable
 
 from . import protocol as P
 from .canbus import CanHub
-from .hardware import Hardware, ServoTurnout, Signal, Switch
+from .hardware import Hardware, Sensor, ServoTurnout, Signal, Switch
 
 log = logging.getLogger("tirail.ctrl")
 
@@ -41,7 +41,7 @@ TILE_DEFS: dict[str, dict] = {
     "label":         {"label": "Text",            "base": [], "text": True},
 }
 
-ITEM_KINDS = ("locos", "turnouts", "signals", "switches")
+ITEM_KINDS = ("locos", "turnouts", "signals", "switches", "sensors")
 
 
 def _atomic_write_json(path: Path, data: Any):
@@ -68,6 +68,11 @@ class Controller:
         self.turnouts: dict[str, ServoTurnout] = {}
         self.signals: dict[str, Signal] = {}
         self.switches: dict[str, Switch] = {}
+        self.sensors: dict[str, Sensor] = {}
+        self._s88_raw: dict[int, bool] = {}
+        self._s88_pulse: set[int] = set()
+        self._timers: dict[str, asyncio.TimerHandle] = {}
+        self._input_error_logged = 0.0
         self.layout: dict = {"cols": 32, "rows": 16, "tiles": []}
         self._save_handle: asyncio.TimerHandle | None = None
         hub.add_listener(self._on_frame)
@@ -100,6 +105,26 @@ class Controller:
         for k, on in old_sw.items():
             if k in self.switches:
                 self.switches[k].on = on
+        old_occ = {k: v.occupied for k, v in self.sensors.items()}
+        self.sensors = {}
+        for c in self.cfg.get("sensors", []):
+            try:
+                s = Sensor(c)
+            except ValueError as e:
+                log.error("%s", e)
+                self.hw.errors.append(str(e))
+                continue
+            s.occupied = old_occ.get(s.id, False)
+            if s.has_input and not s.is_s88:
+                try:
+                    self.hw.setup_input(s.input, pull_up=bool(c.get("pull_up", True)),
+                                        latch=s.kind == "contact")
+                except Exception as e:
+                    msg = f"Melder {s.id} ({s.input}): {e}"
+                    log.error(msg)
+                    self.hw.errors.append(msg)
+                    continue
+            self.sensors[s.id] = s
 
     async def start(self):
         self.build_items()
@@ -121,14 +146,20 @@ class Controller:
             a = saved.get("signals", {}).get(sid, s.aspect)
             try:
                 s.set_aspect(a if a in s.aspects else s.aspect)
+                self._after_signal(s)
             except Exception as e:
                 log.error("Signal %s: %s", sid, e)
         for wid, w in self.switches.items():
             try:
-                w.set(bool(saved.get("switches", {}).get(wid, False)))
+                restore = not (w.pulse_ms or w.max_on_s)   # Impulse nie wiederherstellen
+                w.set(restore and bool(saved.get("switches", {}).get(wid, False)))
             except Exception as e:
                 log.error("Schalter %s: %s", wid, e)
+        for bid, occ in saved.get("blocks", {}).items():
+            if bid in self.sensors and self.sensors[bid].kind == "block":
+                self.sensors[bid].occupied = bool(occ)
         asyncio.ensure_future(self._ping_loop())
+        asyncio.ensure_future(self._sensor_loop())
         if self.cfg.get("can", {}).get("power_on_start", False):
             await self.hub.send(self.builder.system_go(), self)
 
@@ -139,6 +170,52 @@ class Controller:
             except Exception as e:  # pragma: no cover
                 log.debug("Ping fehlgeschlagen: %s", e)
             await asyncio.sleep(10)
+
+    async def _sensor_loop(self):
+        loop = asyncio.get_running_loop()
+        poll = max(5, int(self.cfg.get("sensor_poll_ms", 20))) / 1000
+        while True:
+            await asyncio.sleep(poll)
+            if not self.sensors:
+                continue
+            now = loop.time() * 1000
+            hw_specs = [s.input for s in self.sensors.values() if s.has_input and not s.is_s88]
+            levels: dict[str, tuple[bool, bool | None]] = {}
+            if hw_specs:
+                try:
+                    levels = self.hw.read_inputs(hw_specs)
+                except Exception as e:
+                    if now - self._input_error_logged > 60_000:
+                        self._input_error_logged = now
+                        log.error("Melder lesen fehlgeschlagen: %s", e)
+                    continue
+            for s in list(self.sensors.values()):
+                if not s.has_input:
+                    continue
+                if s.is_s88:
+                    raw = self._s88_raw.get(s.s88_contact, False)
+                    if s.s88_contact in self._s88_pulse:   # kurzer Impuls zwischen zwei Abfragen
+                        self._s88_pulse.discard(s.s88_contact)
+                        raw = True
+                    changed = s.update_active(raw, now)
+                else:
+                    level, captured = levels[s.input]
+                    changed = s.update_level(level, now, captured)
+                if changed:
+                    self._sensor_changed(s)
+
+    def _sensor_changed(self, s: Sensor):
+        if s.kind == "contact":
+            log.info("Kontakt %s %s", s.id, "ausgelöst" if s.occupied else "zurückgesetzt")
+        else:
+            log.info("Melder %s: %s", s.id, "besetzt" if s.occupied else "frei")
+        self.broadcast({"type": "sensor", "id": s.id, "occupied": s.occupied})
+        if s.kind == "block":
+            self._schedule_state_save()
+        if s.kind == "contact" and s.occupied:
+            for b in self.sensors.values():
+                if b.kind == "block" and b.on_contact(s.id):
+                    self._sensor_changed(b)
 
     # ----------------------------------------------------------- CAN-Eingang
     def _on_frame(self, frame: P.Frame, origin):
@@ -169,6 +246,10 @@ class Controller:
             if lid:
                 self.locos[lid]["functions"][str(info["fn"])] = bool(info["value"])
                 self._broadcast_loco(lid)
+        elif kind == "s88":
+            self._s88_raw[info["contact"]] = bool(info["new"])
+            if info["new"]:
+                self._s88_pulse.add(info["contact"])
         elif kind == "ping":
             uid = info["uid"]
             if uid != self.builder.uid:
@@ -210,6 +291,7 @@ class Controller:
             "turnouts": [{**t.cfg, "state": t.state} for t in self.turnouts.values()],
             "signals": [{**s.cfg, "aspect": s.aspect} for s in self.signals.values()],
             "switches": [{**w.cfg, "on": w.on} for w in self.switches.values()],
+            "sensors": [{**s.cfg, "occupied": s.occupied} for s in self.sensors.values()],
             "layout": self.layout,
             "tile_defs": TILE_DEFS,
             "directions": DIRECTIONS,
@@ -226,6 +308,7 @@ class Controller:
             "turnouts": {k: t.state for k, t in self.turnouts.items()},
             "signals": {k: s.aspect for k, s in self.signals.items()},
             "switches": {k: w.on for k, w in self.switches.items()},
+            "blocks": {k: s.occupied for k, s in self.sensors.items() if s.kind == "block"},
         })
 
     def _save_config(self):
@@ -316,17 +399,72 @@ class Controller:
             names = list(s.aspects)
             aspect = names[(names.index(s.aspect) + 1) % len(names)] if names else ""
         s.set_aspect(aspect)
+        self._after_signal(s)
         self.broadcast({"type": "signal", "id": s.id, "aspect": aspect})
         self._schedule_state_save()
+
+    def _timer(self, key: str, delay_s: float | None, fn=None):
+        """Benannten Timer setzen (delay_s) oder nur löschen (None)."""
+        old = self._timers.pop(key, None)
+        if old:
+            old.cancel()
+        if delay_s is not None and fn is not None:
+            self._timers[key] = asyncio.get_running_loop().call_later(delay_s, fn)
+
+    def _after_signal(self, s: Signal):
+        if s.pulse_ms:
+            self._timer(f"sig:{s.id}", s.pulse_ms / 1000, s.release)
 
     async def cmd_switch(self, msg):
         w = self.switches.get(msg.get("id"))
         if not w:
             raise ValueError(f"Schalter '{msg.get('id')}' unbekannt")
         on = msg.get("on")
-        w.set((not w.on) if on is None else bool(on))
+        if w.pulse_ms:
+            on = True               # Impuls-Ausgang: jeder Befehl = ein Impuls
+        else:
+            on = (not w.on) if on is None else bool(on)
+        self._set_switch(w, on)
+
+    def _set_switch(self, w: Switch, on: bool):
+        w.set(on)
         self.broadcast({"type": "switch", "id": w.id, "on": w.on})
-        self._schedule_state_save()
+        key = f"sw:{w.id}"
+        if on and (w.pulse_ms or w.max_on_s):
+            delay = w.pulse_ms / 1000 if w.pulse_ms else w.max_on_s
+            self._timer(key, delay, lambda: self._set_switch(w, False))
+        else:
+            self._timer(key, None)
+        if not w.pulse_ms:
+            self._schedule_state_save()
+
+    async def cmd_sim_sensor(self, msg):
+        """Nur Simulation: Melder aktiv/inaktiv setzen (zum Testen ohne Gleis)."""
+        s = self.sensors.get(msg.get("id"))
+        if not s:
+            raise ValueError(f"Melder '{msg.get('id')}' unbekannt")
+        active = bool(msg.get("active", True))
+        pulse = bool(msg.get("pulse", False))       # kurzer Impuls, z. B. Magnet fährt über Reed
+        if not s.has_input:
+            raise ValueError("Block-Melder werden mit 'sensor_set' gesetzt")
+        if s.is_s88:
+            if pulse:
+                self._s88_pulse.add(s.s88_contact)
+            else:
+                self._s88_raw[s.s88_contact] = active
+        elif not self.hw.sim_input(s.input, active != s.active_low, pulse=pulse):
+            raise ValueError("Melder lassen sich nur im Simulationsmodus setzen")
+
+    async def cmd_sensor_set(self, msg):
+        """Block-Melder von Hand korrigieren (z. B. nach dem Aufgleisen)."""
+        s = self.sensors.get(msg.get("id"))
+        if not s or s.kind != "block":
+            raise ValueError(f"'{msg.get('id')}' ist kein Block-Melder")
+        occ = msg.get("occupied")
+        new = (not s.occupied) if occ is None else bool(occ)
+        if new != s.occupied:
+            s.occupied = new
+            self._sensor_changed(s)
 
     async def cmd_save_layout(self, msg):
         layout = msg.get("layout")
@@ -349,7 +487,8 @@ class Controller:
         if any(not i for i in ids) or len(set(ids)) != len(ids):
             raise ValueError("Jedes Element braucht eine eindeutige id")
         clean = [{k: v for k, v in i.items()
-                  if k not in ("state", "aspect", "on", "speed", "direction", "functions_on")}
+                  if k not in ("state", "aspect", "on", "occupied", "speed", "direction",
+                               "functions_on")}
                  for i in items]
         if kind == "locos":
             for c in clean:

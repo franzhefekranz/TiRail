@@ -23,6 +23,7 @@ CMD_LOCO_SPEED = 0x04
 CMD_LOCO_DIRECTION = 0x05
 CMD_LOCO_FUNCTION = 0x06
 CMD_ACCESSORY = 0x0B
+CMD_S88_EVENT = 0x11      # Rückmelde-Event (z. B. Link S88)
 CMD_PING = 0x18
 
 # --- System-Unterbefehle (Datenbyte 4) -----------------------------------
@@ -192,6 +193,9 @@ def describe(frame: Frame) -> dict:
         out.update(kind="direction", uid=frame.uid, direction=d[4])
     elif c == CMD_LOCO_FUNCTION and len(d) >= 6:
         out.update(kind="function", uid=frame.uid, fn=d[4], value=d[5])
+    elif c == CMD_S88_EVENT and len(d) >= 6:
+        dev, contact = struct.unpack(">HH", d[:4])
+        out.update(kind="s88", device=dev, contact=contact, old=d[4], new=d[5])
     elif c == CMD_PING and frame.response and len(d) >= 8:
         uid, ver, dev = struct.unpack(">IHH", d[:8])
         out.update(kind="ping", uid=uid, version=f"{ver >> 8}.{ver & 0xFF}",

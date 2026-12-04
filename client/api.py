@@ -37,6 +37,7 @@ class Api(QObject):
         self.turnouts: dict[str, dict] = {}
         self.signals: dict[str, dict] = {}
         self.switches: dict[str, dict] = {}
+        self.sensors: dict[str, dict] = {}
         self.layout: dict = {"cols": 24, "rows": 10, "tiles": []}
         self.tile_defs: dict = {}
         self.directions: list[str] = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
@@ -96,6 +97,7 @@ class Api(QObject):
             self.turnouts = self._by_id(m["turnouts"])
             self.signals = self._by_id(m["signals"])
             self.switches = self._by_id(m["switches"])
+            self.sensors = self._by_id(m.get("sensors", []))
             self.layout = m["layout"]
             self.tile_defs = m["tile_defs"]
             self.directions = m["directions"]
@@ -120,6 +122,9 @@ class Api(QObject):
             self.itemsChanged.emit()
         elif t == "switch" and m["id"] in self.switches:
             self.switches[m["id"]]["on"] = m["on"]
+            self.itemsChanged.emit()
+        elif t == "sensor" and m["id"] in self.sensors:
+            self.sensors[m["id"]]["occupied"] = m["occupied"]
             self.itemsChanged.emit()
         elif t == "layout":
             self.layout = m["layout"]

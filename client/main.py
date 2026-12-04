@@ -244,12 +244,28 @@ class AccessoryPanel(QWidget):
         if self.api.switches:
             header("Schalter")
         for wid, w in self.api.switches.items():
-            b = QPushButton("Ein/Aus")
+            pulse = int(w.get("pulse_ms") or 0) > 0
+            b = QPushButton(f"Impuls {w['pulse_ms']} ms" if pulse else "Ein/Aus")
             b.setCheckable(True)
             b.clicked.connect(lambda on, i=wid: self.api.send({"cmd": "switch", "id": i, "on": on}))
             self.grid.addWidget(QLabel(w.get("name", wid)), r, 0)
             self.grid.addWidget(b, r, 1, 1, 2)
             self.widgets.append(("switch", wid, b))
+            r += 1
+        if self.api.sensors:
+            header("Melder")
+        for sid, sn in self.api.sensors.items():
+            lamp = QLabel()
+            lamp.setFixedSize(16, 16)
+            self.grid.addWidget(QLabel(sn.get("name", sid)), r, 0)
+            self.grid.addWidget(lamp, r, 1)
+            if sn.get("kind") == "block":
+                state = QPushButton()
+                state.clicked.connect(lambda _=False, i=sid: self.api.send({"cmd": "sensor_set", "id": i}))
+            else:
+                state = QLabel()
+            self.grid.addWidget(state, r, 2)
+            self.widgets.append(("sensor", sid, lamp, state))
             r += 1
         self.refresh()
 
@@ -264,6 +280,17 @@ class AccessoryPanel(QWidget):
                 entry[2].setCurrentText(self.api.signals.get(iid, {}).get("aspect", ""))
             elif kind == "switch":
                 entry[2].setChecked(bool(self.api.switches.get(iid, {}).get("on")))
+            elif kind == "sensor":
+                sn = self.api.sensors.get(iid, {})
+                occ = bool(sn.get("occupied"))
+                if sn.get("kind") == "contact":
+                    color, text = ("#d29922", "ausgelöst") if occ else ("#8b949e", "bereit")
+                elif sn.get("kind") == "block":
+                    color, text = ("#f85149", "Freigeben") if occ else ("#2ea043", "Besetzen")
+                else:
+                    color, text = ("#f85149", "besetzt") if occ else ("#2ea043", "frei")
+                entry[2].setStyleSheet(f"background: {color}; border-radius: 8px;")
+                entry[3].setText(text)
 
 
 # ----------------------------------------------------------------- Hauptfenster
@@ -310,7 +337,8 @@ class MainWindow(QMainWindow):
 
         m = self.menuBar().addMenu("&Verwaltung")
         for kind, title in (("locos", "Loks …"), ("turnouts", "Weichen / Servos …"),
-                            ("signals", "Signale …"), ("switches", "Schalter / Relais …")):
+                            ("signals", "Signale …"), ("switches", "Schalter / Relais …"),
+                            ("sensors", "Melder …")):
             a = QAction(title, self)
             a.triggered.connect(lambda _=False, k=kind: self._manage(k))
             m.addAction(a)

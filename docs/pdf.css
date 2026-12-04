@@ -1,0 +1,52 @@
+/* TiRail – Druckformat für die PDF-Dokumentation (Pandoc-HTML → Chrome) */
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm 18mm;
+  @bottom-left  { content: "TiRail – Anleitung"; font: 8.5pt "DejaVu Sans", sans-serif; color: #777; }
+  @bottom-right { content: "Seite " counter(page) " von " counter(pages); font: 8.5pt "DejaVu Sans", sans-serif; color: #777; }
+}
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+
+html { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1f2328; }
+body { margin: 0; line-height: 1.45; max-width: none; }
+
+/* Titelseite */
+#title-block-header { margin-top: 70mm; border-left: 6px solid #0969da; padding: 8mm 0 8mm 14mm;
+  page-break-after: always; }
+#title-block-header .title { font-size: 34pt; margin: 0; color: #0969da; }
+#title-block-header .subtitle { font-size: 16pt; margin: 4mm 0 18mm; font-weight: normal; color: #1f2328; }
+#title-block-header .author, #title-block-header .date { font-size: 11pt; margin: 1mm 0; color: #57606a; }
+
+/* Inhaltsverzeichnis */
+nav#TOC { page-break-after: always; }
+nav#TOC::before { content: "Inhalt"; display: block; font-size: 18pt; font-weight: 700; margin-bottom: 6mm; }
+nav#TOC ul { list-style: none; padding-left: 0; }
+nav#TOC ul ul { padding-left: 7mm; }
+nav#TOC li { margin: 1.2mm 0; }
+nav#TOC a { color: #1f2328; text-decoration: none; }
+.toc-section-number { display: inline-block; min-width: 9mm; color: #0969da; }
+
+h1 { font-size: 17pt; color: #0969da; border-bottom: 1px solid #d0d7de; padding-bottom: 2mm;
+  margin: 0 0 4mm; page-break-before: always; }
+h2 { font-size: 13pt; margin: 6mm 0 2mm; }
+h3 { font-size: 11pt; margin: 5mm 0 2mm; }
+h1, h2, h3 { page-break-after: avoid; }
+.header-section-number { color: #0969da; margin-right: 3mm; }
+p, li { orphans: 3; widows: 3; }
+
+a { color: #0969da; }
+code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 9pt; background: #f6f8fa;
+  padding: 0.3mm 1mm; border-radius: 2px; }
+pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 4px; padding: 3mm;
+  font-size: 8.5pt; line-height: 1.35; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+
+table { border-collapse: collapse; width: 100%; margin: 3mm 0 5mm; font-size: 9pt; page-break-inside: auto; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th { background: #f6f8fa; text-align: left; }
+th, td { border: 1px solid #d0d7de; padding: 1.6mm 2.2mm; vertical-align: top; }
+
+figure { margin: 4mm 0 6mm; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; max-height: 150mm; border: 1px solid #d0d7de; border-radius: 4px; }
+figcaption { font-size: 9pt; color: #57606a; margin-top: 2mm; }

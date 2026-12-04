@@ -1,0 +1,52 @@
+# TiRail – baut die Dokumentation (docs/anleitung.md + API.md) als PDF.
+#  - bei jedem Push auf main, der Doku oder Bilder ändert → Download unter "Artifacts"
+#  - bei einem veröffentlichten Release → PDF wird zusätzlich am Release angehängt
+#  - jederzeit von Hand: Actions → "Dokumentation als PDF" → "Run workflow"
+name: Dokumentation als PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "API.md"
+      - "tools/build_docs_pdf.sh"
+      - ".github/workflows/docs-pdf.yml"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # nötig, um das PDF an ein Release zu hängen
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # für "git describe" (Versionsnummer im PDF)
+
+      - name: Pandoc und Schriften installieren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc fonts-dejavu-core
+
+      - name: PDF bauen
+        run: tools/build_docs_pdf.sh build/TiRail-Dokumentation.pdf
+
+      - name: PDF als Artefakt bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: TiRail-Dokumentation
+          path: build/TiRail-Dokumentation.pdf
+          retention-days: 90
+
+      - name: PDF an das Release hängen
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/TiRail-Dokumentation.pdf "build/TiRail-Dokumentation-${{ github.event.release.tag_name }}.pdf"
+          gh release upload "${{ github.event.release.tag_name }}" \
+            "build/TiRail-Dokumentation-${{ github.event.release.tag_name }}.pdf" --clobber

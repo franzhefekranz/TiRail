@@ -67,12 +67,26 @@ COLUMNS = {
     "signals": [("id", "ID", "str", ""), ("name", "Name", "str", "Neues Signal"),
                 ("default", "Grundstellung", "str", "Hp0"),
                 ("aspects", "Signalbilder (Hp0 = mcp1:A0=1 mcp1:A1=0; Hp1 = …)", "aspects",
-                 {"Hp0": {}, "Hp1": {}})],
+                 {"Hp0": {}, "Hp1": {}}),
+                ("pulse_ms", "Impuls ms (Spulen, leer = Dauer)", "optint", None)],
     "switches": [("id", "ID", "str", ""), ("name", "Name", "str", "Neuer Schalter"),
-                 ("output", "Ausgang (board:pin)", "str", "rel1:0")],
+                 ("output", "Ausgang (board:pin)", "str", "rel1:0"),
+                 ("pulse_ms", "Impuls ms (leer = Dauer)", "optint", None),
+                 ("max_on_s", "Max. ein s (leer = unbegrenzt)", "optint", None)],
+    "sensors": [("id", "ID", "str", ""), ("name", "Name", "str", "Neuer Melder"),
+                ("kind", "Art (occupancy/contact/block)", "str", "occupancy"),
+                ("input", "Eingang (board:pin oder s88:Kontakt)", "str", "mcp1:B4"),
+                ("active_low", "Aktiv LOW", "bool", True),
+                ("on_ms", "Ansprechen ms", "optint", None),
+                ("off_ms", "Abfallen ms (occupancy)", "optint", None),
+                ("hold_ms", "Anzeige ms (contact)", "optint", None),
+                ("set_by", "Besetzt durch (block)", "list", []),
+                ("clear_by", "Frei durch (block)", "list", []),
+                ("toggle_by", "Umschalten durch (block)", "list", [])],
 }
-TITLES = {"locos": "Loks", "turnouts": "Weichen (Servos)", "signals": "Signale", "switches": "Schalter"}
-PREFIX = {"locos": "L", "turnouts": "W", "signals": "S", "switches": "SW"}
+TITLES = {"locos": "Loks", "turnouts": "Weichen (Servos)", "signals": "Signale",
+          "switches": "Schalter", "sensors": "Melder"}
+PREFIX = {"locos": "L", "turnouts": "W", "signals": "S", "switches": "SW", "sensors": "B"}
 
 
 class ItemsDialog(QDialog):
@@ -83,8 +97,8 @@ class ItemsDialog(QDialog):
         self.cols = COLUMNS[kind]
         self.setWindowTitle(f"{TITLES[kind]} verwalten")
         self.resize(1000, 420)
-        src = {"locos": api.locos, "turnouts": api.turnouts,
-               "signals": api.signals, "switches": api.switches}[kind]
+        src = {"locos": api.locos, "turnouts": api.turnouts, "signals": api.signals,
+               "switches": api.switches, "sensors": api.sensors}[kind]
         self.items = [copy.deepcopy(v) for v in src.values()]
 
         self.table = QTableWidget(0, len(self.cols))
@@ -111,6 +125,13 @@ class ItemsDialog(QDialog):
 
         if kind == "turnouts":
             lay.addLayout(self._calibration_row())
+        if kind == "sensors":
+            hint = QLabel("occupancy = Dauer-Melder (Optokoppler), contact = Reedkontakt (Impuls), "
+                          "block = Abschnitt, der über Reedkontakte besetzt/frei wird (Eingang leer lassen, "
+                          "Kontakt-IDs mit Komma trennen).")
+            hint.setWordWrap(True)
+            hint.setStyleSheet("color: gray")
+            lay.addWidget(hint)
         if kind == "locos":
             hint = QLabel("Delta-Loks: Protokoll mm, Adresse laut Lok (Delta-Adressen z. B. 24, 60, 72, 78). "
                           "Delta-Decoder kennen meist nur die Funktion 0 (Licht).")
@@ -139,6 +160,8 @@ class ItemsDialog(QDialog):
                 cell.setText(fmt_functions(v))
             elif typ == "aspects":
                 cell.setText(fmt_aspects(v))
+            elif typ == "list":
+                cell.setText(", ".join(v or []))
             else:
                 cell.setText("" if v is None else str(v))
             self.table.setItem(r, c, cell)
@@ -172,6 +195,17 @@ class ItemsDialog(QDialog):
                     out[key] = cell.checkState() == Qt.CheckState.Checked
                 elif typ == "int":
                     out[key] = int(text)
+                elif typ == "list":
+                    vals = [x.strip() for x in text.split(",") if x.strip()]
+                    if vals:
+                        out[key] = vals
+                    else:
+                        out.pop(key, None)
+                elif typ == "optint":
+                    if text:
+                        out[key] = int(text)
+                    else:
+                        out.pop(key, None)
                 elif typ == "functions":
                     out[key] = parse_functions(text)
                 elif typ == "aspects":

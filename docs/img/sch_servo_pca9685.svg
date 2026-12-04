@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="760" height="400" fill="#fff"/>
+  <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">Weichenservo am PCA9685</text>
+  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">Servos bekommen ein eigenes 5-V-Netzteil. Nur die Masse wird mit dem Pi verbunden.</text>
+  <rect x="30" y="80" width="150" height="128" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="105.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">Raspberry Pi</text>
+  <text x="105.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">Stiftleiste (Pin-Nr.)</text>
+  <polyline points="180,120 194,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">3,3 V (1)</text>
+  <polyline points="180,142 194,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="146" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">SDA (3)</text>
+  <polyline points="180,164 194,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="168" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">SCL (5)</text>
+  <polyline points="180,186 194,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="190" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GND (6)</text>
+  <rect x="300" y="80" width="180" height="128" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="390.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">PCA9685</text>
+  <text x="390.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">16 Kanäle, 0x40</text>
+  <polyline points="286,120 300,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="306" y="124" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">VCC</text>
+  <polyline points="286,142 300,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="306" y="146" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">SDA</text>
+  <polyline points="286,164 300,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="306" y="168" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">SCL</text>
+  <polyline points="286,186 300,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="306" y="190" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">GND</text>
+  <polyline points="480,120 494,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="474" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">PWM 0</text>
+  <polyline points="480,142 494,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="474" y="146" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">V+</text>
+  <polyline points="480,164 494,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="474" y="168" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GND </text>
+  <polyline points="194,120 286,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="194,142 286,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="194,164 286,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="194,186 286,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="600" y="80" width="130" height="106" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="665.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">Servo</text>
+  <text x="665.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">SG90 / MG90S</text>
+  <polyline points="586,120 600,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="606" y="124" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">Signal</text>
+  <polyline points="586,142 600,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="606" y="146" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">+ 5 V</text>
+  <polyline points="586,164 600,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="606" y="168" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">− GND</text>
+  <polyline points="494,120 540,120 540,120 586,120" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="494,142 560,142 560,142 586,142" fill="none" stroke="#cf222e" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="494,164 575,164 575,164 586,164" fill="none" stroke="#8a4b1f" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="300" y="270" width="180" height="50" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="390" y="292" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600">Netzteil 5 V, ≥ 3 A</text>
+  <text x="390" y="309" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal">nur für Servos/Relais</text>
+  <polyline points="440,270 440,240 520,240 520,142 494,142" fill="none" stroke="#cf222e" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="520" cy="142" r="3.2" fill="#cf222e"/>
+  <polyline points="340,270 340,240 286,240 286,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="286" cy="186" r="3.2" fill="#1f2328"/>
+  <polyline points="620,240 620,256" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="610,256 630,256" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+  <polyline points="610,262 630,262" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+  <polyline points="620,262 620,280" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="607" y="254" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">+</text>
+  <text x="634" y="263" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">470–1000 µF</text>
+  <polyline points="520,240 620,240" fill="none" stroke="#cf222e" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="620,280 620,300 480,300" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="30" y="270" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">Kanal 0 = "channel": 0 in config.json.</text>
+  <text x="30" y="285" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">Stecker: braun = GND, rot = +5 V,</text>
+  <text x="30" y="300" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">orange = Signal.</text>
+  <text x="30" y="315" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">Elko puffert den Anlaufstrom.</text>
+  <text x="600" y="200" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">Stelldraht 0,8 mm</text>
+  <text x="600" y="215" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">zur Weichenschwelle</text>
+</svg>

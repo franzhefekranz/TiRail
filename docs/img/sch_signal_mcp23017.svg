@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="760" height="420" fill="#fff"/>
+  <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">LED-Signal (Hp0/Hp1/Hp2) am MCP23017</text>
+  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">Gemeinsame Kathode: der Pin liefert den Strom (ca. 5 mA je LED).</text>
+  <rect x="30" y="80" width="150" height="150" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="105.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">Raspberry Pi</text>
+  <text x="105.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">Stiftleiste (Pin-Nr.)</text>
+  <polyline points="180,120 194,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">3,3 V (1)</text>
+  <polyline points="180,164 194,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="168" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">SDA (3)</text>
+  <polyline points="180,186 194,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="190" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">SCL (5)</text>
+  <polyline points="180,208 194,208" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="212" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GND (9)</text>
+  <rect x="290" y="80" width="190" height="172" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="385.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">MCP23017</text>
+  <text x="385.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">Adresse 0x20</text>
+  <polyline points="276,120 290,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="296" y="124" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">VDD</text>
+  <polyline points="276,142 290,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="296" y="146" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">RESET</text>
+  <polyline points="276,164 290,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="296" y="168" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">SDA</text>
+  <polyline points="276,186 290,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="296" y="190" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">SCL</text>
+  <polyline points="276,208 290,208" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="296" y="212" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">VSS</text>
+  <polyline points="276,230 290,230" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="296" y="234" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">A0 A1 A2</text>
+  <polyline points="480,120 494,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="474" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA0</text>
+  <polyline points="480,142 494,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="474" y="146" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA1</text>
+  <polyline points="480,164 494,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="474" y="168" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA2</text>
+  <polyline points="194,120 276,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="194,164 276,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="194,186 276,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="194,208 276,208" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="276,230 246,230" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="246,230 246,238" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="234,238 258,238" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="238,242 254,242" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="242,246 250,246" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="276,142 262,142 262,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="262" cy="120" r="3.2" fill="#1f2328"/>
+  <polyline points="494,120 540,120 540,190" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="540,190 540,198" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="534" y="198" width="12" height="24" rx="1" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <polyline points="540,222 540,230" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="530" y="214" font-size="10.5" fill="#1f2328" text-anchor="end" font-weight="normal">270 Ω</text>
+  <polyline points="540,230 540,242" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="540,258 540,270" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="531,242 549,242 540,257" fill="#cf222e" fill-opacity="0.25" stroke="#cf222e" stroke-width="1.6"/>
+  <polyline points="530,258 550,258" fill="none" stroke="#cf222e" stroke-width="2" stroke-linejoin="round"/>
+  <polyline points="552,244 562,236" fill="none" stroke="#cf222e" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="562,236 556,237 560,241" fill="#cf222e"/>
+  <polyline points="552,252 562,244" fill="none" stroke="#cf222e" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="562,244 556,245 560,249" fill="#cf222e"/>
+  <text x="526" y="256" font-size="10.5" fill="#cf222e" text-anchor="end" font-weight="normal">rot</text>
+  <polyline points="540,270 540,300" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="494,142 620,142 620,190" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="620,190 620,198" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="614" y="198" width="12" height="24" rx="1" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <polyline points="620,222 620,230" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="610" y="214" font-size="10.5" fill="#1f2328" text-anchor="end" font-weight="normal">100 Ω</text>
+  <polyline points="620,230 620,242" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="620,258 620,270" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="611,242 629,242 620,257" fill="#1a7f37" fill-opacity="0.25" stroke="#1a7f37" stroke-width="1.6"/>
+  <polyline points="610,258 630,258" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round"/>
+  <polyline points="632,244 642,236" fill="none" stroke="#1a7f37" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="642,236 636,237 640,241" fill="#1a7f37"/>
+  <polyline points="632,252 642,244" fill="none" stroke="#1a7f37" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="642,244 636,245 640,249" fill="#1a7f37"/>
+  <text x="606" y="256" font-size="10.5" fill="#1a7f37" text-anchor="end" font-weight="normal">grün</text>
+  <polyline points="620,270 620,300" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="494,164 700,164 700,190" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="700,190 700,198" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="694" y="198" width="12" height="24" rx="1" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <polyline points="700,222 700,230" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="690" y="214" font-size="10.5" fill="#1f2328" text-anchor="end" font-weight="normal">270 Ω</text>
+  <polyline points="700,230 700,242" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="700,258 700,270" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="691,242 709,242 700,257" fill="#bf8700" fill-opacity="0.25" stroke="#bf8700" stroke-width="1.6"/>
+  <polyline points="690,258 710,258" fill="none" stroke="#bf8700" stroke-width="2" stroke-linejoin="round"/>
+  <polyline points="712,244 722,236" fill="none" stroke="#bf8700" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="722,236 716,237 720,241" fill="#bf8700"/>
+  <polyline points="712,252 722,244" fill="none" stroke="#bf8700" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="722,244 716,245 720,249" fill="#bf8700"/>
+  <text x="686" y="256" font-size="10.5" fill="#bf8700" text-anchor="end" font-weight="normal">gelb</text>
+  <polyline points="700,270 700,300" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="540,300 700,300" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="620" cy="300" r="3.2" fill="#1f2328"/>
+  <polyline points="620,300 620,308" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="608,308 632,308" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="612,312 628,312" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="616,316 624,316" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="636" y="316" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">gemeinsame Kathode</text>
+  <text x="30" y="300" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">Signalbilder in config.json:</text>
+  <text x="30" y="315" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">Hp0 = A0=1  A1=0  A2=0</text>
+  <text x="30" y="330" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">Hp1 = A0=0  A1=1  A2=0</text>
+  <text x="30" y="345" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">Hp2 = A0=0  A1=1  A2=1</text>
+  <text x="30" y="360" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">Gemeinsame Anode: Anode an 3,3 V,</text>
+  <text x="30" y="375" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">Kathoden über R an die Pins,</text>
+  <text x="30" y="390" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">Board mit "invert": true.</text>
+</svg>

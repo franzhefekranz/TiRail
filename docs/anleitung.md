@@ -1,0 +1,392 @@
+---
+title: "TiRail"
+subtitle: "Anleitung für Programm und Anlagenaufbau"
+author: "Taxis Instruments"
+lang: de-DE
+---
+
+# Überblick
+
+TiRail macht einen Raspberry Pi zur Zentrale einer Märklin-Anlage. Er steuert fünf Bereiche:
+
+- Über die Gleisbox 60116 fährt er die Delta-Loks.
+- Über Servos stellt er die Weichen.
+- Über I2C-Bausteine schaltet er Signale, Lampen und Relais.
+- Über Optokoppler und Reedkontakte liest er die Gleisbesetztmeldung.
+- Die Oberfläche läuft im Browser und im Qt-Programm.
+
+Programme wie Rocrail können gleichzeitig über can2lan mitfahren.
+
+![Aufbau einer TiRail-Anlage](img/architektur.svg)
+
+# Stückliste
+
+Für eine kleine Anlage reichen ein Pi mit CAN-HAT, die Gleisbox und je ein Baustein pro Ausgabeart.
+
+| Bauteil | Wofür | Hinweis |
+| --- | --- | --- |
+| Raspberry Pi 4 oder 5 | Server, Oberfläche | Raspberry Pi OS, Python ≥ 3.10 |
+| RS485/CAN-HAT (MCP2515) | Verbindung zur Gleisbox | Quarz prüfen (8 oder 12 MHz), 120-Ω-Abschluss einschalten |
+| Märklin Gleisbox 60116 + Schaltnetzteil | Gleisspannung, Loksteuerung | Max. 1,9 A am Gleis |
+| Kabel mit MS2-Stecker | CAN zur Gleisbox | z. B. aufgeschnittenes MS2-Verlängerungskabel |
+| PCA9685-Modul (16 Kanäle) | Servos für Weichen | I2C-Adresse ab 0x40, eigene 5-V-Versorgung für Servos |
+| Servos SG90 oder MG90S | Weichen stellen | Pro Weiche ein Servo, dazu Federstahldraht ca. 0,8 mm |
+| MCP23017-Modul | LED-Signale, Lampen, Melder-Eingänge | 16 Pins, Adresse 0x20–0x27 |
+| PCF8574-Relaismodul | Beleuchtung, Entkuppler, Gleisabschnitte | 8 Relais, meist aktiv LOW → `"invert": true` |
+| Netzteil 5 V, mind. 3 A | Servos und Relaisspulen | Getrennt vom Pi-Netzteil, GND verbinden |
+| Optokoppler PC817, Dioden 1N4148, Widerstände | Besetztmelder | Siehe Kapitel Gleisbesetztmeldung |
+| Reedkontakte + kleine Neodym-Magnete | Kontaktmelder, Blöcke | Reed zwischen die Schwellen, Magnet unter Lok oder Wagen |
+| ULN2803 (optional) | LED-Streifen, 12-V-Lampen | 8 Darlington-Ausgänge, schaltet gegen GND |
+
+# Raspberry Pi vorbereiten
+
+CAN und I2C werden in der Boot-Konfiguration eingeschaltet. Danach läuft TiRail als Dienst und startet mit dem Pi.
+
+1. In `/boot/firmware/config.txt` eintragen und neu starten:
+
+    ```
+    dtparam=spi=on
+    dtparam=i2c_arm=on
+    dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=25
+    ```
+
+2. Prüfen, ob alles da ist:
+    - `ip link show can0` muss das Interface zeigen.
+    - `i2cdetect -y 1` (Paket `i2c-tools`) muss die Adressen deiner Boards zeigen, z. B. 20, 27, 40.
+3. Programm holen und Konfiguration anlegen:
+
+    ```bash
+    git clone https://github.com/franzhefekranz/tirail ~/tirail
+    cd ~/tirail
+    cp config.example.json config.json
+    ```
+
+4. Erst ohne Hardware testen: `python3 -m server --sim -v` starten und im Browser `http://<pi>:8080/` öffnen.
+5. Als Dienst einrichten:
+
+    ```bash
+    sudo usermod -aG i2c,gpio $USER
+    sudo cp systemd/can0-up.service systemd/tirail.service /etc/systemd/system/
+    sudo systemctl daemon-reload
+    sudo systemctl enable --now can0-up tirail
+    journalctl -u tirail -f
+    ```
+
+In `tirail.service` Benutzer und Pfad anpassen, wenn sie nicht `pi` bzw. `/home/pi/tirail` sind.
+
+Pi, Gleisbox, Servo-Netzteil und alle Module brauchen eine gemeinsame Masse. Die Gleisspannung selbst darf nie direkt an den Pi.
+
+# Gleisbox und Delta-Loks anschließen
+
+Die Gleisbox hängt mit drei Adern am CAN-HAT: CAN-H, CAN-L und GND. Der Pi ersetzt damit die Mobile Station.
+
+![Schaltplan: CAN-Verbindung zur Gleisbox](img/sch_can_gleisbox.svg)
+
+- **Stecker:** Ein MS2-Verlängerungskabel aufschneiden und die Adern mit dem Multimeter zuordnen. Die Pinbelegung findest du im Stummiforum („Gleisbox als Zentrale“). Den Versorgungspin der Buchse **nicht** anschließen.
+- **Abschluss:** Am CAN-HAT den 120-Ω-Widerstand einschalten, weil der Pi ein Busende ist.
+- **Test:** `candump can0` (Paket `can-utils`) zeigt nach dem Start von TiRail alle 10 s einen Ping und die Antwort der Gleisbox. In der Oberfläche steht dann unten „Gleisbox (SW x.y)“.
+- **MS2 zusätzlich:** An die zweite Buchse der 60116 kannst du eine MS2 anschließen. TiRail zeigt deren Fahrbefehle mit an.
+
+**Delta-Loks anlegen** (Verwaltung → Loks … oder direkt in `config.json`):
+
+```json
+{ "id": "L1", "name": "BR 216", "address": 78, "protocol": "mm", "vmax": 1000,
+  "functions": [ { "fn": 0, "name": "Licht" } ] }
+```
+
+Die Adresse steht in der Anleitung der Lok oder ergibt sich aus den Schaltern am Decoder. Typische Delta-Adressen sind 24, 60, 72 und 78. Delta-Decoder kennen meist nur Fahrstufen und Licht. Teste nach dem ersten Anlegen, ob der Richtungswechsel sauber ankommt.
+
+# Weichen mit Servos
+
+Jede Weiche bekommt ein Servo unter der Platte, das über einen Draht die Stellschwelle bewegt. TiRail fährt das Servo langsam um und schaltet es danach ab.
+
+**Verdrahtung**
+
+![Schaltplan: Weichenservo am PCA9685](img/sch_servo_pca9685.svg)
+
+- PCA9685: VCC an 3,3 V des Pi, dazu GND, SDA und SCL an die I2C-Pins des Pi.
+- Klemme V+ am PCA9685 an ein **eigenes** 5-V-Netzteil. Servos ziehen beim Anlaufen kurz mehrere hundert mA und würden den Pi sonst zum Absturz bringen. GND des Netzteils mit GND des Pi verbinden.
+- Servo-Stecker auf Kanal 0–15 (braun/schwarz = GND, rot = V+, orange/gelb = Signal).
+
+**Mechanik**
+
+- Servo unter der Weiche mit einem Halter festschrauben, Ruderhorn quer zur Stellrichtung.
+- Federstahldraht ca. 0,8 mm durch ein Loch in der Platte in die Stellschwelle führen. Der Draht federt etwas nach und drückt die Zunge sicher an.
+- Beim C-Gleis den eingebauten Antrieb ausbauen oder die Mechanik freigängig machen, damit das Servo nicht gegen ihn arbeitet.
+
+**Konfiguration**
+
+```json
+"boards": { "pwm1": { "type": "pca9685", "bus": 1, "address": "0x40" } },
+"turnouts": [
+  { "id": "W1", "name": "Einfahrt links", "board": "pwm1", "channel": 0,
+    "straight_us": 1300, "turn_us": 1700, "move_ms": 800, "detach": true,
+    "feedback_output": "mcp1:B7" }
+]
+```
+
+- `straight_us` / `turn_us`: Impulslänge für die beiden Lagen, typisch 1000–2000 µs. Bei gespiegeltem Einbau die Werte tauschen.
+- `move_ms`: Stellzeit. 500–1500 ms sieht vorbildnah aus.
+- `detach`: Servo nach dem Stellen abschalten, damit es nicht brummt.
+- `feedback_output` (optional): Ein Ausgang, der bei „Abzweig“ einschaltet, z. B. für eine Weichenlaterne oder eine Anzeige im Stellpult.
+
+**Kalibrieren**
+
+1. Im Qt-Client Verwaltung → Weichen … öffnen und die Weiche markieren.
+2. Im Feld „µs“ in 10er-Schritten verstellen. Das Servo fährt live mit.
+3. Den Wert, bei dem die Zunge gerade sicher anliegt, in „Gerade µs“ eintragen. Für den Abzweig genauso.
+4. Mit „Gerade testen“ und „Abzweig testen“ prüfen, dann speichern.
+
+Fahr das Servo nicht gegen den Anschlag. Ein blockiertes Servo wird heiß und zieht dauerhaft Strom, wenn `detach` aus ist.
+
+# Signale
+
+Ein Signal ist in TiRail eine Liste von Signalbildern. Jedes Bild setzt mehrere Ausgänge gleichzeitig. So lassen sich zwei-, drei- und mehrbegriffige Lichtsignale abbilden.
+
+**LED-Signale direkt am MCP23017**
+
+![Schaltplan: LED-Signal am MCP23017](img/sch_signal_mcp23017.svg)
+
+- MCP23017 mit **3,3 V** versorgen, dann passen die I2C-Pegel zum Pi.
+- Jede LED bekommt einen eigenen Vorwiderstand. Für ca. 5 mA an 3,3 V: rot/gelb 270 Ω, grün/weiß 100 Ω (je nach LED-Flussspannung anpassen).
+- Ein Pin darf höchstens 25 mA liefern, der ganze Baustein über VDD 125 mA. Bei 16 LEDs à 5 mA bist du mit 80 mA auf der sicheren Seite.
+- Signale mit **gemeinsamer Anode** (Plus) schalten gegen GND. Dann das Board mit `"invert": true` anlegen, damit „1“ auch „leuchtet“ heißt.
+
+**Beispiel: Ausfahrsignal mit Hp0, Hp1, Hp2**
+
+```json
+"boards": { "mcp1": { "type": "mcp23017", "bus": 1, "address": "0x20" } },
+"signals": [
+  { "id": "S1", "name": "Ausfahrt Gleis 1", "default": "Hp0",
+    "aspects": {
+      "Hp0": { "mcp1:A0": 1, "mcp1:A1": 0, "mcp1:A2": 0 },
+      "Hp1": { "mcp1:A0": 0, "mcp1:A1": 1, "mcp1:A2": 0 },
+      "Hp2": { "mcp1:A0": 0, "mcp1:A1": 1, "mcp1:A2": 1 }
+    } }
+]
+```
+
+Dabei ist A0 = rot, A1 = grün und A2 = gelb. Im Qt-Client gibst du dasselbe kompakt ein: `Hp0 = mcp1:A0=1 mcp1:A1=0 mcp1:A2=0; Hp1 = …`. Die Namen der Signalbilder sind frei wählbar. Namen mit Hp0, Hp1, Hp2 oder Sh1 bekommen im Gleisbild automatisch die passende Farbe.
+
+**Märklin-Lichtsignale und andere Signale mit 16 V**
+
+- Diese Signale sind für Digitaldecoder oder 16 V gebaut und dürfen **nicht** an einen 3,3-V-Pin.
+- **Variante 1:** ein Relais pro Signallicht (PCF8574-Relaiskarte), gespeist aus dem Lichttrafo.
+- **Variante 2:** ein ULN2803, der gegen GND schaltet. Das passt, wenn das Signal eine gemeinsame Plus-Leitung hat und mit Gleichspannung betrieben werden kann.
+
+**Formsignale mit Magnetspulen**
+
+Formsignale brauchen nur einen kurzen Stellimpuls je Spule. Dafür setzt du am Signal `pulse_ms`. TiRail schaltet dann die Ausgänge des gewählten Signalbilds ein und nach der Impulszeit alle Spulen wieder aus.
+
+```json
+{ "id": "S3", "name": "Formsignal Einfahrt", "default": "Hp0", "pulse_ms": 400,
+  "aspects": { "Hp0": { "rel1:2": 1 }, "Hp1": { "rel1:3": 1 } } }
+```
+
+# Gleisbesetztmeldung
+
+Beim Märklin-Mittelleitergleis meldest du einen Abschnitt am einfachsten über die Masse: Eine Außenschiene wird isoliert, und jede Metallachse im Abschnitt verbindet sie mit der Gleismasse. TiRail liest die Eingänge zyklisch (Standard alle 20 ms), entprellt sie und färbt besetzte Abschnitte im Gleisbild rot.
+
+## Optokoppler am isolierten Abschnitt
+
+**Gleis vorbereiten**
+
+- Beim K- und C-Gleis an beiden Enden des Abschnitts eine Außenschiene isolieren. So beschreibt es auch Uhlenbrock für seine Rückmelder (Anleitung 63330). Beim M-Gleis gibt es dafür Kontaktgleise.
+- Die zweite Außenschiene bleibt durchgehend mit der Masse (braun) der Gleisbox verbunden.
+- Gemeldet wird nur, was Metallachsen hat. Wagen mit Kunststoffrädern bleiben unsichtbar.
+
+**Optokoppler-Schaltung pro Abschnitt** (typische Werte, vor dem Einbau mit einem Abschnitt testen)
+
+![Schaltplan: Gleisbesetztmelder mit Optokoppler](img/sch_opto_melder.svg)
+
+| Seite | Verbindung |
+| --- | --- |
+| Gleis | Mittelleiter/Gleisspannung (rot) → Widerstand 2,2 kΩ / 0,25 W → Anode der LED im PC817 |
+| Gleis | Kathode der LED → isolierte Außenschiene |
+| Gleis | Diode 1N4148 antiparallel zur LED (schützt sie bei der Gegenhalbwelle) |
+| Pi | Kollektor des PC817 → Eingang am MCP23017, PCF8574 oder GPIO, dazu 10 kΩ nach 3,3 V |
+| Pi | Emitter des PC817 → GND des Pi |
+
+Steht eine Achse im Abschnitt, fließt über die Achse ein Strom von wenigen mA, und der Eingang geht auf LOW. Weil das Digitalsignal wechselt, pulst der Ausgang. Die Abfallverzögerung `off_ms` überbrückt das.
+
+Der Optokoppler trennt Gleis und Pi galvanisch. Verbinde die Gleisspannung **nie** direkt mit einem Pin.
+
+**Konfiguration**
+
+```json
+"sensor_poll_ms": 20,
+"sensors": [
+  { "id": "B1", "name": "Hauptgleis Bahnhof", "input": "mcp1:B4",
+    "active_low": true, "on_ms": 0, "off_ms": 600 },
+  { "id": "B2", "name": "Abstellgleis", "input": "pi:5", "active_low": true },
+  { "id": "B3", "name": "Ausfahrt (Link S88)", "input": "s88:3", "off_ms": 300 }
+]
+```
+
+- `input`: Ein Pin am MCP23017 (`mcp1:B4`), PCF8574 (`rel2:6`) oder GPIO (`pi:5`, BCM-Nummer). Alternativ `s88:<Kontakt>` für einen Märklin Link S88 am CAN-Bus der Gleisbox.
+- `active_low`: true für die Optokoppler-Schaltung oben (besetzt = LOW).
+- `on_ms`: Mindestdauer bis „besetzt“. 0 meldet sofort.
+- `off_ms`: Abfallverzögerung bis „frei“. 400–800 ms überbrücken Kontaktaussetzer.
+
+Im Gleisbild-Editor ordnest du die Gleiskacheln eines Abschnitts dem Melder zu (Feld „Melder“). Melder-Pins am MCP23017 bekommen automatisch den internen Pull-up. Für saubere Pegel empfiehlt sich trotzdem der externe 10-kΩ-Widerstand.
+
+## Reedkontakte und Magnete
+
+Ein Reedkontakt ist ein kleiner Glasröhrchen-Schalter, der schließt, wenn ein Magnet darüber fährt. Er ist potentialfrei und kommt deshalb ohne Optokoppler direkt zwischen Eingang und GND. Damit meldest du Zugspitzen, Zugenden und Durchfahrten, auch auf Gleisen ohne isolierte Abschnitte.
+
+![Schaltplan: Reedkontakt als Melder](img/sch_reed.svg)
+
+**Einbau**
+
+- Den Reed zwischen zwei Schwellen in die Gleismitte legen, quer zur Fahrtrichtung, und leicht versenken. Er darf nicht am Mittelleiter oder an den Schleifern anstoßen.
+- Einen kleinen Neodym-Magneten (z. B. 5 × 2 mm) unter die Lok oder unter den letzten Wagen kleben, mittig und mit wenigen Millimetern Abstand zum Reed. Nicht in die Nähe des Lokmotors oder des Schleifers.
+- Erst ausprobieren: Den Zug langsam und schnell überfahren lassen und im Protokoll prüfen, ob jedes Mal „Kontakt … ausgelöst“ erscheint.
+- Mehrere Reeds dürfen parallel am selben Eingang hängen.
+
+**Kurze Impulse gehen nicht verloren.** Ein schneller Zug schließt den Reed nur für wenige Millisekunden. TiRail stellt den Eingang deshalb auf Festhalten:
+
+- Am **MCP23017** speichert der Chip den Pegel beim ersten Wechsel im Interrupt-Capture-Register, bis TiRail ihn liest.
+- Am **GPIO** des Pi meldet ein Flanken-Interrupt den Impuls.
+- Am **PCF8574** gibt es kein Festhalten. Hier `sensor_poll_ms` auf 5 setzen oder den Reed lieber an einen MCP23017 hängen.
+
+**Kontakte konfigurieren** (`kind: contact`)
+
+```json
+{ "id": "R1", "name": "Reed Einfahrt Strecke", "kind": "contact",
+  "input": "mcp1:B6", "active_low": true, "hold_ms": 1000 }
+```
+
+`hold_ms` legt fest, wie lange ein ausgelöster Kontakt in der Oberfläche als „ausgelöst“ (gelb) sichtbar bleibt.
+
+**Abschnitte über Reedkontakte besetzen** (`kind: block`)
+
+Ein Block hat keinen eigenen Eingang. Er wird von Kontakten besetzt und wieder frei gemeldet:
+
+```json
+{ "id": "K1", "name": "Streckenblock", "kind": "block", "toggle_by": ["R1", "R2"] }
+```
+
+- `set_by`: diese Kontakte melden den Block besetzt, z. B. der Reed an der Einfahrt.
+- `clear_by`: diese Kontakte melden ihn frei, z. B. der Reed an der Ausfahrt. Liegt der Magnet unter dem letzten Wagen, ist der Block erst frei, wenn der ganze Zug draußen ist.
+- `toggle_by`: jeder Kontakt schaltet um. Mit einem Reed an jedem Ende funktioniert das in beiden Fahrtrichtungen, solange immer nur ein Zug mit genau einem Magneten im Block ist.
+- Der Zustand eines Blocks bleibt über einen Neustart erhalten. Stimmt er nicht, korrigierst du ihn in der Oberfläche mit „Freigeben“ bzw. „Besetzen“.
+
+Gleiskacheln im Gleisbild ordnest du einem Block genauso zu wie einem Optokoppler-Melder.
+
+## Fertige Rückmelder
+
+**Fertige Alternative:** Handelsübliche s88-Rückmelder für das Mittelleitergleis arbeiten nach demselben Prinzip, viele davon mit Optokopplern. Ein Märklin Link S88 meldet über den CAN-Bus und wird in TiRail mit `s88:<Kontakt>` eingebunden. Rocrail sieht dieselben Meldungen über can2lan.
+
+# Beleuchtung und sonstige Ausgänge
+
+Alles, was nur ein oder aus kennt, legst du in TiRail als **Schalter** an. Welcher Baustein passt, hängt von Spannung und Strom des Verbrauchers ab.
+
+| Verbraucher | Baustein | Beispiel-Ausgang |
+| --- | --- | --- |
+| Einzelne LEDs (Haus, Laterne mit LED) | MCP23017-Pin + Vorwiderstand | `mcp1:B0` |
+| LED-Streifen 12 V, viele LEDs | ULN2803 am MCP23017 oder GPIO | `mcp1:B1` |
+| Glühlampen, Märklin-Beleuchtung 16 V | PCF8574-Relaiskarte | `rel1:0` |
+| Gleisabschnitt stromlos schalten | Relais in der roten Zuleitung des Abschnitts | `rel1:1` |
+| Entkupplungsgleis | Relais, nur als Impuls | `rel1:4` |
+| Große Lasten, 230 V | nicht über diese Anleitung, nur mit Fachkraft | – |
+
+**PCF8574-Relaiskarte anschließen**
+
+![Schaltplan: Beleuchtung und Entkupplungsgleis an der PCF8574-Relaiskarte](img/sch_relais_pcf8574.svg)
+
+- PCF8574 mit 3,3 V versorgen (I2C-Pegel). Die meisten Karten haben eine eigene Versorgung für die Relaisspulen (JD-VCC) mit 5 V. Den Jumper so setzen, wie es die Karte beschreibt.
+- Die Relais schalten meist bei LOW, darum `"invert": true`.
+- Die Adresse mit den Jumpern A0–A2 einstellen. Sie darf nicht mit einem MCP23017 auf demselben Bus kollidieren, denn beide nutzen 0x20–0x27. Ein PCF8574A liegt bei 0x38–0x3F.
+
+```json
+"boards": {
+  "rel1": { "type": "pcf8574", "bus": 1, "address": "0x27", "invert": true },
+  "pi":   { "type": "gpio" }
+},
+"switches": [
+  { "id": "SW1", "name": "Bahnhofsbeleuchtung", "output": "rel1:0" },
+  { "id": "SW2", "name": "Abstellgleis 3 stromlos", "output": "rel1:1" },
+  { "id": "SW3", "name": "Entkupplungsgleis Gleis 2", "output": "rel1:4", "pulse_ms": 800 },
+  { "id": "SW4", "name": "Rauchgenerator", "output": "mcp1:B2", "max_on_s": 120 },
+  { "id": "SW5", "name": "Straßenlaternen (LED)", "output": "pi:23" }
+]
+```
+
+- `pulse_ms`: Der Schalter gibt nur einen Impuls dieser Länge. In der Oberfläche heißt der Knopf dann „Auslösen“.
+- `max_on_s`: Ein Dauer-Schalter schaltet sich nach dieser Zeit selbst ab, als Sicherheit gegen Vergessen.
+- Impuls-Schalter werden nach einem Neustart nie wieder eingeschaltet.
+
+**Abschnitt stromlos schalten:** Den Mittelleiter des Abschnitts an beiden Enden isolieren und die rote Zuleitung über den Schließer des Relais führen. Eine Lok darin bleibt dann stehen, auch wenn sie Fahrbefehle bekommt.
+
+**Entkupplungsgleis:** Die Spule darf nur kurz Strom bekommen. Märklin gibt für das Entkupplungsgleis eine Schaltzeit unter 25 s an. Mit `pulse_ms` (z. B. 800) bist du weit darunter.
+
+# Programm bedienen
+
+Browser und Qt-Client zeigen denselben Stand, weil beide über den Server laufen. Was du an einer Stelle schaltest, erscheint sofort überall, auch Befehle von einer MS2 oder von Rocrail.
+
+![Gleisbild im Browser: Abschnitt B1 ist besetzt (rot)](img/gleisbild.png)
+
+**Browser** (`http://<pi>:8080/`, auch auf dem Handy)
+
+- **Fahrpult:** Schieberegler für die Geschwindigkeit, ◀/▶ für die Richtung (die Lok hält dabei an), „Halt“ und die Funktionstasten.
+- **Gleisbild:** Weiche antippen stellt sie um, Signal antippen schaltet auf das nächste Signalbild, Schalter antippen schaltet ein oder aus. Besetzte Abschnitte sind rot.
+- **Weichen & Signale:** alle Elemente als Liste mit Knöpfen, dazu die Melder. Reedkontakte leuchten kurz gelb, Blöcke lassen sich von Hand freigeben.
+- **Oben:** „Gleis EIN/AUS“ und „Alle Loks halt“. Bei Kurzschluss schaltet die Gleisbox ab, und der Knopf wird rot.
+
+![Liste der Weichen, Signale, Schalter und Melder](img/weichen-signale.png)
+
+**Qt-Client** (`python3 -m client`, auf dem Pi oder dem PC)
+
+- Serveradresse oben eintragen, z. B. `raspberrypi.local:8080`.
+- Links das Fahrpult, rechts Weichen, Signale, Schalter und Melder, in der Mitte das Gleisbild.
+- Menü **Verwaltung:** Loks, Weichen, Signale, Schalter und Melder anlegen und ändern. Gespeichert wird in `config.json` auf dem Pi.
+- **F12** schaltet das Gleis sofort aus.
+
+**Gleisbild zeichnen**
+
+1. „Bearbeiten“ anklicken. Rechts erscheinen die Werkzeuge.
+2. Oben Spalten und Zeilen einstellen.
+3. Ein Werkzeug wählen (Gerade, Diagonale, Bogen, Weiche links/rechts, Signal, Schalter, Text …) und ins Raster klicken.
+4. Drehen: Nochmal auf dieselbe Kachel klicken, rechtsklicken oder die Taste R drücken (Shift+R dreht zurück). Jeder Schritt sind 45°.
+5. Bei Weichen, Signalen und Schaltern unter „Zuordnung“ das Element wählen. Bei Gleiskacheln unter „Melder“ den Abschnitt wählen.
+6. Entf löscht die markierte Kachel. Strg + Mausrad zoomt.
+7. „Speichern“ anklicken. Das Gleisbild erscheint sofort auch im Browser.
+
+**Andere Programme über can2lan**
+
+| Programm | Einstellung |
+| --- | --- |
+| Rocrail | Zentrale „mcs2“, UDP, Host = IP des Pi |
+| JMRI | Märklin CS2, Host = IP des Pi |
+| RailControl | „Märklin CS2 UDP“, Host = IP des Pi |
+
+can2lan nutzt UDP-Port 15731 (Empfang), UDP-Port 15730 (Broadcast) und TCP-Port 15731. Die Lokliste einer CS2 kann die Märklin-App von TiRail noch nicht abrufen. Fahren per Adresse geht.
+
+# Fehlersuche
+
+Die meisten Probleme zeigt das Protokoll: `journalctl -u tirail -f`. Alternativ startest du den Server von Hand mit `-v`.
+
+| Symptom | Wahrscheinliche Ursache | Abhilfe |
+| --- | --- | --- |
+| Unten steht „keine Gleisbox gefunden“ | CAN nicht oben, CAN-H/L vertauscht, Quarz falsch | `ip -details link show can0`, `candump can0`, `oscillator` in config.txt prüfen |
+| „CAN can0: nicht verbunden“ | Interface fehlt oder ist down | Ist `can0-up.service` aktiv? Ist das Overlay geladen? |
+| Gleis geht sofort wieder aus | Kurzschluss oder Überlast | Fahrzeuge und Weichen prüfen. Strom über 1,9 A? |
+| Lok reagiert nicht | Falsche Adresse oder Gleis aus | Adresse laut Lok prüfen, „Gleis EIN“ |
+| Lok fährt, aber der Richtungswechsel klappt nicht | Altes Delta-/MM1-Verhalten | Lok kurz anhalten, Richtung erneut senden |
+| Board „wird simuliert“ im Protokoll | I2C-Adresse falsch oder I2C aus | `i2cdetect -y 1`, Adresse in `boards` anpassen |
+| Servo zittert oder Pi startet neu | Servos hängen am Pi-Netzteil | Eigenes 5-V-Netzteil an V+ des PCA9685 |
+| Servo brummt im Stand | `detach` aus oder Weiche drückt gegen den Anschlag | `detach: true`, Impuls nachjustieren |
+| Relais schaltet verkehrt herum | Aktiv-LOW-Karte | `"invert": true` am Board |
+| Melder flackert zwischen frei und besetzt | `off_ms` zu kurz, schlechter Radkontakt | `off_ms` auf 800 erhöhen, Räder reinigen |
+| Melder bleibt immer besetzt | `active_low` falsch oder Isolierung fehlt | `active_low` umstellen, Isolierstellen prüfen |
+| Reed löst nicht oder nur manchmal aus | Magnet zu weit weg oder falsch ausgerichtet | Magnet tiefer setzen, um 90° drehen, Reed näher an die Oberkante |
+| Block bleibt besetzt, obwohl der Zug weg ist | Zweiter Magnet im Zug, oder ein Kontakt hat den Impuls verpasst | Nur ein Magnet pro Zug bei `toggle_by`, Block von Hand freigeben, Reed an MCP23017 statt PCF8574 |
+| Browser zeigt „getrennt“ | Server läuft nicht oder Port 8080 ist blockiert | `systemctl status tirail`, Firewall |
+
+# Quellen
+
+- TiRail-Repository: <https://github.com/franzhefekranz/tirail>
+- Microchip MCP23017 Datenblatt (25 mA pro Pin, 125 mA VDD)
+- Uhlenbrock Rückmeldemodul 63330, Anleitung (Masse-Meldung bei K- und C-Gleis)
+- Märklin-Anleitung mit Hinweis zur Schaltzeit des Entkupplungsgleises
+- Stummiforum: „Gleisbox als Zentrale“

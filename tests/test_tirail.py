@@ -186,6 +186,61 @@ class EndToEndTest(unittest.IsolatedAsyncioTestCase):
         c.send({"cmd": "save_items", "kind": "locos", "items": [{"id": "X", "address": 999}], "req": 1})
         self.assertEqual((await c.recv("error"))["req"], 1)
 
+    async def test_sensor_debounce_and_s88(self):
+        c = await WsTestClient.connect(self.web_port)
+        st = await c.recv("state")
+        self.assertEqual({s["id"] for s in st["sensors"]}, {"B1", "B2", "B3", "R1", "R2", "K1"})
+        c.send({"cmd": "sim_sensor", "id": "B1", "active": True})
+        m = await c.recv("sensor")
+        self.assertEqual((m["id"], m["occupied"]), ("B1", True))
+        c.send({"cmd": "sim_sensor", "id": "B1", "active": False})
+        t0 = asyncio.get_running_loop().time()
+        m = await c.recv("sensor")
+        self.assertFalse(m["occupied"])
+        self.assertGreaterEqual(asyncio.get_running_loop().time() - t0, 0.5)  # off_ms 600
+        # Link S88 über CAN (Kontakt 3)
+        self.bus.on_receive(P.Frame(P.CMD_S88_EVENT, struct.pack(">HHBBH", 1, 3, 0, 1, 0), response=True))
+        m = await c.recv("sensor")
+        self.assertEqual((m["id"], m["occupied"]), ("B3", True))
+
+    async def test_reed_contacts_and_block(self):
+        c = await WsTestClient.connect(self.web_port)
+        await c.recv("state")
+        # Magnet fährt über R1: nur ein kurzer Impuls, Ruhepegel bleibt HIGH
+        c.send({"cmd": "sim_sensor", "id": "R1", "active": True, "pulse": True})
+        seen = {}
+        for _ in range(2):
+            m = await c.recv("sensor")
+            seen[m["id"]] = m["occupied"]
+        self.assertEqual(seen, {"R1": True, "K1": True})       # Kontakt ausgelöst, Block besetzt
+        m = await c.recv("sensor", timeout=2)                     # hold_ms 1000 → R1 wieder aus
+        self.assertEqual((m["id"], m["occupied"]), ("R1", False))
+        c.send({"cmd": "sim_sensor", "id": "R2", "active": True, "pulse": True})
+        seen = {}
+        for _ in range(2):
+            m = await c.recv("sensor")
+            seen[m["id"]] = m["occupied"]
+        self.assertEqual(seen, {"R2": True, "K1": False})      # Ausfahrt → Block frei
+        c.send({"cmd": "sensor_set", "id": "K1", "occupied": True})
+        m = await c.recv("sensor")
+        self.assertEqual((m["id"], m["occupied"]), ("K1", True))
+
+    async def test_pulse_switch_and_signal(self):
+        c = await WsTestClient.connect(self.web_port)
+        await c.recv("state")
+        c.send({"cmd": "switch", "id": "SW3"})                 # Entkuppler, pulse_ms 800
+        self.assertTrue((await c.recv("switch"))["on"])
+        rel = self.ctrl.hw.outputs["rel1"]
+        self.assertEqual(rel.state[4], False)                   # invert: an = LOW
+        m = await c.recv("switch", timeout=2)
+        self.assertEqual((m["id"], m["on"]), ("SW3", False))
+        self.assertEqual(rel.state[4], True)
+        c.send({"cmd": "signal", "id": "S3", "aspect": "Hp1"})
+        await c.recv("signal")
+        self.assertEqual(rel.state[3], False)                   # Spule Hp1 bestromt
+        await asyncio.sleep(0.6)
+        self.assertEqual((rel.state[2], rel.state[3]), (True, True))  # beide Spulen wieder aus
+
     async def test_static_files(self):
         r, w = await asyncio.open_connection("127.0.0.1", self.web_port)
         w.write(b"GET / HTTP/1.1\r\nHost: x\r\n\r\n")

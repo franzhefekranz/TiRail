@@ -22,14 +22,19 @@ Modellbahnsteuerung für den Raspberry Pi. Die Delta-Loks fahren über eine Mär
 - **Delta-Loks** werden als Märklin-Motorola-Loks angesprochen (`"protocol": "mm"`). DCC ist ebenfalls möglich.
 - **Weichen** laufen über Servos an einem PCA9685 (16 Kanäle, I2C). Die Stellbewegung ist langsam und einstellbar. Nach dem Stellen wird das Servo abgeschaltet, damit es nicht brummt. Optional schaltet ein Rückmelde-Ausgang mit. Die Kalibrierung geht live aus der Qt-Oberfläche.
 - **Signale** haben beliebig viele Signalbilder, jedes Bild setzt eine Gruppe von Ausgängen.
-- **Schalter** sind einfache Ausgänge, z. B. Relais am PCF8574, Beleuchtung oder stromlose Abschnitte.
+- **Schalter** sind einfache Ausgänge, z. B. Relais am PCF8574, Beleuchtung oder stromlose Abschnitte. Mit `pulse_ms` geben sie nur einen kurzen Impuls (Entkupplungsgleis), mit `max_on_s` schalten sie sicherheitshalber selbst ab.
+- **Melder** für die Gleisbesetztmeldung lesen Eingänge am MCP23017, PCF8574 oder an GPIO-Pins (Optokoppler am isolierten Gleisabschnitt) oder Link-S88-Meldungen vom CAN-Bus (`s88:<Kontakt>`). Sie sind entprellt und haben eine Abfallverzögerung. Besetzte Abschnitte erscheinen im Gleisbild rot.
+- **Reedkontakte** (`kind: contact`) erkennen Magnete unter Loks oder Wagen. Kurze Impulse gehen nicht verloren: Am MCP23017 hält der Chip sie per Interrupt-Capture fest, am GPIO ein Flanken-Interrupt. **Block-Melder** (`kind: block`) werden von Reedkontakten besetzt und frei gemeldet und behalten ihren Zustand über einen Neustart.
+- **Formsignale** mit Spulenantrieb gehen über `pulse_ms` am Signal: Die Ausgänge des Signalbilds werden nur kurz eingeschaltet.
 - **Ausgänge** gehen über die GPIO-Pins des Pi, MCP23017 (16 Pins) oder PCF8574 (8 Pins). Invertierung pro Board ist möglich, weil Relaismodule meist bei LOW schalten.
 - **Gleisbild-Stellpult** mit 45°-Kacheln. Im Qt-Client gibt es einen Editor, im Browser die Anzeige und Bedienung.
 - **can2lan** ist eingebaut. Andere Programme können gleichzeitig fahren, und ihre Befehle erscheinen sofort in TiRail. Das gilt umgekehrt genauso. Auch eine zusätzlich angesteckte MS2 bleibt synchron.
 - Weichen-, Signal- und Schalterstellungen bleiben über einen Neustart erhalten (`data/state.json`).
 - Der **Server** braucht nur die Python-Standardbibliothek (≥ 3.10). Nur für GPIO-Ausgänge wird `gpiozero` gebraucht, das auf Raspberry Pi OS schon vorinstalliert ist.
 
-Noch nicht enthalten sind Rückmelder bzw. Belegtmeldung, Blöcke, Fahrstraßen, Automatik, mfx-Anmeldung und das Config-Streaming der Märklin-App (Lokliste der CS2).
+Noch nicht enthalten sind Blöcke, Fahrstraßen, Automatik, mfx-Anmeldung und das Config-Streaming der Märklin-App (Lokliste der CS2).
+
+Die ausführliche Anleitung mit Hardware-Aufbau steht in [docs/anleitung.md](docs/anleitung.md). Als PDF wird sie bei jedem Push automatisch gebaut (GitHub Actions → „Dokumentation als PDF“ → Artefakt `TiRail-Dokumentation`).
 
 ## Hardware
 

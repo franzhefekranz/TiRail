@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6e7781"/>
+    </marker>
+  </defs>
+  <rect width="760" height="500" fill="#ffffff"/>
+  <text x="24" y="32" font-size="15" font-weight="600" fill="#1f2328">Ein Raspberry Pi steuert Gleisbox, Servos, Signale, Melder und Relais</text>
+
+  <g fill="none" stroke="#6e7781" stroke-width="1.25">
+    <path d="M224 108H290" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M124 136V160" marker-end="url(#a)"/>
+    <path d="M124 216V260"/>
+    <path d="M224 296H290" marker-end="url(#a)"/>
+    <path d="M470 108H536" marker-end="url(#a)"/>
+    <path d="M470 188H536" marker-end="url(#a)"/>
+    <path d="M470 268H536" marker-end="url(#a)"/>
+    <path d="M380 360V380H134V400" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M380 380V400" marker-end="url(#a)"/>
+    <path d="M380 380H626V400" marker-end="url(#a)"/>
+  </g>
+
+  <rect x="290" y="70" width="180" height="290" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="380" y="96" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Raspberry Pi</text>
+  <text x="380" y="122" text-anchor="middle" fill="#1f2328">TiRail-Server</text>
+  <text x="380" y="146" text-anchor="middle" font-size="11.5" fill="#57606a">CAN-HAT (can0)</text>
+  <text x="380" y="166" text-anchor="middle" font-size="11.5" fill="#57606a">I2C-Bus (SDA/SCL)</text>
+  <text x="380" y="186" text-anchor="middle" font-size="11.5" fill="#57606a">GPIO-Pins</text>
+  <text x="380" y="210" text-anchor="middle" font-size="11.5" fill="#57606a">LAN/WLAN</text>
+
+  <g fill="none" stroke="#6e7781" stroke-width="1.25">
+    <rect x="24" y="80" width="200" height="56" rx="8"/>
+    <rect x="24" y="160" width="200" height="56" rx="8"/>
+    <rect x="24" y="260" width="200" height="72" rx="8"/>
+    <rect x="536" y="80" width="200" height="56" rx="8"/>
+    <rect x="536" y="160" width="200" height="56" rx="8"/>
+    <rect x="536" y="240" width="200" height="56" rx="8"/>
+    <rect x="44" y="400" width="180" height="48" rx="8"/>
+    <rect x="290" y="400" width="180" height="48" rx="8"/>
+    <rect x="536" y="400" width="180" height="48" rx="8"/>
+  </g>
+
+  <text x="124" y="103" text-anchor="middle" font-weight="600" fill="#1f2328">Gleisbox 60116</text>
+  <text x="124" y="122" text-anchor="middle" font-size="11.5" fill="#57606a">CAN, 250 kbit/s</text>
+  <text x="124" y="183" text-anchor="middle" font-weight="600" fill="#1f2328">Gleis</text>
+  <text x="124" y="202" text-anchor="middle" font-size="11.5" fill="#57606a">Delta-Loks (Motorola)</text>
+  <text x="124" y="283" text-anchor="middle" font-weight="600" fill="#1f2328">Besetztmelder</text>
+  <text x="124" y="302" text-anchor="middle" font-size="11.5" fill="#57606a">isolierte Außenschiene</text>
+  <text x="124" y="318" text-anchor="middle" font-size="11.5" fill="#57606a">über Optokoppler</text>
+
+  <text x="636" y="103" text-anchor="middle" font-weight="600" fill="#1f2328">PCA9685</text>
+  <text x="636" y="122" text-anchor="middle" font-size="11.5" fill="#57606a">Servos stellen Weichen</text>
+  <text x="636" y="183" text-anchor="middle" font-weight="600" fill="#1f2328">MCP23017 / GPIO</text>
+  <text x="636" y="202" text-anchor="middle" font-size="11.5" fill="#57606a">LED-Signale, Lampen, Melder</text>
+  <text x="636" y="263" text-anchor="middle" font-weight="600" fill="#1f2328">PCF8574 + Relais</text>
+  <text x="636" y="282" text-anchor="middle" font-size="11.5" fill="#57606a">Beleuchtung, Entkuppler</text>
+
+  <text x="257" y="100" text-anchor="middle" font-size="11.5" fill="#57606a">CAN</text>
+  <text x="503" y="100" text-anchor="middle" font-size="11.5" fill="#57606a">I2C</text>
+  <text x="257" y="288" text-anchor="middle" font-size="11.5" fill="#57606a">Eingang</text>
+
+  <text x="134" y="428" text-anchor="middle" fill="#1f2328">Browser (Handy, PC)</text>
+  <text x="380" y="428" text-anchor="middle" fill="#1f2328">Qt-Client</text>
+  <text x="626" y="428" text-anchor="middle" fill="#1f2328">Rocrail, JMRI, App</text>
+  <text x="250" y="374" text-anchor="middle" font-size="11.5" fill="#57606a">WebSocket :8080</text>
+  <text x="512" y="374" text-anchor="middle" font-size="11.5" fill="#57606a">can2lan :15731</text>
+</svg>
