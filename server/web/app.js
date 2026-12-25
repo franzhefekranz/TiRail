@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Taxis Instruments
 "use strict";
 
-const S = { locos: {}, turnouts: {}, signals: {}, switches: {}, sensors: {}, layout: null,
+const S = { locos: {}, turnouts: {}, signals: {}, switches: {}, sensors: {}, turntables: {}, layout: null,
             tileDefs: {}, dirs: [], power: null, devices: [], can: null };
 let ws = null;
 const $ = (q) => document.querySelector(q);
@@ -32,15 +32,17 @@ function onMessage(m) {
   switch (m.type) {
     case "state":
       S.locos = byId(m.locos); S.turnouts = byId(m.turnouts); S.signals = byId(m.signals);
-      S.switches = byId(m.switches); S.sensors = byId(m.sensors || []); S.layout = m.layout; S.tileDefs = m.tile_defs;
+      S.switches = byId(m.switches); S.sensors = byId(m.sensors || []); S.turntables = byId(m.turntables || []);
+      S.layout = m.layout; S.tileDefs = m.tile_defs;
       S.dirs = m.directions; S.power = m.power; S.devices = m.devices; S.can = m.can;
-      renderAll(); break;
+      renderAll(); renderTurntables(); break;
     case "power": S.power = m.on; if (m.overload) toast("Überlast / Kurzschluss – Gleis aus"); renderPower(); break;
     case "loco": S.locos[m.loco.id] = m.loco; updateLoco(m.loco); break;
     case "turnout": if (S.turnouts[m.id]) S.turnouts[m.id].state = m.state; renderItems(); drawPanel(); break;
     case "signal": if (S.signals[m.id]) S.signals[m.id].aspect = m.aspect; renderItems(); drawPanel(); break;
     case "switch": if (S.switches[m.id]) S.switches[m.id].on = m.on; renderItems(); drawPanel(); break;
     case "sensor": if (S.sensors[m.id]) S.sensors[m.id].occupied = m.occupied; renderItems(); drawPanel(); break;
+    case "turntable": S.turntables[m.turntable.id] = m.turntable; renderTurntables(); break;
     case "layout": S.layout = m.layout; drawPanel(); break;
     case "devices": S.devices = m.devices; renderFooter(); break;
     case "error": toast(m.message); break;
@@ -172,6 +174,25 @@ function renderItems() {
       d.append(btn(b.occupied ? "Freigeben" : "Besetzen",
                    () => send({ cmd: "sensor_set", id: b.id, occupied: !b.occupied })));
     se.appendChild(d);
+  }
+}
+function renderTurntables() {
+  const box = $("#turntables"); if (!box) return;
+  box.innerHTML = "";
+  $("#h-turntables").style.display = Object.keys(S.turntables).length ? "" : "none";
+  for (const d of Object.values(S.turntables)) {
+    const lage = !d.homed ? "nicht referenziert" :
+      (d.track ? `Gleis ${d.track}` : "zwischen den Gleisen") + ` · ${d.angle.toFixed(1)}°`;
+    const it = item(d.name, d.busy ? "fährt …  " + lage : lage, d.busy ? "#d29922" : d.homed ? "#2ea043" : "#8b949e");
+    it.classList.add("tt");
+    const tracks = Object.keys(d.tracks || {}).sort((x, y) => (+x) - (+y));
+    for (const t of tracks)
+      it.append(btn(`Gl. ${t}`, () => send({ cmd: "turntable", id: d.id, action: "track", track: t }), d.track === t));
+    it.append(btn("◀", () => send({ cmd: "turntable", id: d.id, action: "step", dir: -1 })),
+              btn("Wenden", () => send({ cmd: "turntable", id: d.id, action: "turn" })),
+              btn("▶", () => send({ cmd: "turntable", id: d.id, action: "step", dir: 1 })),
+              btn(d.busy ? "Halt" : "Referenz", () => send({ cmd: "turntable", id: d.id, action: d.busy ? "stop" : "home" })));
+    box.appendChild(it);
   }
 }
 function item(name, state, color) {

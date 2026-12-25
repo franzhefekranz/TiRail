@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="760" height="560" fill="#fff"/>
+  <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">Drehscheibe: Schrittmotor 28BYJ-48 und Hall-Sensor</text>
+  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">Motor über ULN2003 an vier GPIO-Pins, Nullpunkt über Hall-Sensor A3144 und Magnet im Zahnrad.</text>
+  <rect x="30" y="80" width="150" height="238" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="105.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">Raspberry Pi</text>
+  <text x="105.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">Stiftleiste (Pin-Nr.)</text>
+  <polyline points="180,120 194,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">5 V (2)</text>
+  <polyline points="180,142 194,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="146" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 5 (29)</text>
+  <polyline points="180,164 194,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="168" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 12 (32)</text>
+  <polyline points="180,186 194,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="190" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 13 (33)</text>
+  <polyline points="180,208 194,208" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="212" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 19 (35)</text>
+  <polyline points="180,230 194,230" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="234" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GND (34)</text>
+  <polyline points="180,252 194,252" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="256" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">3,3 V (17)</text>
+  <polyline points="180,274 194,274" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="278" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 26 (37)</text>
+  <polyline points="180,296 194,296" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="300" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GND (39)</text>
+  <rect x="330" y="91" width="150" height="172" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="405.0" y="109" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">ULN2003-Platine</text>
+  <text x="405.0" y="122" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">Set mit dem Motor</text>
+  <polyline points="316,131 330,131" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="336" y="135" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">IN1</text>
+  <polyline points="316,153 330,153" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="336" y="157" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">IN2</text>
+  <polyline points="316,175 330,175" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="336" y="179" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">IN3</text>
+  <polyline points="316,197 330,197" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="336" y="201" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">IN4</text>
+  <polyline points="316,219 330,219" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="336" y="223" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">+ 5 V</text>
+  <polyline points="316,241 330,241" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="336" y="245" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">− GND</text>
+  <polyline points="480,131 494,131" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="474" y="135" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">A</text>
+  <polyline points="480,153 494,153" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="474" y="157" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">B</text>
+  <polyline points="480,175 494,175" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="474" y="179" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">C</text>
+  <polyline points="480,197 494,197" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="474" y="201" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">D</text>
+  <polyline points="480,219 494,219" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="474" y="223" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">+</text>
+  <polyline points="194,142 250,142 250,131 316,131" fill="none" stroke="#0969da" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="194,164 262,164 262,153 316,153" fill="none" stroke="#0969da" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="194,186 274,186 274,175 316,175" fill="none" stroke="#0969da" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="194,208 286,208 286,197 316,197" fill="none" stroke="#0969da" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="600" y="91" width="130" height="150" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="665.0" y="109" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">28BYJ-48</text>
+  <text x="665.0" y="122" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">5 V, Stecker 5-pol.</text>
+  <polyline points="586,131 600,131" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="606" y="135" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">blau</text>
+  <polyline points="586,153 600,153" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="606" y="157" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">rosa</text>
+  <polyline points="586,175 600,175" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="606" y="179" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">gelb</text>
+  <polyline points="586,197 600,197" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="606" y="201" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">orange</text>
+  <polyline points="586,219 600,219" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="606" y="223" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">rot</text>
+  <polyline points="494,131 586,131" fill="none" stroke="#0969da" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="494,153 586,153" fill="none" stroke="#bf3989" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="494,175 586,175" fill="none" stroke="#bf8700" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="494,197 586,197" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="494,219 586,219" fill="none" stroke="#cf222e" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="665" y="270" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal">Ritzel 12 Z. → Zahnrad 40 Z.</text>
+  <text x="665" y="285" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal">auf dem Königszapfen</text>
+  <rect x="470" y="360" width="160" height="106" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="550.0" y="378" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">A3144 (TO-92S)</text>
+  <text x="550.0" y="391" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">Schrift zum Magneten</text>
+  <polyline points="456,400 470,400" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="476" y="404" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">3 OUT</text>
+  <polyline points="456,422 470,422" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="476" y="426" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">1 VCC</text>
+  <polyline points="456,444 470,444" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="476" y="448" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">2 GND</text>
+  <polyline points="194,120 300,120 300,219 316,219" fill="none" stroke="#cf222e" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="300,219 300,422 456,422" fill="none" stroke="#cf222e" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="300" cy="219" r="3.2" fill="#cf222e"/>
+  <polyline points="194,230 238,230 238,241 316,241" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="194,296 226,296 226,444 456,444" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="194,252 410,252 410,330" fill="none" stroke="#cf222e" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="410,330 410,338" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="404" y="338" width="12" height="24" rx="1" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <polyline points="410,362 410,370" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="422" y="354" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">10 kΩ</text>
+  <polyline points="410,370 410,400" fill="none" stroke="#1a7f37" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="410" cy="400" r="3.2" fill="#1a7f37"/>
+  <polyline points="194,274 214,274 214,400 456,400" fill="none" stroke="#1a7f37" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="30" y="490" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">Der A3144 braucht mindestens 4,5 V; sein Ausgang zieht nach GND</text>
+  <text x="30" y="505" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">(offener Kollektor). Der Pull-up an 3,3 V schützt den Eingang des Pi.</text>
+  <text x="30" y="520" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">Magnet 3 × 2 mm bündig im Zahnrad, Südpol zum Sensor.</text>
+  <text x="470" y="490" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">config.json:</text>
+  <text x="470" y="505" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">"coils": ["pi:5", "pi:12", "pi:13", "pi:19"],</text>
+  <text x="470" y="520" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">"hall": "pi:26"</text>
+</svg>

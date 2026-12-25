@@ -36,6 +36,7 @@ main { padding: 6px 14px 30px; }
 .item { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px;
   display: flex; align-items: center; gap: 10px; min-width: 220px; }
 .item .name { flex: 1; }
+.item.tt { flex-wrap: wrap; width: 100%; } .item.tt .name { flex-basis: calc(100% - 30px); }
 .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; background: var(--muted); }
 h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 18px 0 8px; }
 .canvaswrap { overflow: auto; background: #0f1215; border: 1px solid var(--line); border-radius: 10px; }

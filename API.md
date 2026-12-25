@@ -21,12 +21,14 @@ Direkt nach dem Verbinden schickt der Server den kompletten Zustand (`{"type": "
 | `switch` | `id`, `on` (weglassen = umschalten) | Ausgang schalten. Bei `pulse_ms` löst jeder Befehl einen Impuls aus |
 | `sim_sensor` | `id`, `active`, `pulse` | Nur Simulation: Melder setzen, mit `pulse` nur kurzer Impuls (Reed) |
 | `sensor_set` | `id`, `occupied` (weglassen = umschalten) | Block-Melder von Hand korrigieren |
+| `turntable` | `id`, `action` (`home`/`track`/`turn`/`step`/`jog`/`angle`/`stop`), dazu `track`, `dir` (+1 rechts, −1 links) oder `deg` | Drehscheibe fahren. Die Fahrt läuft im Hintergrund, Fortschritt kommt als `turntable` |
+| `turntable_teach` | `id`, `track` | Aktuellen Bühnenwinkel als Gleis speichern (`config.json`) |
 | `save_layout` | `layout` | Gleisbild speichern |
-| `save_items` | `kind` (`locos`/`turnouts`/`signals`/`switches`/`sensors`), `items` | Liste ersetzen, speichert in `config.json` |
+| `save_items` | `kind` (`locos`/`turnouts`/`signals`/`switches`/`sensors`/`turntables`), `items` | Liste ersetzen, speichert in `config.json` |
 
 ## Meldungen (Server → Client)
 
-`state`, `power` (`on`, `overload`), `loco` (`loco`), `turnout` (`id`, `state`), `signal` (`id`, `aspect`), `switch` (`id`, `on`), `sensor` (`id`, `occupied`), `layout`, `devices`, `ok`, `error` (`message`).
+`state`, `power` (`on`, `overload`), `loco` (`loco`), `turnout` (`id`, `state`), `signal` (`id`, `aspect`), `switch` (`id`, `on`), `sensor` (`id`, `occupied`), `turntable` (`turntable` mit `angle`, `track`, `busy`, `homed`), `layout`, `devices`, `ok`, `error` (`message`).
 
 ## Gleisbild
 

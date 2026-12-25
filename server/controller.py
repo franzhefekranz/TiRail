@@ -17,6 +17,7 @@ from typing import Any, Callable
 from . import protocol as P
 from .canbus import CanHub
 from .hardware import Hardware, Sensor, ServoTurnout, Signal, Switch
+from .turntable import Turntable
 
 log = logging.getLogger("tirail.ctrl")
 
@@ -41,7 +42,8 @@ TILE_DEFS: dict[str, dict] = {
     "label":         {"label": "Text",            "base": [], "text": True},
 }
 
-ITEM_KINDS = ("locos", "turnouts", "signals", "switches", "sensors")
+ITEM_KINDS = ("locos", "turnouts", "signals", "switches", "sensors", "turntables")
+MM_ACCESSORY_BASE = 0x3000     # UID eines Motorola-Magnetartikels = 0x3000 + Adresse - 1
 
 
 def _atomic_write_json(path: Path, data: Any):
@@ -69,6 +71,7 @@ class Controller:
         self.signals: dict[str, Signal] = {}
         self.switches: dict[str, Switch] = {}
         self.sensors: dict[str, Sensor] = {}
+        self.turntables: dict[str, Turntable] = {}
         self._s88_raw: dict[int, bool] = {}
         self._s88_pulse: set[int] = set()
         self._timers: dict[str, asyncio.TimerHandle] = {}
@@ -126,6 +129,23 @@ class Controller:
                     continue
             self.sensors[s.id] = s
 
+        old_tt = self.turntables
+        self.turntables = {}
+        for c in self.cfg.get("turntables", []):
+            prev = old_tt.get(c.get("id"))
+            if prev and prev.busy:
+                prev.stop()
+            try:
+                tt = Turntable(c, self.hw)
+            except Exception as e:
+                msg = f"Drehscheibe {c.get('id')}: {e}"
+                log.error(msg)
+                self.hw.errors.append(msg)
+                continue
+            if prev and not prev.busy:             # Referenz und Lage behalten
+                tt.pos, tt.phase, tt.track = prev.pos, prev.phase, prev.track
+            self.turntables[tt.id] = tt
+
     async def start(self):
         self.build_items()
         lp = self.data_dir / "layout.json"
@@ -158,6 +178,9 @@ class Controller:
         for bid, occ in saved.get("blocks", {}).items():
             if bid in self.sensors and self.sensors[bid].kind == "block":
                 self.sensors[bid].occupied = bool(occ)
+        for tt in self.turntables.values():
+            if tt.cfg.get("home_on_start", True):
+                self._turntable_run(tt, "home")
         asyncio.ensure_future(self._ping_loop())
         asyncio.ensure_future(self._sensor_loop())
         if self.cfg.get("can", {}).get("power_on_start", False):
@@ -250,6 +273,16 @@ class Controller:
             self._s88_raw[info["contact"]] = bool(info["new"])
             if info["new"]:
                 self._s88_pulse.add(info["contact"])
+        elif kind == "accessory" and not frame.response and info["power"]:
+            uid = info["uid"] or 0
+            if MM_ACCESSORY_BASE <= uid < MM_ACCESSORY_BASE + 0x400:
+                adr = uid - MM_ACCESSORY_BASE + 1
+                for tt in self.turntables.values():
+                    act = tt.action_for_accessory(adr, info["position"])
+                    if act:
+                        log.info("Drehscheibe %s: Magnetartikel %d %s -> %s", tt.id, adr,
+                                 "grün" if info["position"] else "rot", act[0])
+                        self._turntable_action(tt, *act)
         elif kind == "ping":
             uid = info["uid"]
             if uid != self.builder.uid:
@@ -292,6 +325,7 @@ class Controller:
             "signals": [{**s.cfg, "aspect": s.aspect} for s in self.signals.values()],
             "switches": [{**w.cfg, "on": w.on} for w in self.switches.values()],
             "sensors": [{**s.cfg, "occupied": s.occupied} for s in self.sensors.values()],
+            "turntables": [t.public() for t in self.turntables.values()],
             "layout": self.layout,
             "tile_defs": TILE_DEFS,
             "directions": DIRECTIONS,
@@ -466,6 +500,83 @@ class Controller:
             s.occupied = new
             self._sensor_changed(s)
 
+    # ----------------------------------------------------------- Drehscheibe
+    def _turntable(self, msg) -> Turntable:
+        tt = self.turntables.get(msg.get("id"))
+        if not tt:
+            raise ValueError(f"Drehscheibe '{msg.get('id')}' unbekannt")
+        return tt
+
+    def _broadcast_turntable(self, tt: Turntable):
+        self.broadcast({"type": "turntable", "turntable": tt.public()})
+
+    def _turntable_run(self, tt: Turntable, action: str, *args):
+        """Fahrt im Hintergrund-Thread; Fortschritt und Ende gehen an alle Oberflächen."""
+        async def run():
+            fn = {"home": tt.home, "track": tt.goto_track, "turn": tt.turn, "step": tt.step,
+                  "jog": tt.jog, "angle": tt.goto_angle}[action]
+            task = asyncio.ensure_future(asyncio.to_thread(fn, *args))
+            await asyncio.sleep(0.05)
+            self._broadcast_turntable(tt)
+            try:
+                await task
+            except Exception as e:
+                log.error("Drehscheibe %s: %s", tt.id, e)
+                self.broadcast({"type": "error", "message": f"Drehscheibe {tt.id}: {e}"})
+            self._broadcast_turntable(tt)
+        return asyncio.ensure_future(run())
+
+    def _turntable_action(self, tt: Turntable, action: str, arg=None):
+        if action == "stop":
+            tt.stop()
+        elif action == "input":
+            pass                                   # Programmiermodus der 7686 – hier nicht nötig
+        elif action in ("dir-", "dir+"):
+            tt.clockwise = action == "dir+"
+        elif tt.busy:
+            log.warning("Drehscheibe %s fährt noch – %s verworfen", tt.id, action)
+        elif action in ("step-", "step+"):
+            self._turntable_run(tt, "step", 1 if action == "step+" else -1)
+        elif action == "track":
+            self._turntable_run(tt, "track", arg)
+        else:
+            self._turntable_run(tt, action)
+
+    async def cmd_turntable(self, msg):
+        """action: home | track (track) | turn | step (dir +1/-1) | jog (deg) | angle (deg) | stop"""
+        tt = self._turntable(msg)
+        action = msg.get("action", "")
+        if action == "stop":
+            tt.stop()
+            return
+        if action not in ("home", "track", "turn", "step", "jog", "angle"):
+            raise ValueError(f"Unbekannte Drehscheiben-Aktion: {action}")
+        if tt.busy:
+            raise ValueError(f"Drehscheibe {tt.id} fährt noch")
+        if action == "track":
+            if str(msg.get("track")) not in tt.tracks:
+                raise ValueError(f"Gleis {msg.get('track')} ist nicht eingemessen")
+            self._turntable_run(tt, "track", str(msg["track"]))
+        elif action == "step":
+            self._turntable_run(tt, "step", int(msg.get("dir", 1)))
+        elif action in ("jog", "angle"):
+            self._turntable_run(tt, action, float(msg.get("deg", 0)))
+        else:
+            self._turntable_run(tt, action)
+
+    async def cmd_turntable_teach(self, msg):
+        """Aktuellen Bühnenwinkel als Gleis speichern (config.json)."""
+        tt = self._turntable(msg)
+        if tt.angle is None:
+            raise ValueError(f"Drehscheibe {tt.id} ist noch nicht referenziert")
+        track = str(msg.get("track", "")).strip()
+        if not track:
+            raise ValueError("Gleisnummer fehlt")
+        tt.cfg.setdefault("tracks", {})[track] = round(tt.angle % 360, 2)
+        tt.track = track
+        self._save_config()
+        self._broadcast_turntable(tt)
+
     async def cmd_save_layout(self, msg):
         layout = msg.get("layout")
         if not isinstance(layout, dict) or not isinstance(layout.get("tiles"), list):
@@ -488,7 +599,7 @@ class Controller:
             raise ValueError("Jedes Element braucht eine eindeutige id")
         clean = [{k: v for k, v in i.items()
                   if k not in ("state", "aspect", "on", "occupied", "speed", "direction",
-                               "functions_on")}
+                               "functions_on", "angle", "track", "busy", "homed")}
                  for i in items]
         if kind == "locos":
             for c in clean:

@@ -241,6 +241,44 @@ class EndToEndTest(unittest.IsolatedAsyncioTestCase):
         await asyncio.sleep(0.6)
         self.assertEqual((rel.state[2], rel.state[3]), (True, True))  # beide Spulen wieder aus
 
+    async def _turntable_until(self, c, ok):
+        while True:
+            m = (await c.recv("turntable", timeout=5))["turntable"]
+            if not m["busy"] and ok(m):
+                return m
+
+    async def test_turntable(self):
+        c = await WsTestClient.connect(self.web_port)
+        st = await c.recv("state")
+        self.assertEqual(st["turntables"][0]["id"], "D1")
+        for _ in range(50):                      # Referenzfahrt beim Start
+            if self.ctrl.turntables["D1"].pos is not None and not self.ctrl.turntables["D1"].busy:
+                break
+            await asyncio.sleep(0.02)
+        c.send({"cmd": "turntable", "id": "D1", "action": "track", "track": 2})
+        tt = await self._turntable_until(c, lambda m: m["track"] == "2")
+        self.assertEqual(tt["track"], "2")
+        self.assertAlmostEqual(tt["angle"], 75.0, delta=0.1)
+        c.send({"cmd": "turntable", "id": "D1", "action": "turn"})
+        tt = await self._turntable_until(c, lambda m: abs(m["angle"] - 255.0) < 0.1)
+        self.assertAlmostEqual(tt["angle"], 255.0, delta=0.1)
+        # Märklin-App über can2lan: Magnetartikel 229 rot = Gleis 1 (wie Drehscheibe 7686)
+        r, w = await asyncio.open_connection("127.0.0.1", self.lan_port)
+        w.write(P.Frame(P.CMD_ACCESSORY, struct.pack(">IBB", 0x3000 + 228, 0, 1), hash=0x1234).to_lan())
+        tt = await self._turntable_until(c, lambda m: m["track"] == "1")
+        self.assertAlmostEqual(tt["angle"] % 180, 90.0, delta=0.1)
+        w.close()
+        # Kabelbereich: Bühne bleibt immer in cable_min .. cable_min + 360
+        self.assertTrue(-90.0 <= tt["angle"] < 270.0)
+        c.send({"cmd": "turntable", "id": "D1", "action": "jog", "deg": 2.5})
+        tt = await self._turntable_until(c, lambda m: m["track"] is None)
+        await asyncio.sleep(0.1)
+        c.send({"cmd": "turntable_teach", "id": "D1", "track": "4"})
+        tt = await self._turntable_until(c, lambda m: "4" in m["tracks"])
+        self.assertEqual(tt["track"], "4")
+        saved = json.loads(self.cfg_path.read_text())
+        self.assertIn("4", saved["turntables"][0]["tracks"])
+
     async def test_static_files(self):
         r, w = await asyncio.open_connection("127.0.0.1", self.web_port)
         w.write(b"GET / HTTP/1.1\r\nHost: x\r\n\r\n")

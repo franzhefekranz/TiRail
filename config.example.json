@@ -221,5 +221,37 @@
         "R2"
       ]
     }
+  ],
+  "turntables": [
+    {
+      "id": "D1",
+      "name": "Drehscheibe Bw",
+      "coils": [
+        "pi:5",
+        "pi:12",
+        "pi:13",
+        "pi:19"
+      ],
+      "hall": "pi:26",
+      "hall_active_low": true,
+      "motor_halfsteps": 4076,
+      "gear": [
+        12,
+        40
+      ],
+      "step_ms": 2.5,
+      "start_ms": 6.0,
+      "ramp_steps": 300,
+      "backlash_deg": 1.5,
+      "zero_deg": 0.0,
+      "cable_min_deg": -90.0,
+      "tracks": {
+        "1": 90.0,
+        "2": 75.0,
+        "3": 105.0
+      },
+      "address": 225,
+      "home_on_start": true
+    }
   ]
 }
