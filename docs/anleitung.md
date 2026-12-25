@@ -37,6 +37,7 @@ Für eine kleine Anlage reichen ein Pi mit CAN-HAT, die Gleisbox und je ein Baus
 | Optokoppler PC817, Dioden 1N4148, Widerstände | Besetztmelder | Siehe Kapitel Gleisbesetztmeldung |
 | Reedkontakte + kleine Neodym-Magnete | Kontaktmelder, Blöcke | Reed zwischen die Schwellen, Magnet unter Lok oder Wagen |
 | ULN2803 (optional) | LED-Streifen, 12-V-Lampen | 8 Darlington-Ausgänge, schaltet gegen GND |
+| Schrittmotor 28BYJ-48 + ULN2003-Platine (optional) | Drehscheibe | Set für ca. 3 €, dazu Hall-Sensor A3144, Magnet 3 × 2 mm, 10 kΩ, Kugellager 623ZZ |
 
 # Raspberry Pi vorbereiten und TiRail installieren
 
@@ -386,6 +387,48 @@ Alles, was nur ein oder aus kennt, legst du in TiRail als **Schalter** an. Welch
 **Abschnitt stromlos schalten:** Den Mittelleiter des Abschnitts an beiden Enden isolieren und die rote Zuleitung über den Schließer des Relais führen. Eine Lok darin bleibt dann stehen, auch wenn sie Fahrbefehle bekommt.
 
 **Entkupplungsgleis:** Die Spule darf nur kurz Strom bekommen. Märklin gibt für das Entkupplungsgleis eine Schaltzeit unter 25 s an. Mit `pulse_ms` (z. B. 800) bist du weit darunter.
+
+# Drehscheibe
+
+TiRail steuert eine Drehscheibe mit Schrittmotor direkt über vier GPIO-Pins. Die Laserteile dafür (Grube, Bühne, Antrieb mit Zahnrädern, Kugellager und Sensorhalter, passend zum Märklin C-Gleis) gibt es im Repository [TiH0](https://github.com/franzhefekranz/TiH0), Modell `Drehscheibe_Ringlokschuppen`. Dort stehen auch Stückliste und Einbau.
+
+![Schaltplan: Drehscheibe mit Schrittmotor und Hall-Sensor](img/sch_drehscheibe.svg)
+
+**Mechanik in Kürze**
+
+- Schrittmotor 28BYJ-48 (5 V) mit Ritzel 12 Z. auf Zahnrad 40 Z. am Königszapfen: rund 13 600 Halbschritte je Bühnenumdrehung, am Bühnenende etwa 0,06 mm je Schritt.
+- Nullpunkt: Magnet im Zahnrad über dem Hall-Sensor. Nach dem Start fährt die Bühne einmal langsam dorthin (Referenzfahrt).
+- Das Bühnengleis bekommt seinen Strom über eine flexible Litze durch den Grubenboden. TiRail dreht die Bühne deshalb nie mehr als eine Umdrehung (`cable_min_deg` bis `cable_min_deg` + 360°). Beim Märklin-Dreileitersystem gibt es beim Wenden keinen Kurzschluss, Trennstellen sind nicht nötig.
+- Das Getriebe des Motors hat etwas Spiel. TiRail fährt jedes Ziel deshalb immer aus derselben Richtung an (`backlash_deg`).
+- Im Stillstand ist der Motor stromlos, das Getriebe hält die Bühne.
+
+**Konfiguration** (`turntables` in `config.json`)
+
+```json
+{ "id": "D1", "name": "Drehscheibe Bw",
+  "coils": ["pi:5", "pi:12", "pi:13", "pi:19"], "hall": "pi:26", "hall_active_low": true,
+  "motor_halfsteps": 4076, "gear": [12, 40], "step_ms": 2.5, "backlash_deg": 1.5,
+  "zero_deg": 0.0, "cable_min_deg": -90.0,
+  "tracks": { "1": 90.0, "2": 75.0, "3": 105.0 },
+  "address": 225, "home_on_start": true }
+```
+
+- `coils`: IN1 bis IN4 der ULN2003-Platine. Am besten GPIO-Pins, weil sie schnell genug für die Schrittfolge sind. Läuft der Motor falsch herum, `"reverse": true` setzen.
+- `tracks`: Gleisnummer → Winkel in Grad. Die Bühne fluchtet bei diesem Winkel und bei +180°; TiRail nimmt jeweils den kürzeren Weg.
+- `address`: erste Magnetartikel-Adresse wie bei der Märklin-Drehscheibe 7686 (siehe unten). Weglassen, wenn die Drehscheibe nur über TiRail bedient wird.
+- `step_ms`: Zeit je Halbschritt bei voller Fahrt. 2,5 ms ergeben etwa 34 s je Umdrehung, das wirkt vorbildnah.
+
+**Einmessen:** In der Oberfläche unter „Weichen & Signale“ → „Drehscheibe“ mit ◀ / ▶ oder dem Befehl `turntable` mit `action: "jog"` die Bühne an ein Gleis fahren, dann `turntable_teach` mit der Gleisnummer schicken. Der Winkel wird in `config.json` gespeichert.
+
+**Bedienen über Märklin-App, MS2 oder Rocrail:** Magnetartikel-Befehle an die Adressen ab `address` steuern die Drehscheibe wie eine 7686:
+
+| Adresse | rot | grün |
+| --- | --- | --- |
+| 225 | End (Halt) | Input (ohne Funktion) |
+| 226 | Clear (Referenzfahrt) | Turn (180° wenden) |
+| 227 | Step links | Step rechts |
+| 228 | Drehrichtung links | Drehrichtung rechts |
+| 229 … 240 | Gleis 1, 3, … 23 | Gleis 2, 4, … 24 |
 
 # Programm bedienen
 

@@ -196,6 +196,9 @@ def describe(frame: Frame) -> dict:
     elif c == CMD_S88_EVENT and len(d) >= 6:
         dev, contact = struct.unpack(">HH", d[:4])
         out.update(kind="s88", device=dev, contact=contact, old=d[4], new=d[5])
+    elif c == CMD_ACCESSORY and len(d) >= 5:
+        out.update(kind="accessory", uid=frame.uid, position=d[4],
+                   power=d[5] if len(d) >= 6 else 1)
     elif c == CMD_PING and frame.response and len(d) >= 8:
         uid, ver, dev = struct.unpack(">IHH", d[:8])
         out.update(kind="ping", uid=uid, version=f"{ver >> 8}.{ver & 0xFF}",

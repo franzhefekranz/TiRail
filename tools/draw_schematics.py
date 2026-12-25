@@ -488,6 +488,48 @@ def relais_pcf():
     s.save("sch_relais_pcf8574.svg")
 
 
+def drehscheibe():
+    s = Sheet(760, 560, "Drehscheibe: Schrittmotor 28BYJ-48 und Hall-Sensor",
+              "Motor über ULN2003 an vier GPIO-Pins, Nullpunkt über Hall-Sensor A3144 und Magnet im Zahnrad.")
+    pi = pi_header(s, 30, 80, ["5 V (2)", "GPIO 5 (29)", "GPIO 12 (32)", "GPIO 13 (33)", "GPIO 19 (35)",
+                                "GND (34)", "3,3 V (17)", "GPIO 26 (37)", "GND (39)"])
+    uln = s.ic(330, 91, 150, "ULN2003-Platine", sub="Set mit dem Motor",
+               left=["IN1", "IN2", "IN3", "IN4", "+ 5 V", "− GND"],
+               right=["A", "B", "C", "D", "+"])
+    for (a, b), x in zip((("GPIO 5 (29)", "IN1"), ("GPIO 12 (32)", "IN2"), ("GPIO 13 (33)", "IN3"),
+                          ("GPIO 19 (35)", "IN4")), (250, 262, 274, 286)):
+        s.wire(pi[a], (x, pi[a][1]), (x, uln[b][1]), uln[b], color=ACCENT)
+    m = s.ic(600, 91, 130, "28BYJ-48", sub="5 V, Stecker 5-pol.",
+             left=["blau", "rosa", "gelb", "orange", "rot"])
+    for a, b, col in (("A", "blau", ACCENT), ("B", "rosa", "#bf3989"), ("C", "gelb", YELLOW),
+                      ("D", "orange", ORANGE), ("+", "rot", RED)):
+        s.wire(uln[a], m[b], color=col)
+    s.text(665, 270, "Ritzel 12 Z. → Zahnrad 40 Z.", size=10.5, color=MUTED, anchor="middle")
+    s.text(665, 285, "auf dem Königszapfen", size=10.5, color=MUTED, anchor="middle")
+    h = s.ic(470, 360, 160, "A3144 (TO-92S)", sub="Schrift zum Magneten",
+             left=["3 OUT", "1 VCC", "2 GND"])
+    # 5 V: Pi -> ULN2003 -> Hall-Sensor
+    s.wire(pi["5 V (2)"], (300, pi["5 V (2)"][1]), (300, uln["+ 5 V"][1]), uln["+ 5 V"], color=RED)
+    s.wire((300, uln["+ 5 V"][1]), (300, h["1 VCC"][1]), h["1 VCC"], color=RED)
+    s.dot(300, uln["+ 5 V"][1], color=RED)
+    # GND
+    s.wire(pi["GND (34)"], (238, pi["GND (34)"][1]), (238, uln["− GND"][1]), uln["− GND"])
+    s.wire(pi["GND (39)"], (226, pi["GND (39)"][1]), (226, h["2 GND"][1]), h["2 GND"])
+    # Ausgang mit Pull-up nach 3,3 V
+    ox, oy = h["3 OUT"]
+    s.wire(pi["3,3 V (17)"], (410, pi["3,3 V (17)"][1]), (410, 330), color=RED)
+    s.resistor(410, 330, vertical=True, label="10 kΩ")
+    s.wire((410, 370), (410, oy), color=GREEN)
+    s.dot(410, oy, color=GREEN)
+    s.wire(pi["GPIO 26 (37)"], (214, pi["GPIO 26 (37)"][1]), (214, oy), (ox, oy), color=GREEN)
+    s.note(30, 490, ["Der A3144 braucht mindestens 4,5 V; sein Ausgang zieht nach GND",
+                     "(offener Kollektor). Der Pull-up an 3,3 V schützt den Eingang des Pi.",
+                     "Magnet 3 × 2 mm bündig im Zahnrad, Südpol zum Sensor."])
+    s.note(470, 490, ["config.json:", "\"coils\": [\"pi:5\", \"pi:12\", \"pi:13\", \"pi:19\"],",
+                      "\"hall\": \"pi:26\""], size=10.5)
+    s.save("sch_drehscheibe.svg")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     can_gleisbox()
@@ -496,3 +538,4 @@ if __name__ == "__main__":
     opto_melder()
     reed_contact()
     relais_pcf()
+    drehscheibe()

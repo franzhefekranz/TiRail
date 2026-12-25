@@ -29,6 +29,7 @@ Modellbahnsteuerung für den Raspberry Pi. Die Delta-Loks fahren über eine Mär
 - **Ausgänge** gehen über die GPIO-Pins des Pi, MCP23017 (16 Pins) oder PCF8574 (8 Pins). Invertierung pro Board ist möglich, weil Relaismodule meist bei LOW schalten.
 - **Gleisbild-Stellpult** mit 45°-Kacheln. Im Qt-Client gibt es einen Editor, im Browser die Anzeige und Bedienung.
 - **can2lan** ist eingebaut. Andere Programme können gleichzeitig fahren, und ihre Befehle erscheinen sofort in TiRail. Das gilt umgekehrt genauso. Auch eine zusätzlich angesteckte MS2 bleibt synchron.
+- **Drehscheibe** mit Schrittmotor 28BYJ-48 (ULN2003) und Hall-Sensor als Nullpunkt: Gleise einmessen, Gleis anfahren, wenden, schrittweise drehen. Bedienbar auch über Magnetartikel-Adressen wie die Märklin-Drehscheibe 7686 (Märklin-App, MS2, Rocrail). Laserteile im Repository [TiH0](https://github.com/franzhefekranz/TiH0).
 - Weichen-, Signal- und Schalterstellungen bleiben über einen Neustart erhalten (`data/state.json`).
 - Der **Server** braucht nur die Python-Standardbibliothek (≥ 3.10). Nur für GPIO-Ausgänge wird `gpiozero` gebraucht, das auf Raspberry Pi OS schon vorinstalliert ist.
 
@@ -45,6 +46,7 @@ Die ausführliche Anleitung mit Hardware-Aufbau steht in [docs/anleitung.md](doc
 | PCA9685 | I2C (SDA/SCL), Servo-Versorgung **separat** 5–6 V | Adresse 0x40 |
 | MCP23017 | I2C | 0x20–0x27 |
 | PCF8574-Relaiskarte | I2C | 0x20–0x27 (PCF8574A: 0x38–0x3F). Die Adresse darf nicht mit dem MCP23017 kollidieren. `"invert": true` |
+| Drehscheibe: 28BYJ-48 + ULN2003, Hall-Sensor A3144 | 4 GPIO-Pins + 1 Eingang | Schaltplan in der Anleitung, Kapitel Drehscheibe |
 
 ## Pakete
 
