@@ -1,6 +1,6 @@
 # TiRail – baut die Dokumentation (docs/anleitung.md + API.md) als PDF.
 #  - bei jedem Push auf main, der Doku oder Bilder ändert → Download unter "Artifacts"
-#  - bei einem veröffentlichten Release → PDF wird zusätzlich am Release angehängt
+#  - ans Release hängt das PDF der Workflow "Pakete bauen" (packages.yml)
 #  - jederzeit von Hand: Actions → "Dokumentation als PDF" → "Run workflow"
 name: Dokumentation als PDF
 
@@ -12,12 +12,10 @@ on:
       - "API.md"
       - "tools/build_docs_pdf.sh"
       - ".github/workflows/docs-pdf.yml"
-  release:
-    types: [published]
   workflow_dispatch:
 
 permissions:
-  contents: write   # nötig, um das PDF an ein Release zu hängen
+  contents: read
 
 jobs:
   pdf:
@@ -42,11 +40,3 @@ jobs:
           path: build/TiRail-Dokumentation.pdf
           retention-days: 90
 
-      - name: PDF an das Release hängen
-        if: github.event_name == 'release'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cp build/TiRail-Dokumentation.pdf "build/TiRail-Dokumentation-${{ github.event.release.tag_name }}.pdf"
-          gh release upload "${{ github.event.release.tag_name }}" \
-            "build/TiRail-Dokumentation-${{ github.event.release.tag_name }}.pdf" --clobber
