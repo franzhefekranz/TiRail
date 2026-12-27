@@ -45,3 +45,10 @@ canvas { display: block; }
 footer { color: var(--muted); font-size: 12px; padding: 0 14px 14px; }
 #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--red);
   color: #fff; padding: 8px 14px; border-radius: 8px; display: none; z-index: 10; }
+.card.acc h3 { display: flex; align-items: center; gap: 8px; }
+.rowlabel { color: var(--muted); font-size: 12px; margin-top: 10px; }
+.accslider { display: flex; align-items: center; gap: 8px; width: 100%; font-size: 14px; }
+.accslider input { flex: 1; height: 32px; accent-color: var(--accent); }
+.btn { user-select: none; -webkit-user-select: none; }
+.card.acc .row .btn { flex: 1 1 auto; white-space: nowrap; padding: 9px 10px; }
+.btn.hold { outline: 1px dashed var(--muted); outline-offset: -4px; }

@@ -441,6 +441,7 @@ Browser und Qt-Client zeigen denselben Stand, weil beide über den Server laufen
 - **Fahrpult:** Schieberegler für die Geschwindigkeit, ◀/▶ für die Richtung (die Lok hält dabei an), „Halt“ und die Funktionstasten.
 - **Gleisbild:** Weiche antippen stellt sie um, Signal antippen schaltet auf das nächste Signalbild, Schalter antippen schaltet ein oder aus. Besetzte Abschnitte sind rot.
 - **Weichen & Signale:** alle Elemente als Liste mit Knöpfen, dazu die Melder. Reedkontakte leuchten kurz gelb, Blöcke lassen sich von Hand freigeben.
+- **Zubehör:** die Funktionsmodelle aus TiH0 (nur sichtbar, wenn welche eingerichtet sind), siehe Kapitel „Zubehör aus TiH0“.
 - **Oben:** „Gleis EIN/AUS“ und „Alle Loks halt“. Bei Kurzschluss schaltet die Gleisbox ab, und der Knopf wird rot.
 
 ![Liste der Weichen, Signale, Schalter und Melder](img/weichen-signale.png)
@@ -449,7 +450,8 @@ Browser und Qt-Client zeigen denselben Stand, weil beide über den Server laufen
 
 - Serveradresse oben eintragen, z. B. `raspberrypi.local:8080`.
 - Links das Fahrpult, rechts Weichen, Signale, Schalter und Melder, in der Mitte das Gleisbild.
-- Menü **Verwaltung:** Loks, Weichen, Signale, Schalter und Melder anlegen und ändern. Gespeichert wird in `config.json` auf dem Pi.
+- Menü **Verwaltung:** Loks, Weichen, Signale, Schalter und Melder anlegen und ändern, das Zubehör als JSON. Gespeichert wird in `config.json` auf dem Pi.
+- Fenster **Zubehör** (Menü Ansicht, als Reiter neben Weichen, Signale, Schalter): Bedienung der Funktionsmodelle.
 - **F12** schaltet das Gleis sofort aus.
 
 **Gleisbild zeichnen**

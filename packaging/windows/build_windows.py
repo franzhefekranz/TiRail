@@ -60,6 +60,7 @@ def main():
           + data("layout.example.json", ".") + ["--exclude-module", "PyQt6"])
     shutil.copy(HERE / "README-Windows.txt", OUT / "README.txt")
     shutil.copy(ROOT / "config.example.json", OUT / "config.example.json")
+    shutil.copy(ROOT / "examples" / "tih0_zubehoer.json", OUT / "tih0_zubehoer.json")
     zpath = DIST / f"TiRail-{version()}-windows-x64.zip"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(OUT.iterdir()):

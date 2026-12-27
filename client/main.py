@@ -14,6 +14,7 @@ from PyQt6.QtWidgets import (QApplication, QComboBox, QDockWidget, QGridLayout, 
                              QPushButton, QScrollArea, QSizePolicy, QSlider, QToolBar,
                              QVBoxLayout, QWidget)
 
+from .accessories import AccessoriesDialog, AccessoryDock
 from .api import Api
 from .dialogs import ItemsDialog
 from .panel import PanelEditor
@@ -336,6 +337,13 @@ class MainWindow(QMainWindow):
         dAcc.setWidget(AccessoryPanel(self.api))
         dAcc.setMinimumWidth(300)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, dAcc)
+        dDev = QDockWidget("Zubehör", self)
+        dDev.setObjectName("dockZubehoer")
+        dDev.setWidget(AccessoryDock(self.api))
+        dDev.setMinimumWidth(320)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, dDev)
+        self.tabifyDockWidget(dAcc, dDev)
+        dAcc.raise_()
 
         m = self.menuBar().addMenu("&Verwaltung")
         for kind, title in (("locos", "Loks …"), ("turnouts", "Weichen / Servos …"),
@@ -344,9 +352,13 @@ class MainWindow(QMainWindow):
             a = QAction(title, self)
             a.triggered.connect(lambda _=False, k=kind: self._manage(k))
             m.addAction(a)
+        a = QAction("Zubehör (TiH0-Modelle) …", self)
+        a.triggered.connect(lambda: self._manage("accessories"))
+        m.addAction(a)
         v = self.menuBar().addMenu("&Ansicht")
         v.addAction(dDrive.toggleViewAction())
         v.addAction(dAcc.toggleViewAction())
+        v.addAction(dDev.toggleViewAction())
 
         self.lblStatus = QLabel()
         self.statusBar().addPermanentWidget(self.lblStatus)
@@ -403,6 +415,9 @@ class MainWindow(QMainWindow):
         if not self.api.is_connected:
             QMessageBox.information(self, APP, "Bitte zuerst mit dem Server verbinden.")
             return
+        if kind == "accessories":
+            AccessoriesDialog(self.api, self).exec()
+            return
         ItemsDialog(self.api, kind, self).exec()
 
     def closeEvent(self, ev):
@@ -440,6 +455,9 @@ def _selftest(app: QApplication, w: "MainWindow"):
             d = ItemsDialog(w.api, kind, w)
             d.show()
             d.close()
+        d = AccessoriesDialog(w.api, w)
+        d.show()
+        d.close()
         w.panel.btnEdit.setChecked(True)
         w.panel.view.selected = (5, 3)
         w.panel._show_props()

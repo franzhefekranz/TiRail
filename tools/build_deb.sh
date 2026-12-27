@@ -35,6 +35,7 @@ for ARCH in "${ARCHS[@]}"; do
   install -d "$STAGE/usr/lib/tirail"
   cp -r "$ROOT/server" "$ROOT/client" "$ROOT/assets" "$STAGE/usr/lib/tirail/"
   cp "$ROOT/config.example.json" "$ROOT/layout.example.json" "$STAGE/usr/lib/tirail/"
+  cp -r "$ROOT/examples" "$STAGE/usr/lib/tirail/"
   find "$STAGE/usr/lib/tirail" -name "__pycache__" -type d -prune -exec rm -rf {} +
 
   # Starter, Menüeintrag, Symbol, Dienste, Doku

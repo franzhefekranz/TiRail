@@ -86,8 +86,7 @@ class Turntable:
 
     # ---------------------------------------------------------- Hardware
     def _coils(self, pattern):
-        for spec, v in zip(self.coils, pattern):
-            self.hw.set_output(spec, bool(v))
+        self.hw.set_outputs({spec: bool(v) for spec, v in zip(self.coils, pattern)})
 
     def release(self):
         """Motor stromlos – das 64:1-Getriebe hält die Bühne."""

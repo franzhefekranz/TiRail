@@ -12,6 +12,7 @@ from pathlib import Path
 
 from server import protocol as P
 from server.can2lan import Can2Lan
+from server import accessories as A
 from server.canbus import CanHub, SimBus
 from server.controller import Controller
 from server.hardware import Hardware
@@ -292,3 +293,219 @@ class EndToEndTest(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ----------------------------------------------------------------- Zubehör (TiH0)
+def merged_config() -> dict:
+    """config.example.json + examples/tih0_zubehoer.json, wie in docs/zubehoer.md beschrieben."""
+    cfg = json.loads((ROOT / "config.example.json").read_text())
+    ex = json.loads((ROOT / "examples" / "tih0_zubehoer.json").read_text())
+    cfg["boards"].update(ex["boards"])
+    cfg["sensors"] += ex["sensors"]
+    cfg["accessories"] = ex["accessories"]
+    return cfg
+
+
+class AccessoryConfigTest(unittest.TestCase):
+    def test_example_has_no_conflicts(self):
+        self.assertEqual(A.check_conflicts(merged_config()), [])
+
+    def test_conflicts_are_found(self):
+        cfg = merged_config()
+        cfg["accessories"][0]["coils"][0] = "pi:17"           # gehört Signal S2
+        cfg["accessories"].append({"id": "X", "type": "servo", "board": "pwm1", "channel": 0,
+                                   "poses": {"a": 1000}, "addresses": {"243": ["pose:a", None]}})
+        msgs = "\n".join(A.check_conflicts(cfg))
+        self.assertIn("pi:17", msgs)
+        self.assertIn("PWM-Kanal pwm1:0", msgs)
+        self.assertIn("Adresse 243", msgs)
+
+    def test_parse_action(self):
+        self.assertEqual(A.parse_action("goto:zu"), ("goto", {"value": "zu"}))
+        self.assertEqual(A.parse_action("move:-20"), ("move", {"value": -20}))
+        self.assertEqual(A.parse_action({"action": "run", "value": 1.0}), ("run", {"value": 1.0}))
+        self.assertIsNone(A.parse_action(None))
+
+
+class AccessoryTest(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        cfg = merged_config()
+        for a in cfg["accessories"]:
+            if a["id"] == "AMP":
+                a.pop("hours")                    # Test unabhängig von der Uhrzeit
+                a["autostart"] = True
+        self.cfg_path = self.tmp / "config.json"
+        self.cfg_path.write_text(json.dumps(cfg))
+        self.bus = SimBus()
+        self.hub = CanHub(self.bus)
+        self.hw = Hardware(cfg["boards"], simulate=True)
+        self.ctrl = Controller(cfg, self.cfg_path, self.hub, self.hw)
+        self.msgs = []
+        self.ctrl.broadcast = self.msgs.append
+        self.bus_task = asyncio.ensure_future(self.hub.run())
+        await self.ctrl.start()
+        self.acc = self.ctrl.accessories
+
+    async def asyncTearDown(self):
+        for a in self.acc.values():
+            a.shutdown()
+        self.bus_task.cancel()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    async def until(self, cond, timeout=5.0):
+        t = 0.0
+        while not cond():
+            await asyncio.sleep(0.02)
+            t += 0.02
+            if t > timeout:
+                self.fail("Zeitüberschreitung")
+
+    async def cmd(self, **kw):
+        await self.ctrl.handle({"cmd": "accessory", **kw})
+
+    async def test_all_built_and_in_snapshot(self):
+        self.assertEqual(self.hw.errors, [])
+        snap = self.ctrl.snapshot()
+        self.assertEqual(len(snap["accessories"]), 33)
+        for a in snap["accessories"]:
+            self.assertIn("controls", a)
+            json.dumps(a)                          # alles muss als JSON verschickbar sein
+
+    async def test_klappbruecke_relay(self):
+        kb = self.acc["KB"]
+        await self.until(lambda: kb.pos is not None and not kb.busy)
+        relay = lambda: self.hw.outputs["mcp2"].state.get(13)
+        self.assertTrue(relay())                   # Brücke unten: Fahrstrom an
+        await self.cmd(id="KB", action="goto", value="auf")
+        await self.until(lambda: kb.busy)
+        self.assertFalse(relay())
+        await self.until(lambda: not kb.busy and kb.at() == "auf")
+        self.assertFalse(relay())                  # offen: Gleise vor der Brücke stromlos
+        await self.cmd(id="KB", action="goto", value="zu")
+        await self.until(lambda: not kb.busy and kb.at() == "zu")
+        self.assertTrue(relay())
+        self.assertGreaterEqual(kb.value, 0.0)     # nie unter die Endlage
+
+    async def test_schiebebuehne_like_7686(self):
+        sb = self.acc["SBU"]
+        await self.until(lambda: sb.pos is not None and not sb.busy)
+        # Märklin-App: 257 + 4 = Gleis 1/2, grün = Gleis 2 … 262 grün = Gleis 4
+        self.hub_frame(257 + 5, 1)
+        await self.until(lambda: not sb.busy and sb.at() == "4")
+        self.assertAlmostEqual(sb.value, 232.5, delta=0.05)
+        await self.cmd(id="SBU", action="prev")
+        await self.until(lambda: not sb.busy and sb.at() == "3")
+        await self.cmd(id="SBU", action="move", value=2.5)
+        await self.until(lambda: not sb.busy and abs(sb.value - 157.5) < 0.05)
+        await self.cmd(id="SBU", action="teach", value="5")
+        saved = json.loads(self.cfg_path.read_text())
+        self.assertEqual(next(a for a in saved["accessories"] if a["id"] == "SBU")["positions"]["5"], 157.5)
+
+    def hub_frame(self, adr, pos):
+        self.ctrl._on_frame(P.Frame(P.CMD_ACCESSORY, struct.pack(">IBB", 0x3000 + adr - 1, pos, 1)), None)
+
+    async def test_lokschuppentor_servos(self):
+        lt = self.acc["LT1"]
+        self.hub_frame(241, 1)
+        await self.until(lambda: lt.busy)
+        await self.until(lambda: not lt.busy)
+        self.assertEqual(lt.pose, "auf")
+        self.assertEqual([round(u) for u in lt.pos_us], [1767, 1133])
+
+    async def test_level_crossing(self):
+        bu, s = self.acc["BU"], self.acc["BU-S"]
+        yellow = lambda: self.hw.outputs["mcp4"].state.get(5)
+        red = lambda: self.hw.outputs["mcp4"].state.get(6)
+        await self.ctrl.handle({"cmd": "sim_sensor", "id": "BU-E1", "active": True, "pulse": True})
+        await self.until(lambda: bu.state == "gelb")
+        self.assertTrue(yellow())
+        await self.until(lambda: bu.state == "zu")
+        self.assertTrue(red())
+        self.assertFalse(yellow())
+        self.assertEqual(s.pose, "zu")
+        await asyncio.sleep(0.5)
+        self.assertEqual(bu.state, "zu")           # bleibt zu, bis der Zug den Ausschaltkontakt erreicht
+        await self.ctrl.handle({"cmd": "sim_sensor", "id": "BU-A", "active": True, "pulse": True})
+        await self.until(lambda: bu.state == "offen")
+        self.assertFalse(red())
+        self.assertEqual(s.pose, "offen")
+        # Sperrzeit: der ausfahrende Zug am Gegenkontakt schaltet nicht wieder ein
+        self.ctrl.sensors["BU-E2"].occupied = False
+        await self.ctrl.handle({"cmd": "sim_sensor", "id": "BU-E2", "active": True, "pulse": True})
+        await asyncio.sleep(0.1)
+        self.assertEqual(bu.state, "offen")
+
+    async def test_sequence_and_motor(self):
+        kk, m = self.acc["KK"], self.acc["KK-M"]
+        await self.cmd(id="KK", action="start")
+        await self.until(lambda: m.speed > 0.85)
+        self.assertEqual(kk.status, "Fahrt")
+        await self.cmd(id="KK", action="stop")
+        await self.until(lambda: not kk.running and m.speed == 0)
+
+    async def test_crane_loading_sequence(self):
+        dk = self.acc["DK"]
+        await self.cmd(id="DK", action="start")
+        await self.until(lambda: dk.running)
+        await self.until(lambda: not dk.running, timeout=10)
+        self.assertEqual(self.acc["DK-D"].pose, "mitte")
+        self.assertFalse([m for m in self.msgs if m.get("type") == "error"])
+
+    async def test_funicular_waits_for_end_switch(self):
+        ssb, m = self.acc["SSB"], self.acc["SSB-M"]
+        await self.cmd(id="SSB", action="start")
+        await self.until(lambda: m.speed > 0.4)
+        await asyncio.sleep(0.2)
+        self.assertGreater(m.speed, 0.4)           # fährt, bis ein Endschalter kommt
+        await self.ctrl.handle({"cmd": "sim_sensor", "id": "SSB-BERG", "active": True})
+        await self.until(lambda: m.speed == 0)
+        self.assertEqual(ssb.status, "Halt")
+        await self.cmd(id="SSB", action="stop")
+
+    async def test_traffic_lights(self):
+        amp = self.acc["AMP"]
+        st = self.hw.outputs["mcp4"].state
+        await self.until(lambda: amp.running)
+        self.assertTrue(st.get(10) and st.get(11))   # A grün (B2), B rot (B3)
+        self.assertFalse(st.get(8) or st.get(13))    # A rot (B0), B grün (B5)
+        await self.cmd(id="AMP", action="stop")
+        await self.until(lambda: not amp.running)
+        self.assertFalse(any(st.get(p) for p in range(8, 14)))
+
+    async def test_hold_controls(self):
+        w = self.acc["DK-W"]
+        for _ in range(3):                         # Taste gehalten: alle 0,3 s ein run-Befehl
+            await self.cmd(id="DK-W", action="run", args={"value": 0.4, "speed": 35})
+            await asyncio.sleep(0.01)
+        await self.until(lambda: w.speed > 0.3)
+        await self.until(lambda: w.speed == 0)
+        cb = self.acc["CB"]
+        await self.cmd(id="CB", action="magnet", value=1)
+        await self.until(lambda: cb.data.get("magnet") == 1)
+        bagger = self.acc["SRB"]
+        await self.cmd(id="SRB", action="set", value=40, args={"arg": "rad"})
+        await self.until(lambda: bagger.data.get("rad") == 40)
+
+    async def test_beacon(self):
+        lh = self.acc["LH"]
+        self.assertTrue(lh.on)
+        vals = lh.values(0.0)
+        self.assertEqual(len(vals), 8)
+        self.assertAlmostEqual(max(vals), 1.0)
+        await self.cmd(id="LH", action="mode", value="fl2")
+        await self.until(lambda: lh.mode == "fl2")
+        with self.assertRaises(ValueError):
+            await lh.perform("mode", {"value": "xyz"})
+
+    async def test_save_accessories(self):
+        items = [a for a in self.ctrl.snapshot()["accessories"] if a["id"] != "LH"]
+        await self.ctrl.handle({"cmd": "save_items", "kind": "accessories", "items": items})
+        self.assertNotIn("LH", self.ctrl.accessories)
+        saved = json.loads(self.cfg_path.read_text())
+        self.assertEqual(len(saved["accessories"]), 32)
+        self.assertNotIn("controls", saved["accessories"][0])
+        with self.assertRaises(ValueError):
+            await self.ctrl.handle({"cmd": "save_items", "kind": "accessories",
+                                    "items": [{"id": "Z", "type": "rakete"}]})
+

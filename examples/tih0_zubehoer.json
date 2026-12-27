@@ -1,0 +1,1316 @@
+{
+  "_info": "Zubehör für alle TiH0-Funktionsmodelle. 'boards', 'sensors' und 'accessories' in die eigene config.json übernehmen (Listen ergänzen, nicht ersetzen). Belegung passt zu config.example.json ohne Doppelbelegung. Beschreibung: docs/zubehoer.md",
+  "boards": {
+    "pwm2": {
+      "type": "pca9685",
+      "bus": 1,
+      "address": "0x41",
+      "freq": 50
+    },
+    "pwm3": {
+      "type": "pca9685",
+      "bus": 1,
+      "address": "0x42",
+      "freq": 1000
+    },
+    "mcp2": {
+      "type": "mcp23017",
+      "bus": 1,
+      "address": "0x21",
+      "invert": false
+    },
+    "mcp3": {
+      "type": "mcp23017",
+      "bus": 1,
+      "address": "0x22",
+      "invert": false
+    },
+    "mcp4": {
+      "type": "mcp23017",
+      "bus": 1,
+      "address": "0x23",
+      "invert": false
+    }
+  },
+  "sensors": [
+    {
+      "id": "BU-E1",
+      "name": "Bahnübergang Einschaltkontakt A",
+      "kind": "contact",
+      "input": "mcp4:B6",
+      "active_low": true,
+      "hold_ms": 1000
+    },
+    {
+      "id": "BU-E2",
+      "name": "Bahnübergang Einschaltkontakt B",
+      "kind": "contact",
+      "input": "mcp4:B7",
+      "active_low": true,
+      "hold_ms": 1000
+    },
+    {
+      "id": "BU-A",
+      "name": "Bahnübergang Ausschaltkontakt",
+      "kind": "contact",
+      "input": "mcp4:A7",
+      "active_low": true,
+      "hold_ms": 1000
+    },
+    {
+      "id": "SSB-BERG",
+      "name": "Standseilbahn Endschalter Berg",
+      "kind": "occupancy",
+      "input": "pi:20",
+      "active_low": true,
+      "off_ms": 0
+    },
+    {
+      "id": "SSB-TAL",
+      "name": "Standseilbahn Endschalter Tal",
+      "kind": "occupancy",
+      "input": "pi:21",
+      "active_low": true,
+      "off_ms": 0
+    },
+    {
+      "id": "SB-TAL1",
+      "name": "Seilbahn Kabine 1 im Tal",
+      "kind": "occupancy",
+      "input": "pi:23",
+      "active_low": true,
+      "off_ms": 0
+    },
+    {
+      "id": "SB-TAL2",
+      "name": "Seilbahn Kabine 2 im Tal",
+      "kind": "occupancy",
+      "input": "pi:24",
+      "active_low": true,
+      "off_ms": 0
+    }
+  ],
+  "accessories": [
+    {
+      "id": "SBU",
+      "name": "Schiebebühne",
+      "type": "stepper_axis",
+      "coils": [
+        "mcp2:A0",
+        "mcp2:A1",
+        "mcp2:A2",
+        "mcp2:A3"
+      ],
+      "hall": "mcp2:A4",
+      "unit": "mm",
+      "units_per_rev": 40.0,
+      "step_ms": 2.0,
+      "start_ms": 5.0,
+      "ramp_steps": 400,
+      "backlash": 0.5,
+      "zero": 0.0,
+      "min": 0.0,
+      "max": 240.0,
+      "positions": {
+        "1": 0.0,
+        "2": 77.5,
+        "3": 155.0,
+        "4": 232.5
+      },
+      "address_mode": "7686",
+      "address": 257,
+      "home_on_start": true
+    },
+    {
+      "id": "KB",
+      "name": "Klappbrücke",
+      "type": "stepper_axis",
+      "coils": [
+        "mcp2:B0",
+        "mcp2:B1",
+        "mcp2:B2",
+        "mcp2:B3"
+      ],
+      "hall": "mcp2:B4",
+      "unit": "°",
+      "units_per_rev": 108.0,
+      "step_ms": 2.5,
+      "start_ms": 7.0,
+      "ramp_steps": 300,
+      "backlash": 0.0,
+      "zero": 0.0,
+      "min": 0.0,
+      "max": 78.0,
+      "positions": {
+        "zu": 0.0,
+        "auf": 78.0
+      },
+      "jog": 2,
+      "release_output": {
+        "output": "mcp2:B5",
+        "at": "zu"
+      },
+      "addresses": {
+        "243": [
+          "goto:zu",
+          "goto:auf"
+        ]
+      }
+    },
+    {
+      "id": "LT1",
+      "name": "Lokschuppentor 1",
+      "type": "servo",
+      "board": "pwm1",
+      "channels": [
+        4,
+        5
+      ],
+      "poses": {
+        "zu": [
+          817,
+          2083
+        ],
+        "auf": [
+          1767,
+          1133
+        ]
+      },
+      "move_ms": 4000,
+      "stagger_ms": 800,
+      "addresses": {
+        "241": [
+          "pose:zu",
+          "pose:auf"
+        ]
+      }
+    },
+    {
+      "id": "LT2",
+      "name": "Lokschuppentor 2",
+      "type": "servo",
+      "board": "pwm1",
+      "channels": [
+        6,
+        7
+      ],
+      "poses": {
+        "zu": [
+          817,
+          2083
+        ],
+        "auf": [
+          1767,
+          1133
+        ]
+      },
+      "move_ms": 4000,
+      "stagger_ms": 800,
+      "addresses": {
+        "242": [
+          "pose:zu",
+          "pose:auf"
+        ]
+      }
+    },
+    {
+      "id": "BU-S",
+      "name": "Bahnübergang Schranken",
+      "type": "servo",
+      "board": "pwm1",
+      "channels": [
+        2,
+        3
+      ],
+      "poses": {
+        "offen": [
+          711,
+          2189
+        ],
+        "zu": [
+          1661,
+          1239
+        ]
+      },
+      "move_ms": 6000,
+      "bounce": 0.15
+    },
+    {
+      "id": "BU",
+      "name": "Bahnübergang",
+      "type": "level_crossing",
+      "approach": [
+        "BU-E1",
+        "BU-E2"
+      ],
+      "island": "BU-A",
+      "lights": {
+        "yellow": "mcp4:A5",
+        "red": "mcp4:A6"
+      },
+      "barrier": "BU-S",
+      "open_pose": "offen",
+      "closed_pose": "zu",
+      "yellow_s": 3,
+      "prewarn_s": 4,
+      "close_ms": 6000,
+      "open_ms": 5000,
+      "clear_s": 4,
+      "lock_s": 8,
+      "addresses": {
+        "244": [
+          "open",
+          "close"
+        ]
+      }
+    },
+    {
+      "id": "DK-D",
+      "name": "Drehkran schwenken",
+      "type": "servo",
+      "board": "pwm1",
+      "channel": 8,
+      "poses": {
+        "links": 817,
+        "mitte": 1450,
+        "rechts": 2083
+      },
+      "default": "mitte",
+      "move_ms": 5000,
+      "range": [
+        500,
+        2400
+      ],
+      "jog_us": 40,
+      "addresses": {
+        "245": [
+          "jog:-160",
+          "jog:160"
+        ]
+      }
+    },
+    {
+      "id": "DK-W",
+      "name": "Drehkran Winde",
+      "type": "motor",
+      "drive": "servo360",
+      "board": "pwm1",
+      "channel": 9,
+      "ramp_s": 0.3,
+      "on_speed": 35,
+      "controls": "hold",
+      "hold_labels": [
+        "▲ heben",
+        "▼ senken"
+      ],
+      "max_on_s": 20,
+      "addresses": {
+        "246": [
+          {
+            "action": "run",
+            "value": 1.0,
+            "speed": -35
+          },
+          {
+            "action": "run",
+            "value": 1.0,
+            "speed": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "DK",
+      "name": "Drehkran Ladespiel",
+      "type": "sequence",
+      "steps": [
+        {
+          "accessory": "DK-D",
+          "action": "pose",
+          "value": "links"
+        },
+        {
+          "accessory": "DK-W",
+          "action": "run",
+          "value": 2.0,
+          "speed": -35
+        },
+        {
+          "wait": 2
+        },
+        {
+          "accessory": "DK-W",
+          "action": "run",
+          "value": 2.0,
+          "speed": 35
+        },
+        {
+          "accessory": "DK-D",
+          "action": "pose",
+          "value": "rechts"
+        },
+        {
+          "accessory": "DK-W",
+          "action": "run",
+          "value": 2.0,
+          "speed": -35
+        },
+        {
+          "wait": 2
+        },
+        {
+          "accessory": "DK-W",
+          "action": "run",
+          "value": 2.0,
+          "speed": 35
+        },
+        {
+          "accessory": "DK-D",
+          "action": "pose",
+          "value": "mitte"
+        }
+      ],
+      "on_stop": [
+        {
+          "accessory": "DK-W",
+          "action": "stop"
+        }
+      ],
+      "addresses": {
+        "247": [
+          "stop",
+          "start"
+        ]
+      }
+    },
+    {
+      "id": "STB-B",
+      "name": "Steinbruch Förderband",
+      "type": "motor",
+      "drive": "pwm",
+      "outputs": [
+        "pwm3:0",
+        "pwm3:1"
+      ],
+      "ramp_s": 3.0,
+      "on_speed": 60,
+      "addresses": {
+        "248": [
+          "off",
+          "on"
+        ]
+      }
+    },
+    {
+      "id": "KK-M",
+      "name": "Kettenkarussell Antrieb",
+      "type": "motor",
+      "drive": "servo360",
+      "board": "pwm1",
+      "channel": 10,
+      "ramp_s": 9.0,
+      "on_speed": 90
+    },
+    {
+      "id": "KK",
+      "name": "Kettenkarussell Betrieb",
+      "type": "sequence",
+      "loop": true,
+      "steps": [
+        {
+          "status": "Fahrt"
+        },
+        {
+          "accessory": "KK-M",
+          "action": "speed",
+          "value": 90
+        },
+        {
+          "wait": 40
+        },
+        {
+          "status": "Auslauf"
+        },
+        {
+          "accessory": "KK-M",
+          "action": "off"
+        },
+        {
+          "status": "Einsteigen"
+        },
+        {
+          "wait": 15
+        }
+      ],
+      "on_stop": [
+        {
+          "accessory": "KK-M",
+          "action": "off"
+        }
+      ],
+      "addresses": {
+        "249": [
+          "stop",
+          "start"
+        ]
+      }
+    },
+    {
+      "id": "RR-M",
+      "name": "Riesenrad Antrieb",
+      "type": "motor",
+      "drive": "servo360",
+      "board": "pwm1",
+      "channel": 14,
+      "ramp_s": 2.0,
+      "on_speed": 15
+    },
+    {
+      "id": "RR",
+      "name": "Riesenrad Takt",
+      "type": "sequence",
+      "loop": true,
+      "steps": [
+        {
+          "accessory": "RR-M",
+          "action": "run",
+          "value": 4.2,
+          "speed": 15
+        },
+        {
+          "wait": 6
+        }
+      ],
+      "on_stop": [
+        {
+          "accessory": "RR-M",
+          "action": "off"
+        }
+      ],
+      "addresses": {
+        "250": [
+          "stop",
+          "start"
+        ]
+      }
+    },
+    {
+      "id": "PDK-F",
+      "name": "Portalkran fahren",
+      "type": "stepper_axis",
+      "coils": [
+        "mcp3:A0",
+        "mcp3:A1",
+        "mcp3:A2",
+        "mcp3:A3"
+      ],
+      "hall": "mcp3:A4",
+      "unit": "mm",
+      "units_per_rev": 40.0,
+      "step_ms": 2.0,
+      "start_ms": 5.0,
+      "backlash": 0.5,
+      "min": 0.0,
+      "max": 250.0,
+      "positions": {
+        "A": 20.0,
+        "B": 125.0,
+        "C": 230.0
+      },
+      "addresses": {
+        "251": [
+          "move:-20",
+          "move:20"
+        ]
+      }
+    },
+    {
+      "id": "PDK-D",
+      "name": "Portalkran schwenken",
+      "type": "servo",
+      "board": "pwm1",
+      "channel": 11,
+      "poses": {
+        "links": 817,
+        "mitte": 1450,
+        "rechts": 2083
+      },
+      "default": "mitte",
+      "move_ms": 5000,
+      "range": [
+        500,
+        2400
+      ],
+      "jog_us": 40,
+      "addresses": {
+        "252": [
+          "jog:-160",
+          "jog:160"
+        ]
+      }
+    },
+    {
+      "id": "PDK-W",
+      "name": "Portalkran Winde",
+      "type": "motor",
+      "drive": "servo360",
+      "board": "pwm1",
+      "channel": 12,
+      "ramp_s": 0.3,
+      "on_speed": 35,
+      "controls": "hold",
+      "hold_labels": [
+        "▲ heben",
+        "▼ senken"
+      ],
+      "max_on_s": 20,
+      "addresses": {
+        "253": [
+          {
+            "action": "run",
+            "value": 1.0,
+            "speed": -35
+          },
+          {
+            "action": "run",
+            "value": 1.0,
+            "speed": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "PDK",
+      "name": "Portalkran Ladespiel",
+      "type": "sequence",
+      "steps": [
+        {
+          "accessory": "PDK-F",
+          "action": "goto",
+          "value": "A"
+        },
+        {
+          "accessory": "PDK-D",
+          "action": "pose",
+          "value": "links"
+        },
+        {
+          "accessory": "PDK-W",
+          "action": "run",
+          "value": 2.0,
+          "speed": -35
+        },
+        {
+          "wait": 2
+        },
+        {
+          "accessory": "PDK-W",
+          "action": "run",
+          "value": 2.0,
+          "speed": 35
+        },
+        {
+          "accessory": "PDK-D",
+          "action": "pose",
+          "value": "rechts"
+        },
+        {
+          "accessory": "PDK-F",
+          "action": "goto",
+          "value": "C"
+        },
+        {
+          "accessory": "PDK-W",
+          "action": "run",
+          "value": 2.0,
+          "speed": -35
+        },
+        {
+          "wait": 2
+        },
+        {
+          "accessory": "PDK-W",
+          "action": "run",
+          "value": 2.0,
+          "speed": 35
+        },
+        {
+          "accessory": "PDK-D",
+          "action": "pose",
+          "value": "mitte"
+        }
+      ],
+      "on_stop": [
+        {
+          "accessory": "PDK-W",
+          "action": "stop"
+        },
+        {
+          "accessory": "PDK-F",
+          "action": "stop"
+        }
+      ],
+      "addresses": {
+        "254": [
+          "stop",
+          "start"
+        ]
+      }
+    },
+    {
+      "id": "BK-F",
+      "name": "Brückenkran fahren",
+      "type": "stepper_axis",
+      "coils": [
+        "mcp3:B0",
+        "mcp3:B1",
+        "mcp3:B2",
+        "mcp3:B3"
+      ],
+      "hall": "mcp3:B4",
+      "unit": "mm",
+      "units_per_rev": 40.0,
+      "step_ms": 2.0,
+      "start_ms": 5.0,
+      "backlash": 0.5,
+      "min": 0.0,
+      "max": 250.0,
+      "positions": {
+        "A": 20.0,
+        "B": 125.0,
+        "C": 230.0
+      },
+      "addresses": {
+        "273": [
+          "move:-20",
+          "move:20"
+        ]
+      }
+    },
+    {
+      "id": "BK-K",
+      "name": "Brückenkran Katze",
+      "type": "stepper_axis",
+      "coils": [
+        "mcp4:A0",
+        "mcp4:A1",
+        "mcp4:A2",
+        "mcp4:A3"
+      ],
+      "hall": "mcp4:A4",
+      "unit": "mm",
+      "units_per_rev": 40.0,
+      "step_ms": 2.0,
+      "start_ms": 5.0,
+      "backlash": 0.5,
+      "min": 0.0,
+      "max": 90.0,
+      "positions": {
+        "vorn": 10.0,
+        "mitte": 45.0,
+        "hinten": 80.0
+      },
+      "addresses": {
+        "274": [
+          "move:-10",
+          "move:10"
+        ]
+      }
+    },
+    {
+      "id": "BK-D",
+      "name": "Brückenkran Drehkatze",
+      "type": "servo",
+      "board": "pwm2",
+      "channel": 0,
+      "poses": {
+        "links": 817,
+        "mitte": 1450,
+        "rechts": 2083
+      },
+      "default": "mitte",
+      "move_ms": 5000,
+      "range": [
+        500,
+        2400
+      ],
+      "jog_us": 40,
+      "addresses": {
+        "275": [
+          "jog:-160",
+          "jog:160"
+        ]
+      }
+    },
+    {
+      "id": "BK-W",
+      "name": "Brückenkran Winde",
+      "type": "motor",
+      "drive": "servo360",
+      "board": "pwm2",
+      "channel": 1,
+      "ramp_s": 0.3,
+      "on_speed": 35,
+      "controls": "hold",
+      "hold_labels": [
+        "▲ heben",
+        "▼ senken"
+      ],
+      "max_on_s": 20,
+      "addresses": {
+        "276": [
+          {
+            "action": "run",
+            "value": 1.0,
+            "speed": -35
+          },
+          {
+            "action": "run",
+            "value": 1.0,
+            "speed": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "BK",
+      "name": "Brückenkran Ladespiel",
+      "type": "sequence",
+      "steps": [
+        {
+          "accessory": "BK-F",
+          "action": "goto",
+          "value": "A"
+        },
+        {
+          "accessory": "BK-K",
+          "action": "goto",
+          "value": "vorn"
+        },
+        {
+          "accessory": "BK-W",
+          "action": "run",
+          "value": 2.0,
+          "speed": -35
+        },
+        {
+          "wait": 2
+        },
+        {
+          "accessory": "BK-W",
+          "action": "run",
+          "value": 2.0,
+          "speed": 35
+        },
+        {
+          "accessory": "BK-F",
+          "action": "goto",
+          "value": "C"
+        },
+        {
+          "accessory": "BK-K",
+          "action": "goto",
+          "value": "hinten"
+        },
+        {
+          "accessory": "BK-D",
+          "action": "pose",
+          "value": "rechts"
+        },
+        {
+          "accessory": "BK-W",
+          "action": "run",
+          "value": 2.0,
+          "speed": -35
+        },
+        {
+          "wait": 2
+        },
+        {
+          "accessory": "BK-W",
+          "action": "run",
+          "value": 2.0,
+          "speed": 35
+        },
+        {
+          "accessory": "BK-D",
+          "action": "pose",
+          "value": "mitte"
+        }
+      ],
+      "on_stop": [
+        {
+          "accessory": "BK-W",
+          "action": "stop"
+        }
+      ],
+      "addresses": {
+        "277": [
+          "stop",
+          "start"
+        ]
+      }
+    },
+    {
+      "id": "AMP",
+      "name": "Ampelkreuzung Tag",
+      "group": "Ampelkreuzung",
+      "type": "sequence",
+      "loop": true,
+      "hours": [
+        "05:00",
+        "23:00"
+      ],
+      "otherwise": "AMP-N",
+      "steps": [
+        {
+          "status": "A grün"
+        },
+        {
+          "set": {
+            "mcp4:B0": 0,
+            "mcp4:B1": 0,
+            "mcp4:B2": 1,
+            "mcp4:B3": 1,
+            "mcp4:B4": 0,
+            "mcp4:B5": 0
+          }
+        },
+        {
+          "wait": 20
+        },
+        {
+          "set": {
+            "mcp4:B0": 0,
+            "mcp4:B1": 1,
+            "mcp4:B2": 0,
+            "mcp4:B3": 1,
+            "mcp4:B4": 0,
+            "mcp4:B5": 0
+          }
+        },
+        {
+          "wait": 3
+        },
+        {
+          "set": {
+            "mcp4:B0": 1,
+            "mcp4:B1": 0,
+            "mcp4:B2": 0,
+            "mcp4:B3": 1,
+            "mcp4:B4": 0,
+            "mcp4:B5": 0
+          }
+        },
+        {
+          "wait": 2
+        },
+        {
+          "set": {
+            "mcp4:B0": 1,
+            "mcp4:B1": 0,
+            "mcp4:B2": 0,
+            "mcp4:B3": 1,
+            "mcp4:B4": 1,
+            "mcp4:B5": 0
+          }
+        },
+        {
+          "wait": 1
+        },
+        {
+          "status": "B grün"
+        },
+        {
+          "set": {
+            "mcp4:B0": 1,
+            "mcp4:B1": 0,
+            "mcp4:B2": 0,
+            "mcp4:B3": 0,
+            "mcp4:B4": 0,
+            "mcp4:B5": 1
+          }
+        },
+        {
+          "wait": 15
+        },
+        {
+          "set": {
+            "mcp4:B0": 1,
+            "mcp4:B1": 0,
+            "mcp4:B2": 0,
+            "mcp4:B3": 0,
+            "mcp4:B4": 1,
+            "mcp4:B5": 0
+          }
+        },
+        {
+          "wait": 3
+        },
+        {
+          "set": {
+            "mcp4:B0": 1,
+            "mcp4:B1": 0,
+            "mcp4:B2": 0,
+            "mcp4:B3": 1,
+            "mcp4:B4": 0,
+            "mcp4:B5": 0
+          }
+        },
+        {
+          "wait": 2
+        },
+        {
+          "set": {
+            "mcp4:B0": 1,
+            "mcp4:B1": 1,
+            "mcp4:B2": 0,
+            "mcp4:B3": 1,
+            "mcp4:B4": 0,
+            "mcp4:B5": 0
+          }
+        },
+        {
+          "wait": 1
+        }
+      ],
+      "on_stop": [
+        {
+          "set": {
+            "mcp4:B0": 0,
+            "mcp4:B1": 0,
+            "mcp4:B2": 0,
+            "mcp4:B3": 0,
+            "mcp4:B4": 0,
+            "mcp4:B5": 0
+          }
+        }
+      ],
+      "addresses": {
+        "278": [
+          "stop",
+          "start"
+        ]
+      }
+    },
+    {
+      "id": "AMP-N",
+      "name": "Ampelkreuzung Nacht (gelb blinkt)",
+      "group": "Ampelkreuzung",
+      "type": "sequence",
+      "loop": true,
+      "steps": [
+        {
+          "set": {
+            "mcp4:B0": 0,
+            "mcp4:B1": 1,
+            "mcp4:B2": 0,
+            "mcp4:B3": 0,
+            "mcp4:B4": 1,
+            "mcp4:B5": 0
+          }
+        },
+        {
+          "wait": 0.5
+        },
+        {
+          "set": {
+            "mcp4:B0": 0,
+            "mcp4:B1": 0,
+            "mcp4:B2": 0,
+            "mcp4:B3": 0,
+            "mcp4:B4": 0,
+            "mcp4:B5": 0
+          }
+        },
+        {
+          "wait": 0.5
+        }
+      ],
+      "on_stop": [
+        {
+          "set": {
+            "mcp4:B0": 0,
+            "mcp4:B1": 0,
+            "mcp4:B2": 0,
+            "mcp4:B3": 0,
+            "mcp4:B4": 0,
+            "mcp4:B5": 0
+          }
+        }
+      ],
+      "addresses": {
+        "279": [
+          "stop",
+          "start"
+        ]
+      }
+    },
+    {
+      "id": "LH",
+      "name": "Leuchtturm",
+      "type": "beacon",
+      "pin": 18,
+      "leds": 8,
+      "mode": "dreh",
+      "period": 6.0,
+      "color": [
+        255,
+        190,
+        90
+      ],
+      "width": 0.9,
+      "glow": 0.03,
+      "brightness": 0.8,
+      "autostart": true,
+      "addresses": {
+        "280": [
+          "off",
+          "on"
+        ]
+      }
+    },
+    {
+      "id": "SSB-M",
+      "name": "Standseilbahn Antrieb",
+      "type": "motor",
+      "drive": "servo360",
+      "board": "pwm1",
+      "channel": 13,
+      "ramp_s": 2.0,
+      "on_speed": 45,
+      "bidirectional": true,
+      "max_on_s": 40
+    },
+    {
+      "id": "SSB",
+      "name": "Standseilbahn Betrieb",
+      "type": "sequence",
+      "loop": true,
+      "steps": [
+        {
+          "status": "Fahrt"
+        },
+        {
+          "accessory": "SSB-M",
+          "action": "speed",
+          "value": 45
+        },
+        {
+          "wait": 1.5
+        },
+        {
+          "wait_sensor": [
+            "SSB-BERG",
+            "SSB-TAL"
+          ],
+          "occupied": true,
+          "timeout": 30
+        },
+        {
+          "accessory": "SSB-M",
+          "action": "stop"
+        },
+        {
+          "status": "Halt"
+        },
+        {
+          "wait": 10
+        },
+        {
+          "status": "Fahrt"
+        },
+        {
+          "accessory": "SSB-M",
+          "action": "speed",
+          "value": -45
+        },
+        {
+          "wait": 1.5
+        },
+        {
+          "wait_sensor": [
+            "SSB-BERG",
+            "SSB-TAL"
+          ],
+          "occupied": true,
+          "timeout": 30
+        },
+        {
+          "accessory": "SSB-M",
+          "action": "stop"
+        },
+        {
+          "status": "Halt"
+        },
+        {
+          "wait": 10
+        }
+      ],
+      "on_stop": [
+        {
+          "accessory": "SSB-M",
+          "action": "stop"
+        }
+      ],
+      "addresses": {
+        "281": [
+          "stop",
+          "start"
+        ]
+      }
+    },
+    {
+      "id": "SB-M",
+      "name": "Seilbahn Antrieb",
+      "type": "motor",
+      "drive": "servo360",
+      "board": "pwm1",
+      "channel": 15,
+      "ramp_s": 1.5,
+      "on_speed": 50,
+      "bidirectional": true,
+      "max_on_s": 30
+    },
+    {
+      "id": "SB",
+      "name": "Seilbahn Pendelbetrieb",
+      "type": "sequence",
+      "loop": true,
+      "steps": [
+        {
+          "status": "Kabine 1 bergauf"
+        },
+        {
+          "accessory": "SB-M",
+          "action": "speed",
+          "value": 50
+        },
+        {
+          "wait": 1.5
+        },
+        {
+          "wait_sensor": "SB-TAL2",
+          "occupied": true,
+          "timeout": 25
+        },
+        {
+          "accessory": "SB-M",
+          "action": "stop"
+        },
+        {
+          "status": "Halt"
+        },
+        {
+          "wait": 8
+        },
+        {
+          "status": "Kabine 1 talwärts"
+        },
+        {
+          "accessory": "SB-M",
+          "action": "speed",
+          "value": -50
+        },
+        {
+          "wait": 1.5
+        },
+        {
+          "wait_sensor": "SB-TAL1",
+          "occupied": true,
+          "timeout": 25
+        },
+        {
+          "accessory": "SB-M",
+          "action": "stop"
+        },
+        {
+          "status": "Halt"
+        },
+        {
+          "wait": 8
+        }
+      ],
+      "on_stop": [
+        {
+          "accessory": "SB-M",
+          "action": "stop"
+        }
+      ],
+      "addresses": {
+        "282": [
+          "stop",
+          "start"
+        ]
+      }
+    },
+    {
+      "id": "CB",
+      "name": "Containerbrücke",
+      "type": "esp32",
+      "profile": "containerbruecke",
+      "host": "containerbruecke.local",
+      "transfers": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "addresses": {
+        "283": [
+          {
+            "action": "transfer",
+            "von": 2,
+            "nach": 1
+          },
+          {
+            "action": "transfer",
+            "von": 1,
+            "nach": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "CS",
+      "name": "Car-System",
+      "type": "esp32",
+      "profile": "carsystem",
+      "host": "carsystem.local",
+      "addresses": {
+        "284": [
+          "all:2",
+          "all:1"
+        ]
+      }
+    },
+    {
+      "id": "SRB",
+      "name": "Schaufelradbagger",
+      "type": "esp32",
+      "profile": "bagger",
+      "host": "bagger.local",
+      "poll_s": 1.0,
+      "drive_speed": 60,
+      "steer_speed": 70,
+      "addresses": {
+        "285": [
+          "stop",
+          null
+        ]
+      }
+    }
+  ]
+}

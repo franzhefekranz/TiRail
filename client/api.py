@@ -17,6 +17,7 @@ class Api(QObject):
     layoutChanged = pyqtSignal()
     powerChanged = pyqtSignal(object)      # True/False/None
     devicesChanged = pyqtSignal()
+    accessoryChanged = pyqtSignal(str)     # Zubehör-ID (TiH0-Funktionsmodelle)
     error = pyqtSignal(str)
 
     def __init__(self, parent=None):
@@ -38,6 +39,7 @@ class Api(QObject):
         self.signals: dict[str, dict] = {}
         self.switches: dict[str, dict] = {}
         self.sensors: dict[str, dict] = {}
+        self.accessories: dict[str, dict] = {}
         self.layout: dict = {"cols": 24, "rows": 10, "tiles": []}
         self.tile_defs: dict = {}
         self.directions: list[str] = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
@@ -98,6 +100,7 @@ class Api(QObject):
             self.signals = self._by_id(m["signals"])
             self.switches = self._by_id(m["switches"])
             self.sensors = self._by_id(m.get("sensors", []))
+            self.accessories = self._by_id(m.get("accessories", []))
             self.layout = m["layout"]
             self.tile_defs = m["tile_defs"]
             self.directions = m["directions"]
@@ -126,6 +129,10 @@ class Api(QObject):
         elif t == "sensor" and m["id"] in self.sensors:
             self.sensors[m["id"]]["occupied"] = m["occupied"]
             self.itemsChanged.emit()
+        elif t == "accessory":
+            a = m["accessory"]
+            self.accessories[a["id"]] = a
+            self.accessoryChanged.emit(a["id"])
         elif t == "layout":
             self.layout = m["layout"]
             self.layoutChanged.emit()

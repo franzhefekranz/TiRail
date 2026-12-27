@@ -18,6 +18,7 @@ from . import protocol as P
 from .canbus import CanHub
 from .hardware import Hardware, Sensor, ServoTurnout, Signal, Switch
 from .turntable import Turntable
+from . import accessories as A
 
 log = logging.getLogger("tirail.ctrl")
 
@@ -42,7 +43,9 @@ TILE_DEFS: dict[str, dict] = {
     "label":         {"label": "Text",            "base": [], "text": True},
 }
 
-ITEM_KINDS = ("locos", "turnouts", "signals", "switches", "sensors", "turntables")
+ITEM_KINDS = ("locos", "turnouts", "signals", "switches", "sensors", "turntables", "accessories")
+RUNTIME_KEYS = ("state", "aspect", "on", "occupied", "speed", "direction", "functions_on", "angle", "track",
+                "busy", "homed", "status", "controls", "live")
 MM_ACCESSORY_BASE = 0x3000     # UID eines Motorola-Magnetartikels = 0x3000 + Adresse - 1
 
 
@@ -72,6 +75,8 @@ class Controller:
         self.switches: dict[str, Switch] = {}
         self.sensors: dict[str, Sensor] = {}
         self.turntables: dict[str, Turntable] = {}
+        self.accessories: dict[str, A.Accessory] = {}
+        self._started = False
         self._s88_raw: dict[int, bool] = {}
         self._s88_pulse: set[int] = set()
         self._timers: dict[str, asyncio.TimerHandle] = {}
@@ -146,6 +151,45 @@ class Controller:
                 tt.pos, tt.phase, tt.track = prev.pos, prev.phase, prev.track
             self.turntables[tt.id] = tt
 
+        self._build_accessories()
+        for msg in A.check_conflicts(self.cfg, self.accessories):
+            log.warning("%s", msg)
+            if msg not in self.hw.errors:
+                self.hw.errors.append(msg)
+
+    def _build_accessories(self):
+        old = self.accessories
+        for a in old.values():
+            a.shutdown()
+        self.accessories = {}
+        for c in self.cfg.get("accessories", []):            # Reihenfolge der Konfiguration = Anzeige
+            try:
+                acc = A.create(c, self.hw, self)
+            except Exception as e:
+                msg = f"Zubehör {c.get('id')}: {e}"
+                log.error(msg)
+                self.hw.errors.append(msg)
+                continue
+            prev = old.get(acc.id)
+            if isinstance(acc, A.StepperAxis) and isinstance(prev, A.StepperAxis) and not prev.busy:
+                acc.pos, acc.phase = prev.pos, prev.phase          # Referenz behalten
+                acc._update_status()
+            if isinstance(acc, A.ServoGroup) and isinstance(prev, A.ServoGroup):
+                acc.pos_us, acc.pose = prev.pos_us, prev.pose
+            self.accessories[acc.id] = acc
+        if self._started:
+            asyncio.ensure_future(self._start_accessories())
+
+    async def _start_accessories(self):
+        order = lambda a: A.START_ORDER.index(a.TYPE) if a.TYPE in A.START_ORDER else 99
+        for acc in sorted(self.accessories.values(), key=order):     # Servos vor Bahnübergang und Abläufen
+            try:
+                await acc.start()
+            except Exception as e:
+                msg = f"Zubehör {acc.id}: {e}"
+                log.error(msg)
+                self.hw.errors.append(msg)
+
     async def start(self):
         self.build_items()
         lp = self.data_dir / "layout.json"
@@ -181,6 +225,8 @@ class Controller:
         for tt in self.turntables.values():
             if tt.cfg.get("home_on_start", True):
                 self._turntable_run(tt, "home")
+        self._started = True
+        await self._start_accessories()
         asyncio.ensure_future(self._ping_loop())
         asyncio.ensure_future(self._sensor_loop())
         if self.cfg.get("can", {}).get("power_on_start", False):
@@ -235,6 +281,12 @@ class Controller:
         self.broadcast({"type": "sensor", "id": s.id, "occupied": s.occupied})
         if s.kind == "block":
             self._schedule_state_save()
+        for acc in self.accessories.values():
+            if isinstance(acc, A.LevelCrossing):
+                try:
+                    acc.on_sensor(s)
+                except Exception as e:
+                    log.error("%s: %s", acc.name, e)
         if s.kind == "contact" and s.occupied:
             for b in self.sensors.values():
                 if b.kind == "block" and b.on_contact(s.id):
@@ -283,6 +335,15 @@ class Controller:
                         log.info("Drehscheibe %s: Magnetartikel %d %s -> %s", tt.id, adr,
                                  "grün" if info["position"] else "rot", act[0])
                         self._turntable_action(tt, *act)
+                for acc in self.accessories.values():
+                    act = acc.for_address(adr, info["position"])
+                    if act and act[0]:
+                        log.info("%s: Magnetartikel %d %s -> %s", acc.name, adr,
+                                 "grün" if info["position"] else "rot", act[0])
+                        try:
+                            acc.request(*act)
+                        except Exception as e:
+                            log.warning("%s: %s", acc.name, e)
         elif kind == "ping":
             uid = info["uid"]
             if uid != self.builder.uid:
@@ -326,6 +387,7 @@ class Controller:
             "switches": [{**w.cfg, "on": w.on} for w in self.switches.values()],
             "sensors": [{**s.cfg, "occupied": s.occupied} for s in self.sensors.values()],
             "turntables": [t.public() for t in self.turntables.values()],
+            "accessories": [a.public() for a in self.accessories.values()],
             "layout": self.layout,
             "tile_defs": TILE_DEFS,
             "directions": DIRECTIONS,
@@ -347,6 +409,27 @@ class Controller:
 
     def _save_config(self):
         _atomic_write_json(self.cfg_path, self.cfg)
+
+    def save_config(self):
+        self._save_config()
+
+    # ------------------------------------------------------------ Zubehör
+    def accessory_changed(self, acc: A.Accessory):
+        self.broadcast({"type": "accessory", "accessory": acc.public()})
+
+    async def cmd_accessory(self, msg):
+        """Zubehör bedienen: id, action, value (optional), args (optional), siehe docs/zubehoer.md"""
+        acc = self.accessories.get(msg.get("id"))
+        if not acc:
+            raise ValueError(f"Zubehör '{msg.get('id')}' unbekannt")
+        action = str(msg.get("action", ""))
+        args = dict(msg.get("args") or {})
+        if "value" in msg:
+            args["value"] = msg["value"]
+        if action == "teach":
+            await acc.perform(action, args)
+        else:
+            acc.request(action, args)
 
     # ------------------------------------------------------------- Befehle
     async def handle(self, msg: dict) -> dict | None:
@@ -593,14 +676,15 @@ class Controller:
         kind = msg.get("kind")
         items = msg.get("items")
         if kind not in ITEM_KINDS or not isinstance(items, list):
-            raise ValueError("kind muss locos/turnouts/signals/switches sein, items eine Liste")
+            raise ValueError(f"kind muss eines von {', '.join(ITEM_KINDS)} sein, items eine Liste")
         ids = [i.get("id") for i in items]
         if any(not i for i in ids) or len(set(ids)) != len(ids):
             raise ValueError("Jedes Element braucht eine eindeutige id")
-        clean = [{k: v for k, v in i.items()
-                  if k not in ("state", "aspect", "on", "occupied", "speed", "direction",
-                               "functions_on", "angle", "track", "busy", "homed")}
-                 for i in items]
+        clean = [{k: v for k, v in i.items() if k not in RUNTIME_KEYS} for i in items]
+        if kind == "accessories":
+            for c in clean:
+                if c.get("type") not in A.TYPES:
+                    raise ValueError(f"Zubehör {c.get('id')}: unbekannte Art '{c.get('type')}'")
         if kind == "locos":
             for c in clean:
                 P.loco_uid(int(c["address"]), c.get("protocol", "mm"))  # prüft Adresse

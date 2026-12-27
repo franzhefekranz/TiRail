@@ -23,12 +23,28 @@ Direkt nach dem Verbinden schickt der Server den kompletten Zustand (`{"type": "
 | `sensor_set` | `id`, `occupied` (weglassen = umschalten) | Block-Melder von Hand korrigieren |
 | `turntable` | `id`, `action` (`home`/`track`/`turn`/`step`/`jog`/`angle`/`stop`), dazu `track`, `dir` (+1 rechts, −1 links) oder `deg` | Drehscheibe fahren. Die Fahrt läuft im Hintergrund, Fortschritt kommt als `turntable` |
 | `turntable_teach` | `id`, `track` | Aktuellen Bühnenwinkel als Gleis speichern (`config.json`) |
+| `accessory` | `id`, `action`, dazu `value` und/oder `args` | Zubehör bedienen (TiH0-Funktionsmodelle), z. B. `{"cmd": "accessory", "id": "KB", "action": "goto", "value": "auf"}`. Aktionen je Art in docs/zubehoer.md. `action: "teach"` speichert die aktuelle Lage einer Achse als Stellung |
 | `save_layout` | `layout` | Gleisbild speichern |
-| `save_items` | `kind` (`locos`/`turnouts`/`signals`/`switches`/`sensors`/`turntables`), `items` | Liste ersetzen, speichert in `config.json` |
+| `save_items` | `kind` (`locos`/`turnouts`/`signals`/`switches`/`sensors`/`turntables`/`accessories`), `items` | Liste ersetzen, speichert in `config.json` |
 
 ## Meldungen (Server → Client)
 
-`state`, `power` (`on`, `overload`), `loco` (`loco`), `turnout` (`id`, `state`), `signal` (`id`, `aspect`), `switch` (`id`, `on`), `sensor` (`id`, `occupied`), `turntable` (`turntable` mit `angle`, `track`, `busy`, `homed`), `layout`, `devices`, `ok`, `error` (`message`).
+`state`, `power` (`on`, `overload`), `loco` (`loco`), `turnout` (`id`, `state`), `signal` (`id`, `aspect`), `switch` (`id`, `on`), `sensor` (`id`, `occupied`), `turntable` (`turntable` mit `angle`, `track`, `busy`, `homed`), `accessory` (`accessory`, siehe unten), `layout`, `devices`, `ok`, `error` (`message`).
+
+## Zubehör
+
+Jedes Zubehör kommt im Zustand (`accessories`) und in der Meldung `accessory` mit seiner Konfiguration und diesen Feldern:
+
+- `type`, `status` (Text für die Anzeige), `busy`, `live` (Messwerte je Art, z. B. `value` und `at` einer Achse, `online` und `data` eines ESP32-Geräts)
+- `controls`: Bedienelemente, die eine Oberfläche ohne eigenen Code anzeigen kann:
+
+| `kind` | Felder | Bedienung |
+| --- | --- | --- |
+| `button` | `label`, `action`, `value`, `args`, `active`, `row` | einmal `accessory` mit `action`, `value`, `args` schicken; `active` = hervorheben |
+| `hold` | `label`, `action`, `args`, `release`, `row` | solange gedrückt alle 0,3 s schicken, beim Loslassen `release` (`action`, `args`) |
+| `slider` | `label`, `action`, `min`, `max`, `current`, `unit`, `args` | beim Loslassen `accessory` mit `value` = Reglerwert schicken |
+
+Elemente mit demselben `row` gehören in eine eigene Zeile mit dieser Überschrift.
 
 ## Gleisbild
 

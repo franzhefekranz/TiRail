@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Taxis Instruments
 "use strict";
 
-const S = { locos: {}, turnouts: {}, signals: {}, switches: {}, sensors: {}, turntables: {}, layout: null,
+const S = { locos: {}, turnouts: {}, signals: {}, switches: {}, sensors: {}, turntables: {}, accessories: {}, layout: null,
             tileDefs: {}, dirs: [], power: null, devices: [], can: null };
 let ws = null;
 const $ = (q) => document.querySelector(q);
@@ -35,7 +35,8 @@ function onMessage(m) {
       S.switches = byId(m.switches); S.sensors = byId(m.sensors || []); S.turntables = byId(m.turntables || []);
       S.layout = m.layout; S.tileDefs = m.tile_defs;
       S.dirs = m.directions; S.power = m.power; S.devices = m.devices; S.can = m.can;
-      renderAll(); renderTurntables(); break;
+      S.accessories = byId(m.accessories || []);
+      renderAll(); renderTurntables(); renderAccessories(); break;
     case "power": S.power = m.on; if (m.overload) toast("Überlast / Kurzschluss – Gleis aus"); renderPower(); break;
     case "loco": S.locos[m.loco.id] = m.loco; updateLoco(m.loco); break;
     case "turnout": if (S.turnouts[m.id]) S.turnouts[m.id].state = m.state; renderItems(); drawPanel(); break;
@@ -43,6 +44,7 @@ function onMessage(m) {
     case "switch": if (S.switches[m.id]) S.switches[m.id].on = m.on; renderItems(); drawPanel(); break;
     case "sensor": if (S.sensors[m.id]) S.sensors[m.id].occupied = m.occupied; renderItems(); drawPanel(); break;
     case "turntable": S.turntables[m.turntable.id] = m.turntable; renderTurntables(); break;
+    case "accessory": S.accessories[m.accessory.id] = m.accessory; renderAccessory(m.accessory); break;
     case "layout": S.layout = m.layout; drawPanel(); break;
     case "devices": S.devices = m.devices; renderFooter(); break;
     case "error": toast(m.message); break;
@@ -195,6 +197,78 @@ function renderTurntables() {
     box.appendChild(it);
   }
 }
+// ------------------------------------------------------------ Zubehör (TiH0-Funktionsmodelle)
+// Die Bedienelemente kommen vom Server ("controls"), siehe docs/zubehoer.md.
+let holding = null;          // gehaltene Taste: {timer, release}
+let dragging_acc = null;     // Zubehör, dessen Schieberegler gerade bewegt wird
+function accSend(id, c, value) {
+  const m = { cmd: "accessory", id, action: c.action };
+  if (value !== undefined) m.value = value; else if (c.value !== undefined) m.value = c.value;
+  if (c.args) m.args = c.args;
+  send(m);
+}
+function endHold() {
+  if (!holding) return;
+  clearInterval(holding.timer);
+  if (holding.release) send({ cmd: "accessory", id: holding.id, action: holding.release.action, args: holding.release.args || {} });
+  holding = null;
+}
+window.addEventListener("pointerup", endHold);
+window.addEventListener("pointercancel", endHold);
+window.addEventListener("blur", endHold);
+function renderAccessories() {
+  const box = $("#accessories"); if (!box) return;
+  box.innerHTML = "";
+  $("#tabAcc").style.display = Object.keys(S.accessories).length ? "" : "none";
+  for (const a of Object.values(S.accessories)) renderAccessory(a);
+}
+function renderAccessory(a) {
+  const box = $("#accessories"); if (!box) return;
+  if (dragging_acc === a.id) return;
+  let card = document.getElementById("acc-" + a.id);
+  if (!card) { card = document.createElement("div"); card.className = "card acc"; card.id = "acc-" + a.id; box.appendChild(card); }
+  const live = a.live || {};
+  const color = live.online === false ? "#da3633" : a.busy ? "#d29922" : "#2ea043";
+  card.innerHTML = `<h3><span class="dot" style="background:${color}"></span> ${esc(a.name)}</h3><div class="sub">${esc(a.status)}</div>`;
+  const rows = new Map();
+  for (const c of a.controls || []) {
+    const key = c.row || "";
+    if (!rows.has(key)) {
+      if (key) { const l = document.createElement("div"); l.className = "rowlabel"; l.textContent = key; card.appendChild(l); }
+      const r = document.createElement("div"); r.className = "row"; card.appendChild(r); rows.set(key, r);
+    }
+    rows.get(key).appendChild(accControl(a, c));
+  }
+}
+function accControl(a, c) {
+  if (c.kind === "slider") {
+    const w = document.createElement("label"); w.className = "accslider";
+    const val = document.createElement("span"); val.className = "speedval";
+    const r = document.createElement("input"); r.type = "range"; r.min = c.min; r.max = c.max; r.value = c.current;
+    const show = () => val.textContent = r.value + (c.unit || "");
+    show();
+    r.oninput = show;
+    r.onpointerdown = () => dragging_acc = a.id;
+    r.onchange = () => { dragging_acc = null; accSend(a.id, c, +r.value); };
+    w.append(document.createTextNode(c.label + " "), r, val);
+    return w;
+  }
+  const b = btn(c.label, () => {}, c.active);
+  if (c.kind === "hold") {
+    b.onclick = null;
+    b.classList.add("hold"); b.title = "gedrückt halten";
+    b.onpointerdown = (ev) => {
+      ev.preventDefault(); endHold();
+      accSend(a.id, c);
+      holding = { id: a.id, release: c.release, timer: setInterval(() => accSend(a.id, c), 300) };
+    };
+    b.oncontextmenu = (ev) => ev.preventDefault();
+  } else {
+    b.onclick = () => accSend(a.id, c);
+  }
+  return b;
+}
+
 function item(name, state, color) {
   const d = document.createElement("div"); d.className = "item";
   d.innerHTML = `<span class="dot" style="background:${color}"></span><span class="name">${esc(name)}<br><small style="color:var(--muted)">${esc(state)}</small></span>`;

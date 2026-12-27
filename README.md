@@ -30,6 +30,7 @@ Modellbahnsteuerung für den Raspberry Pi. Die Delta-Loks fahren über eine Mär
 - **Gleisbild-Stellpult** mit 45°-Kacheln. Im Qt-Client gibt es einen Editor, im Browser die Anzeige und Bedienung.
 - **can2lan** ist eingebaut. Andere Programme können gleichzeitig fahren, und ihre Befehle erscheinen sofort in TiRail. Das gilt umgekehrt genauso. Auch eine zusätzlich angesteckte MS2 bleibt synchron.
 - **Drehscheibe** mit Schrittmotor 28BYJ-48 (ULN2003) und Hall-Sensor als Nullpunkt: Gleise einmessen, Gleis anfahren, wenden, schrittweise drehen. Bedienbar auch über Magnetartikel-Adressen wie die Märklin-Drehscheibe 7686 (Märklin-App, MS2, Rocrail). Laserteile im Repository [TiH0](https://github.com/franzhefekranz/TiH0).
+- **Zubehör aus [TiH0](https://github.com/franzhefekranz/TiH0):** Schiebebühne, Klappbrücke mit Fahrstrom-Relais, Lokschuppentore, Bahnübergang mit Halbschranken (ausgelöst von TiRail-Meldern), Dreh-, Portal- und Brückenkran, Förderband, Karussells, Seilbahnen, Ampelkreuzung mit Nachtbetrieb, Leuchtturm sowie Schaufelradbagger, Containerbrücke und Car-System über WLAN. Bedienung im Browser, im Qt-Client und über Magnetartikel. Beispiel mit allen Modellen: `examples/tih0_zubehoer.json`, Beschreibung: [docs/zubehoer.md](docs/zubehoer.md).
 - Weichen-, Signal- und Schalterstellungen bleiben über einen Neustart erhalten (`data/state.json`).
 - Der **Server** braucht nur die Python-Standardbibliothek (≥ 3.10). Nur für GPIO-Ausgänge wird `gpiozero` gebraucht, das auf Raspberry Pi OS schon vorinstalliert ist.
 
@@ -47,6 +48,7 @@ Die ausführliche Anleitung mit Hardware-Aufbau steht in [docs/anleitung.md](doc
 | MCP23017 | I2C | 0x20–0x27 |
 | PCF8574-Relaiskarte | I2C | 0x20–0x27 (PCF8574A: 0x38–0x3F). Die Adresse darf nicht mit dem MCP23017 kollidieren. `"invert": true` |
 | Drehscheibe: 28BYJ-48 + ULN2003, Hall-Sensor A3144 | 4 GPIO-Pins + 1 Eingang | Schaltplan in der Anleitung, Kapitel Drehscheibe |
+| Zubehör aus TiH0: weitere PCA9685 und MCP23017, DRV8833, WS2812-Ring | I2C | Belegung für alle Modelle in [docs/zubehoer.md](docs/zubehoer.md) |
 
 ## Pakete
 
@@ -124,6 +126,7 @@ Oben die Serveradresse eintragen, z. B. `raspberrypi.local:8080`. Über **Verwal
   - PCF8574: `rel1:0` … `7`
 - `locos[].address`: Die Delta-Adresse der Lok laut Anleitung bzw. Decoder-Einstellung.
 - `turnouts[].straight_us` / `turn_us`: Servo-Impulse in µs, typisch 1000–2000.
+- `accessories`: Funktionsmodelle aus TiH0 (Achsen, Servos, Motoren, Abläufe, Bahnübergang, Leuchtturm, ESP32-Geräte), siehe [docs/zubehoer.md](docs/zubehoer.md). Doppelt belegte Pins, PWM-Kanäle und Adressen meldet TiRail beim Start.
 
 ## Kompatibilität mit anderen Programmen
 

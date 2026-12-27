@@ -53,6 +53,9 @@ class PwmBoard:
     def set_pulse_us(self, channel: int, us: float): ...
     def off(self, channel: int): ...
 
+    def set_duty(self, channel: int, duty: float):
+        """Tastgrad 0..1 (Gleichstrommotor am Motortreiber, LED-Helligkeit)."""
+
 
 class PCA9685(PwmBoard):
     MODE1, MODE2, PRESCALE, LED0_ON_L = 0x00, 0x01, 0xFE, 0x06
@@ -75,6 +78,16 @@ class PCA9685(PwmBoard):
         ticks = max(0, min(4095, round(us * 4096 / self.period_us)))
         self.dev.write_reg(self.LED0_ON_L + 4 * channel, 0, 0, ticks & 0xFF, ticks >> 8)
 
+    def set_duty(self, channel: int, duty: float):
+        d = max(0.0, min(1.0, duty))
+        if d >= 1.0:          # Full-On-Bit
+            self.dev.write_reg(self.LED0_ON_L + 4 * channel, 0, 0x10, 0, 0)
+        elif d <= 0.0:
+            self.off(channel)
+        else:
+            t = round(d * 4095)
+            self.dev.write_reg(self.LED0_ON_L + 4 * channel, 0, 0, t & 0xFF, t >> 8)
+
     def off(self, channel: int):
         # Full-Off-Bit: Servo bekommt keinen Impuls mehr (kein Brummen im Stand)
         self.dev.write_reg(self.LED0_ON_L + 4 * channel, 0, 0, 0, 0x10)
@@ -83,12 +96,18 @@ class PCA9685(PwmBoard):
 class SimPwm(PwmBoard):
     def __init__(self, name: str):
         self.name = name
+        self.duty: dict[int, float] = {}
 
     def set_pulse_us(self, channel: int, us: float):
         log.debug("[sim %s] PWM Kanal %d = %.0f µs", self.name, channel, us)
 
     def off(self, channel: int):
+        self.duty[channel] = 0.0
         log.debug("[sim %s] PWM Kanal %d aus", self.name, channel)
+
+    def set_duty(self, channel: int, duty: float):
+        self.duty[channel] = max(0.0, min(1.0, duty))
+        log.debug("[sim %s] PWM Kanal %d = %.0f %%", self.name, channel, 100 * duty)
 
 
 # --------------------------------------------------------------------------
@@ -102,6 +121,15 @@ class OutputBoard:
         self._write(pin, bool(value) != self.invert)
 
     def _write(self, pin: int, level: bool): ...
+
+    def set_many(self, values: dict[int, bool]):
+        """Mehrere Ausgänge auf einmal (Schrittmotor-Spulen). Boards mit Port-Register
+        schreiben alle Pins in einem Zugriff."""
+        for pin, v in values.items():
+            self.set(pin, v)
+
+    def set_pwm(self, pin: int, duty: float):
+        raise NotImplementedError(f"{type(self).__name__} kann kein PWM – PCA9685 oder GPIO nehmen")
 
     # Eingänge (Melder). Pegel = elektrischer Pegel, unabhängig von invert.
     def setup_input(self, pin: int, pull_up: bool = True, latch: bool = False):
@@ -149,6 +177,19 @@ class MCP23017(OutputBoard):
             self.olat |= 1 << pin
         else:
             self.olat &= ~(1 << pin)
+        self.dev.write_reg(self.OLATA, self.olat & 0xFF, self.olat >> 8)
+
+    def set_many(self, values: dict[int, bool]):
+        mask = 0
+        for pin, v in values.items():
+            mask |= 1 << pin
+            if bool(v) != self.invert:
+                self.olat |= 1 << pin
+            else:
+                self.olat &= ~(1 << pin)
+        if self.iodir & mask:
+            self.iodir &= ~mask
+            self.dev.write_reg(self.IODIRA, self.iodir & 0xFF, self.iodir >> 8)
         self.dev.write_reg(self.OLATA, self.olat & 0xFF, self.olat >> 8)
 
     def setup_input(self, pin: int, pull_up: bool = True, latch: bool = False):
@@ -211,6 +252,14 @@ class PCF8574(OutputBoard):
             self.port &= ~(1 << pin)
         self.dev.write(self.port | self.input_mask)   # Eingänge bleiben HIGH
 
+    def set_many(self, values: dict[int, bool]):
+        for pin, v in values.items():
+            if bool(v) != self.invert:
+                self.port |= 1 << pin
+            else:
+                self.port &= ~(1 << pin)
+        self.dev.write(self.port | self.input_mask)
+
     def setup_input(self, pin: int, pull_up: bool = True, latch: bool = False):
         # latch wird nicht unterstützt: für Reedkontakte sensor_poll_ms klein halten (z. B. 5)
         # quasi-bidirektional: Pin auf HIGH lassen, dann kann ihn der Optokoppler nach LOW ziehen
@@ -232,6 +281,7 @@ class GpioOutputs(OutputBoard):
                                "(sudo apt install python3-gpiozero)") from e
         self._cls = DigitalOutputDevice
         self.devices: dict[int, object] = {}
+        self.pwm_devices: dict[int, object] = {}
         self.inputs: dict[int, tuple[object, bool]] = {}
         self._captured = {}
 
@@ -240,6 +290,14 @@ class GpioOutputs(OutputBoard):
         if dev is None:
             dev = self.devices[pin] = self._cls(pin)
         dev.value = 1 if level else 0
+
+    def set_pwm(self, pin: int, duty: float):
+        from gpiozero import PWMOutputDevice
+        dev = self.pwm_devices.get(pin)
+        if dev is None:
+            dev = self.pwm_devices[pin] = PWMOutputDevice(pin, frequency=1000)
+        d = max(0.0, min(1.0, duty))
+        dev.value = (1 - d) if self.invert else d
 
     def setup_input(self, pin: int, pull_up: bool = True, latch: bool = False):
         from gpiozero import DigitalInputDevice
@@ -281,6 +339,9 @@ class SimOutputs(OutputBoard):
         self.state[pin] = level
         log.debug("[sim %s] Pin %d = %d", self.name, pin, level)
 
+    def set_pwm(self, pin: int, duty: float):
+        self.state[pin] = max(0.0, min(1.0, duty))
+
     def setup_input(self, pin: int, pull_up: bool = True, latch: bool = False):
         self.levels.setdefault(pin, pull_up)   # offen = Ruhepegel
 
@@ -307,6 +368,7 @@ class Hardware:
         self.pwm: dict[str, PwmBoard] = {}
         self.outputs: dict[str, OutputBoard] = {}
         self.errors: list[str] = []
+        self.simulate = bool(simulate)
         for name, c in boards_cfg.items():
             t = c.get("type")
             try:
@@ -349,6 +411,32 @@ class Hardware:
     def set_output(self, spec: str, value: bool):
         board, pin = self._board_pin(spec)
         board.set(pin, value)
+
+    def set_outputs(self, values: dict[str, bool]):
+        """Mehrere Ausgänge setzen, je Board in einem Zugriff."""
+        groups: dict[str, dict[int, bool]] = {}
+        for spec, v in values.items():
+            board_name, _, pin = spec.partition(":")
+            board = self.outputs.get(board_name)
+            if board is None:
+                raise KeyError(f"Board '{board_name}' nicht definiert")
+            groups.setdefault(board_name, {})[board.parse_pin(pin)] = bool(v)
+        for name, vals in groups.items():
+            self.outputs[name].set_many(vals)
+
+    def set_pwm(self, spec: str, duty: float):
+        """PWM-Ausgang: "pwm1:3" (PCA9685-Kanal) oder "pi:12" (GPIO, 1 kHz)."""
+        board_name, _, pin = spec.partition(":")
+        if board_name in self.pwm:
+            self.pwm[board_name].set_duty(int(pin), duty)
+        else:
+            board, p = self._board_pin(spec)
+            board.set_pwm(p, duty)
+
+    def is_sim(self, spec: str) -> bool:
+        board_name = spec.partition(":")[0]
+        b = self.pwm.get(board_name) or self.outputs.get(board_name)
+        return b is None or isinstance(b, (SimOutputs, SimPwm))
 
     def setup_input(self, spec: str, pull_up: bool = True, latch: bool = False):
         board, pin = self._board_pin(spec)
