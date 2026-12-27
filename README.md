@@ -16,7 +16,7 @@ Modellbahnsteuerung für den Raspberry Pi. Die Delta-Loks fahren über eine Mär
                     └──────────────────────────────────────────────────────────────┘
 ```
 
-## Funktionen (Version 0.1)
+## Funktionen (Version 0.2)
 
 - **Fahrpult:** Geschwindigkeit, Richtung, Halt, Funktionen (Dauer oder Taster), „Alle Loks halt“, Gleis ein/aus. Bei Kurzschluss oder Überlast schaltet die Gleisbox ab, und alle Oberflächen zeigen das an.
 - **Delta-Loks** werden als Märklin-Motorola-Loks angesprochen (`"protocol": "mm"`). DCC ist ebenfalls möglich.
