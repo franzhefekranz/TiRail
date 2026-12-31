@@ -15,7 +15,7 @@ Dieses Kapitel zeigt eine komplette Anlage mit der folgenden Hardware:
 | 2 | Märklin-Trafo | nur bei Bedarf: Lichtausgang über rel2 schaltbar |
 | 1 | Raspberry Pi 4 + Waveshare RS485 CAN HAT + Gleisbox 60116 | wie im Kapitel „Testkreis“ |
 
-Die fertige Konfiguration liegt unter `examples/anlage/config.json`. Erzeugt wird sie mit `python3 tools/make_anlage_example.py`; die Pläne in diesem Kapitel zeichnet `python3 tools/draw_anlage.py`.
+Die fertige Konfiguration liegt unter `examples/anlage/config.json`, die Variante mit drei Inseln unter `examples/anlage-inseln/config.json`. Erzeugt wird sie mit `python3 tools/make_anlage_example.py`; die Pläne in diesem Kapitel zeichnet `python3 tools/draw_anlage.py`.
 
 ## Spannungsversorgung
 
@@ -234,6 +234,53 @@ Sechs LED-Gruppen hängen an pwm3 Kanal 2–7 (1000 Hz, kein Flackern auf Fotos)
 - MOSFET: Logic-Level-Typ, der bei 2,5 V voll durchschaltet (IRLML6344, AO3400 oder fertiges MOSFET-Modul). Gate über 100 Ω an den PCA9685-Kanal, 10 kΩ vom Gate nach GND.
 
 Die Abläufe **LI-ABEND** und **LI-MORGEN** schalten die Beleuchtung nacheinander ein bzw. aus: LI-ABEND dimmt LI1–LI6 der Reihe nach hoch, LI-MORGEN in umgekehrter Reihenfolge ab. Beide lassen sich im Qt-Client und in der Weboberfläche unter „Abläufe“ starten.
+
+## Variante: drei Inseln
+
+![Drei Inseln](img/sch_anlage_inseln.svg)
+
+Statt die neun Platinen nach Bausteintyp auf die Kanäle zu verteilen, kannst du **drei gleiche Inseln** bauen: je ein PCA9685, ein MCP23017 und eine PCF8574-Relaiskarte auf einem Brettchen, das dort unter der Anlage sitzt, wo die Antriebe sind. Jede Insel hängt an einem eigenen Kanal des I2C-Switch.
+
+| Insel | Switch-Kanal | Platinen | Aufgaben im Beispiel |
+| --- | --- | --- | --- |
+| 1 · Bahnhof | 0 | pwm1, mcp1, rel1 | Weichen W1–W8, Schranken, Tore, Drehkran, Signale S1–S4, Bahnübergang, Fahrstrom |
+| 2 · Modelle | 1 | pwm2, mcp2, rel2 | große Servos der TiH0-Modelle, Schiebebühne, Klappbrücke, Ampel, Trafo-Licht |
+| 3 · Kräne + Licht | 2 | pwm3, mcp3, rel3 | Förderband, LED-Gruppen LI1–LI6, Portal- und Brückenkran, Melder B8, Reserve |
+
+**Vorteile**
+
+- Alle drei Inseln haben **dieselben Adressen**: PCA9685 0x40 (alle Lötbrücken offen), MCP23017 0x20 (A0–A2 an GND), PCF8574 0x27 (A0–A2 an VCC, bei vielen Relaiskarten so ab Werk). Das geht, weil der Switch immer nur einen Kanal durchschaltet. Inseln sind dadurch austauschbar, und du musst keine Lötbrücken unterschiedlich setzen. Ab Werk andere Adressen? Dann alle drei Inseln gleich umstellen und die Adressen in `boards` anpassen.
+- Kurze Leitungen von der Insel zu Weichen, Signalen und Servos. Nur ein Kabel pro Insel läuft zum Pi.
+- Fällt eine Insel aus oder ist ein Kabel locker, laufen die anderen beiden weiter.
+
+**Verkabelung**
+
+- Je Insel ein Cat-5-Kabel (Netzwerkkabel, bis etwa 2 m): Paar 1 SDA + GND, Paar 2 SCL + GND, Paare 3 und 4 je 5 V Logik + GND. SDA und SCL nicht im selben Paar führen.
+- Die Servospannung bekommt je Insel eine eigene Leitung mit mindestens 0,75 mm² vom Labornetzteil. Sicherungen je Insel: Logik 2 A / 2 A / 3 A, Servo 4 A / 5 A / 1 A (siehe Plan).
+- Alle GND-Leitungen am Sternpunkt verbinden.
+- Der I2C-Takt bleibt bei 100 kHz (Standard des Pi). Bei Störungen in `config.txt` `dtparam=i2c_arm_baudrate=50000` setzen. Für Leitungen deutlich über 2 m gibt es Bus-Verlängerer (P82B715), die brauchst du hier nicht.
+- Was direkt am Pi hängt, bleibt dort: Drehscheibe D1 (GPIO 5, 12, 13, 19, 26), Leuchtturm (GPIO 18) und die Melder an GPIO. Ihre Sicherungen F1 und F3 sitzen zentral.
+
+**Konfiguration**
+
+Die Belegung aller Pins und Kanäle bleibt wie in diesem Kapitel beschrieben. Es ändern sich nur die Boards. Die fertige Datei liegt unter `examples/anlage-inseln/config.json`:
+
+```json
+"boards": {
+  "pwm1": { "type": "pca9685",  "bus": 1, "mux_channel": 0, "address": "0x40", "freq": 50 },
+  "mcp1": { "type": "mcp23017", "bus": 1, "mux_channel": 0, "address": "0x20", "invert": false },
+  "rel1": { "type": "pcf8574",  "bus": 1, "mux_channel": 0, "address": "0x27", "invert": true },
+  "pwm2": { "type": "pca9685",  "bus": 1, "mux_channel": 1, "address": "0x40", "freq": 50 },
+  "mcp2": { "type": "mcp23017", "bus": 1, "mux_channel": 1, "address": "0x20", "invert": false },
+  "rel2": { "type": "pcf8574",  "bus": 1, "mux_channel": 1, "address": "0x27", "invert": true },
+  "pwm3": { "type": "pca9685",  "bus": 1, "mux_channel": 2, "address": "0x40", "freq": 1000 },
+  "mcp3": { "type": "mcp23017", "bus": 1, "mux_channel": 2, "address": "0x20", "invert": false },
+  "rel3": { "type": "pcf8574",  "bus": 1, "mux_channel": 2, "address": "0x27", "invert": true },
+  "pi":   { "type": "gpio", "invert": false }
+}
+```
+
+Wenn du Antriebe einer anderen Insel zuordnen willst, weil sie räumlich dort liegen, änderst du nur den Board-Namen vor dem Doppelpunkt, z. B. `"mcp3:A0"` statt `"mcp1:A0"`. TiRail meldet beim Start, falls dabei ein Pin doppelt belegt wird.
 
 ## In Betrieb nehmen
 

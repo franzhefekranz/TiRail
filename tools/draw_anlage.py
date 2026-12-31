@@ -393,6 +393,67 @@ def beleuchtung():
     s.save("sch_anlage_beleuchtung.svg")
 
 
+# ======================================================================= Inseln
+def inseln():
+    s = Sheet(760, 640, "Variante: drei Inseln mit je PCA9685, MCP23017 und PCF8574",
+              "Jede Insel hängt an einem eigenen Kanal des I2C-Switch. Alle drei Inseln sind gleich bestückt und adressiert.")
+    pi = s.ic(24, 80, 120, "Raspberry Pi 4", sub="Stiftleiste",
+              right=["3,3 V (1)", "SDA (3)", "SCL (5)", "GND (9)"])
+    lv = s.ic(200, 80, 120, "Pegelwandler", sub="3,3 ↔ 5 V",
+              left=["LV", "LV1", "LV2", "GND "], right=["HV", "HV1", "HV2", "GND"])
+    for a, b in (("3,3 V (1)", "LV"), ("SDA (3)", "LV1"), ("SCL (5)", "LV2"), ("GND (9)", "GND ")):
+        s.wire(pi[a], lv[b], color=V33 if a.startswith("3") else INK, width=1.4)
+    mux = s.ic(400, 80, 150, "TCA9548A · 0x77", sub="I2C-Switch, VCC 5 V",
+               left=["VIN", "SDA", "SCL", "GND"],
+               right=["SD0 / SC0", "SD1 / SC1", "SD2 / SC2", "SD3–SD7"])
+    for a, b in (("HV", "VIN"), ("HV1", "SDA"), ("HV2", "SCL"), ("GND", "GND")):
+        s.wire(lv[a], mux[b], color=V5 if a == "HV" else INK, width=1.4)
+    s.text(mux["SD3–SD7"][0] + 6, mux["SD3–SD7"][1] + 4, "frei", size=9.5, color=MUTED)
+    # Versorgungsschienen
+    yl, ys = 262, 278
+    s.wire((24, yl), (740, yl), color=V5, width=2)
+    s.text(150, yl - 5, "+5 V Logik", size=9.5, color=V5)
+    s.wire((24, ys), (740, ys), color=V5S, width=2)
+    s.text(556, ys + 13, "+5 V Servo", size=9.5, color=V5S)
+    islands = [(30, "Insel 1 · Bahnhof", "SD0 / SC0", "Kanal 0",
+                ["pwm1: Weichen W1–W8, Schranken,", "Tore, Drehkran", "mcp1: Signale S1–S4, BU, Melder",
+                 "rel1: Fahrstrom (KB, Gleise)"], "2 A", "4 A"),
+               (270, "Insel 2 · Modelle", "SD1 / SC1", "Kanal 1",
+                ["pwm2: MG996R, FS90R, SG90", "der TiH0-Modelle", "mcp2: Schiebebühne, Klappbrücke,",
+                 "Ampel · rel2: Trafo 1/2 Licht"], "2 A", "5 A"),
+               (510, "Insel 3 · Kräne + Licht", "SD2 / SC2", "Kanal 2",
+                ["pwm3: Förderband, LED-Gruppen", "LI1–LI6 (1000 Hz)", "mcp3: Portal-/Brückenkran,",
+                 "Melder B8 · rel3: Reserve"], "3 A", "1 A")]
+    for i, (x, title, ch, chname, lines, fl, fs) in enumerate(islands):
+        cx = x + 110
+        px, py = mux[ch]
+        lane = 600 + i * 22
+        yh = 236 - i * 0
+        s.wire((px, py), (lane, py), (lane, 226 + i * 8), (cx, 226 + i * 8), (cx, 320), color=ACCENT, width=2)
+        s.text(cx + 6, 312, f"I2C {chname}", size=9, color=ACCENT)
+        # Versorgung je Insel
+        for xx, yy, col, f in ((x + 30, yl, V5, fl), (x + 190, ys, V5S, fs)):
+            s.dot(xx, yy, color=col)
+            s.wire((xx, yy), (xx, 290), color=col)
+            fuse(s, xx - 11, 300, f)
+            s.wire((xx, 305), (xx, 320), color=col)
+        s.rect(x, 320, 220, 250, fill="#fbfcfe", stroke=ACCENT, rx=8)
+        s.text(cx, 340, title, size=12, weight="600", anchor="middle")
+        for j, (lab, adr) in enumerate((("PCA9685", "0x40"), ("MCP23017", "0x20"), ("PCF8574-Relais", "0x27"))):
+            yy = 352 + j * 34
+            s.rect(x + 14, yy, 192, 28, fill="#fff", rx=4)
+            s.text(x + 22, yy + 18, lab, size=10.5, weight="600")
+            s.text(x + 198, yy + 18, adr, size=10.5, color=MUTED, anchor="end")
+        for k, ln in enumerate(lines):
+            s.text(x + 14, 470 + k * 14, ln, size=9.5, color=MUTED)
+        s.text(x + 14, 540, "Logik " + fl + " · Servo " + fs, size=9.5, color=INK)
+        s.text(x + 14, 556, "Kabel: Cat-5, max. ca. 2 m", size=9.5, color=INK)
+    s.note(24, 594, ["Je Insel ein Cat-5-Kabel: Paar 1 SDA + GND, Paar 2 SCL + GND, Paar 3 + 4 je 5 V Logik + GND. "
+                     "Servospannung (Labornetzteil)", "mit eigener Leitung (≥ 0,75 mm²). GND aller Inseln am Sternpunkt. "
+                     "Lötbrücken: PCA9685 alle offen, MCP23017 A0–A2 an GND, PCF8574 A0–A2 an VCC."], size=9.5)
+    s.save("sch_anlage_inseln.svg")
+
+
 if __name__ == "__main__":
     versorgung()
     i2c_bus()
@@ -403,3 +464,4 @@ if __name__ == "__main__":
     tih0_schritt()
     tih0_antriebe()
     beleuchtung()
+    inseln()

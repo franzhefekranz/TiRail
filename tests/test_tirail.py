@@ -71,6 +71,14 @@ class I2CMuxTest(unittest.TestCase):
             with self.assertRaises(OSError):
                 resolve_bus(1, 5, d)
 
+    def test_i2c_address_conflict(self):
+        boards = {"a": {"type": "pca9685", "bus": 1, "mux_channel": 0, "address": "0x40"},
+                  "b": {"type": "pca9685", "bus": 1, "mux_channel": 1, "address": "0x40"}}
+        self.assertEqual(A.check_conflicts({"boards": boards}), [])
+        boards["b"]["mux_channel"] = 0
+        self.assertEqual(A.check_conflicts({"boards": boards}),
+                         ["I2C-Adresse Bus 1 Kanal 0 0x40 mehrfach belegt: a, b"])
+
 
 class WsTestClient:
     def __init__(self, reader, writer):

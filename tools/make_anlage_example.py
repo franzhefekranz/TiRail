@@ -176,3 +176,21 @@ cfg = {
 out = ROOT / "examples/anlage/config.json"
 out.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print("geschrieben:", out)
+
+# ---------------------------------------------------------------------------
+# Variante „drei Inseln“: jede Insel = 1 × PCA9685, 1 × MCP23017, 1 × PCF8574
+# an einem eigenen Kanal des I2C-Switch. Alle Inseln mit denselben Werksadressen
+# 0x40 / 0x20 / 0x27, Belegung der Pins und Kanäle bleibt wie oben.
+ISLANDS = {1: 0, 2: 1, 3: 2}          # Insel -> Switch-Kanal
+inseln = json.loads(json.dumps(cfg))
+for n, ch in ISLANDS.items():
+    inseln["boards"][f"pwm{n}"] = {"type": "pca9685", "bus": 1, "mux_channel": ch, "address": "0x40",
+                                   "freq": 1000 if n == 3 else 50}
+    inseln["boards"][f"mcp{n}"] = {"type": "mcp23017", "bus": 1, "mux_channel": ch, "address": "0x20",
+                                   "invert": False}
+    inseln["boards"][f"rel{n}"] = {"type": "pcf8574", "bus": 1, "mux_channel": ch, "address": "0x27",
+                                   "invert": True}
+out2 = ROOT / "examples/anlage-inseln/config.json"
+out2.parent.mkdir(parents=True, exist_ok=True)
+out2.write_text(json.dumps(inseln, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+print("geschrieben:", out2)

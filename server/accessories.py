@@ -1575,6 +1575,20 @@ def check_conflicts(cfg: dict, accessories: dict[str, Accessory] | None = None) 
     for k, v in sorted(adr.items()):
         if len(v) > 1:
             out.append(f"Magnetartikel-Adresse {k} mehrfach belegt: {', '.join(v)}")
+    # I2C: gleiche Adresse am selben Bus und Switch-Kanal
+    i2c: dict[str, list[str]] = {}
+    for name, b in (cfg.get("boards") or {}).items():
+        if b.get("type") in ("pca9685", "mcp23017", "pcf8574"):
+            try:
+                a_ = int(str(b.get("address", "0")), 0)
+            except ValueError:
+                continue
+            ch = b.get("mux_channel")
+            key = f"Bus {b.get('bus', 1)}" + (f" Kanal {ch}" if ch is not None else "") + f" 0x{a_:02X}"
+            use(i2c, key, name)
+    for k, v in sorted(i2c.items()):
+        if len(v) > 1:
+            out.append(f"I2C-Adresse {k} mehrfach belegt: {', '.join(v)}")
     return out
 
 
