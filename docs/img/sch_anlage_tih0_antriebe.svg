@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="760" height="520" fill="#fff"/>
+  <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">pwm2, pwm3 und GPIO: Antriebe der TiH0-Modelle</text>
+  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">pwm2 und der Motortreiber an der 6-V-Schiene (Step-down). Leuchtturm an GPIO 18.</text>
+  <rect x="30" y="80" width="130" height="216" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="95.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">pwm2 · 0x41</text>
+  <text x="95.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">50 Hz, V+ = 6 V</text>
+  <polyline points="160,120 174,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 0</text>
+  <polyline points="160,142 174,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="146" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 1</text>
+  <polyline points="160,164 174,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="168" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 2</text>
+  <polyline points="160,186 174,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="190" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 3</text>
+  <polyline points="160,208 174,208" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="212" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 4</text>
+  <polyline points="160,230 174,230" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="234" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 5</text>
+  <polyline points="160,252 174,252" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="256" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 6</text>
+  <polyline points="160,274 174,274" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="278" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 7</text>
+  <polyline points="174,120 230,120" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="230" y="111.0" width="300" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="124" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Kettenkarussell KK-M</text>
+  <text x="524" y="124" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">MG996R 360°</text>
+  <polyline points="174,142 230,142" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="230" y="133.0" width="300" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="146" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Riesenrad RR-M</text>
+  <text x="524" y="146" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">MG996R 360°</text>
+  <polyline points="174,164 230,164" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="230" y="155.0" width="300" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="168" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Portalkran schwenken PDK-D</text>
+  <text x="524" y="168" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SG90</text>
+  <polyline points="174,186 230,186" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="230" y="177.0" width="300" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="190" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Portalkran Winde PDK-W</text>
+  <text x="524" y="190" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">FS90R 360°</text>
+  <polyline points="174,208 230,208" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="230" y="199.0" width="300" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="212" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Brückenkran Drehkatze BK-D</text>
+  <text x="524" y="212" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SG90</text>
+  <polyline points="174,230 230,230" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="230" y="221.0" width="300" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="234" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Brückenkran Winde BK-W</text>
+  <text x="524" y="234" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">FS90R 360°</text>
+  <polyline points="174,252 230,252" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="230" y="243.0" width="300" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="256" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Standseilbahn SSB-M</text>
+  <text x="524" y="256" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">MG996R 360°</text>
+  <polyline points="174,274 230,274" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="230" y="265.0" width="300" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="278" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Seilbahn SB-M</text>
+  <text x="524" y="278" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">MG996R 360°</text>
+  <text x="230" y="296" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">pwm2 Kanal 8–15: frei</text>
+  <rect x="30" y="320" width="130" height="118" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="95.0" y="338" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">pwm3 · 0x42</text>
+  <text x="95.0" y="351" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">1000 Hz</text>
+  <polyline points="160,360 174,360" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="364" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 0</text>
+  <polyline points="160,386 174,386" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="390" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 1</text>
+  <polyline points="160,412 174,412" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="416" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 2–7</text>
+  <polyline points="174,360 230,360" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="174,386 230,386" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="230" y="346" width="160" height="54" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="362" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">DRV8833 AIN1 / AIN2</text>
+  <text x="238" y="376" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">VM = 6 V, AOUT → N20</text>
+  <text x="238" y="390" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">Förderband STB-B</text>
+  <polyline points="174,412 230,412" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="230" y="400" width="180" height="24" rx="4" fill="#fff8f0" stroke="#d4700a" stroke-width="1.4"/>
+  <text x="238" y="416" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">LED-Gruppen (Beleuchtung)</text>
+  <rect x="430" y="320" width="300" height="120" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="440" y="340" font-size="11" fill="#1f2328" text-anchor="start" font-weight="600">Leuchtturm LH: WS2812-Ring (8 LEDs)</text>
+  <text x="440" y="358" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">DIN ← GPIO 18 (Pin 12) über 330 Ω</text>
+  <text x="440" y="373" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">5 V ← Netzteil 5 V (F4), GND ← Sternpunkt</text>
+  <text x="440" y="388" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">1000 µF an 5 V/GND am Ring</text>
+  <text x="440" y="403" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">Bibliothek rpi_ws281x (siehe Zubehör)</text>
+  <rect x="560" y="90" width="180" height="140" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="570" y="108" font-size="11" fill="#1f2328" text-anchor="start" font-weight="600">Servos an pwm2</text>
+  <text x="570" y="126" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">Stecker: orange = Signal,</text>
+  <text x="570" y="141" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">rot = V+ (6 V),</text>
+  <text x="570" y="156" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">braun = GND</text>
+  <text x="570" y="171" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">MG996R: bis 2,5 A</text>
+  <text x="570" y="186" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">Spitzenstrom, darum</text>
+  <text x="570" y="201" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">eigene 6-V-Schiene</text>
+  <text x="30" y="470" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Geräte im WLAN (Containerbrücke, Car-System, Schaufelradbagger) brauchen keine Verdrahtung,</text>
+  <text x="30" y="485" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">nur dasselbe WLAN wie der Pi.</text>
+</svg>

@@ -136,6 +136,24 @@ Lage der Pins: Pin 1 sitzt unten links, Pin 2 in der Mitte. „Unten“ ist die 
 | 10-poliger Mini-DIN-Stecker zum Selbstlöten | frei wählbare Kabellänge | sehr enge Lötstellen |
 | Litzen innen an die Buchse der Gleisbox löten und eine eigene Buchse (z. B. Sub-D) ins Gehäuse setzen | robuste, steckbare Verbindung | Gehäuse öffnen, Garantie erlischt |
 
+**Ersatzkabel E146781: Aderfarben bestimmen**
+
+Das E146781 ist das Ersatzkabel der MS2 (60653, 60657, Trix 66955) mit 10-poligem Mini-DIN-Stecker und Zugentlastung. Märklin veröffentlicht dafür keine Farbtabelle, und die Angaben in Foren widersprechen sich. Die Farben daher einmal selbst durchmessen, das dauert fünf Minuten:
+
+1. Multimeter auf Durchgang stellen. Eine Messspitze nacheinander an Pin 1, 2, 4 und 6 des Steckers halten (Lage siehe oben), mit der anderen die abisolierten Adern am anderen Ende abtasten.
+2. Die Farben in die Tabelle unten eintragen. Übrige Adern kürzen und isolieren.
+3. Gegenprobe an der eingeschalteten Gleisbox, Stecker in der linken oder mittleren MS2-Buchse, Multimeter auf Gleichspannung: Pin 1 gegen Pin 2 zeigt die Versorgungsspannung (etwa 18 V). CAN-H gegen GND und CAN-L gegen GND zeigen im Ruhezustand je etwa 2,5 V, nicht 18 V.
+4. Die Ader von Pin 1 nie an den HAT anschließen.
+
+| Pin | Signal | Aderfarbe (selbst eintragen) |
+| --- | --- | --- |
+| 1 | Versorgung, nicht anschließen | |
+| 2 | GND | |
+| 4 | CAN-H | |
+| 6 | CAN-L | |
+
+Sind CAN-H und CAN-L vertauscht, geht nichts kaputt: Es kommt nur keine Verbindung zustande. Dann die beiden Adern am HAT tauschen.
+
 **Kabel**
 
 - CAN-H und CAN-L als verdrilltes Paar führen, z. B. ein Adernpaar aus einem Netzwerkkabel. GND auf einer dritten Ader.

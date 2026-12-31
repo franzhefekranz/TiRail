@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="760" height="470" fill="#fff"/>
+  <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">pwm1 (PCA9685, 0x40): Weichen und Servos der TiH0-Modelle</text>
+  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">V+ vom 5-V-Netzteil (F1). Jeder Kanal: Signal orange, +5 V rot, GND braun.</text>
+  <rect x="30" y="80" width="150" height="392" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="105.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">PCA9685 pwm1</text>
+  <text x="105.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">0x40, 50 Hz</text>
+  <polyline points="180,120 194,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 0</text>
+  <polyline points="180,142 194,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="146" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 1</text>
+  <polyline points="180,164 194,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="168" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 2</text>
+  <polyline points="180,186 194,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="190" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 3</text>
+  <polyline points="180,208 194,208" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="212" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 4</text>
+  <polyline points="180,230 194,230" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="234" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 5</text>
+  <polyline points="180,252 194,252" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="256" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 6</text>
+  <polyline points="180,274 194,274" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="278" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 7</text>
+  <polyline points="180,296 194,296" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="300" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 8</text>
+  <polyline points="180,318 194,318" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="322" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 9</text>
+  <polyline points="180,340 194,340" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="344" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 10</text>
+  <polyline points="180,362 194,362" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="366" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 11</text>
+  <polyline points="180,384 194,384" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="388" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 12</text>
+  <polyline points="180,406 194,406" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="410" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 13</text>
+  <polyline points="180,428 194,428" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="432" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 14</text>
+  <polyline points="180,450 194,450" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="174" y="454" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 15</text>
+  <polyline points="194,120 250,120" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="111.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="124" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Weiche W1</text>
+  <text x="574" y="124" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Servo SG90, Stelldraht</text>
+  <polyline points="194,142 250,142" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="133.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="146" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Weiche W2</text>
+  <text x="574" y="146" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Servo SG90, Stelldraht</text>
+  <polyline points="194,164 250,164" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="155.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="168" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Weiche W3</text>
+  <text x="574" y="168" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Servo SG90, Stelldraht</text>
+  <polyline points="194,186 250,186" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="177.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="190" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Weiche W4</text>
+  <text x="574" y="190" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Servo SG90, Stelldraht</text>
+  <polyline points="194,208 250,208" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="199.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="212" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Weiche W5</text>
+  <text x="574" y="212" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Servo SG90, Stelldraht</text>
+  <polyline points="194,230 250,230" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="221.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="234" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Weiche W6</text>
+  <text x="574" y="234" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Servo SG90, Stelldraht</text>
+  <polyline points="194,252 250,252" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="243.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="256" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Weiche W7</text>
+  <text x="574" y="256" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Servo SG90, Stelldraht</text>
+  <polyline points="194,274 250,274" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="265.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="278" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Weiche W8</text>
+  <text x="574" y="278" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Servo SG90, Stelldraht</text>
+  <polyline points="194,296 250,296" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="287.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="300" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Schranke links (BU-S)</text>
+  <text x="574" y="300" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SG90</text>
+  <polyline points="194,318 250,318" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="309.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="322" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Schranke rechts (BU-S)</text>
+  <text x="574" y="322" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SG90</text>
+  <polyline points="194,340 250,340" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="331.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="344" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Lokschuppentor 1 links (LT1)</text>
+  <text x="574" y="344" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SG90</text>
+  <polyline points="194,362 250,362" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="353.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="366" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Lokschuppentor 1 rechts</text>
+  <text x="574" y="366" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SG90</text>
+  <polyline points="194,384 250,384" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="375.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="388" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Lokschuppentor 2 links (LT2)</text>
+  <text x="574" y="388" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SG90</text>
+  <polyline points="194,406 250,406" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="397.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="410" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Lokschuppentor 2 rechts</text>
+  <text x="574" y="410" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SG90</text>
+  <polyline points="194,428 250,428" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="419.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="432" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Drehkran schwenken (DK-D)</text>
+  <text x="574" y="432" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SG90</text>
+  <polyline points="194,450 250,450" fill="none" stroke="#d4700a" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="250" y="441.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="258" y="454" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Drehkran Winde (DK-W)</text>
+  <text x="574" y="454" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">FS90R 360°</text>
+  <text x="600" y="90" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Konfiguration:</text>
+  <text x="600" y="105" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">turnouts W1–W8</text>
+  <text x="600" y="120" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">"board": "pwm1",</text>
+  <text x="600" y="135" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">"channel": 0 … 7</text>
+  <text x="600" y="150" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal"></text>
+  <text x="600" y="165" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">TiH0: BU-S, LT1, LT2,</text>
+  <text x="600" y="180" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">DK-D, DK-W</text>
+  <text x="600" y="250" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Einzel-Schaltplan:</text>
+  <text x="600" y="265" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">sch_servo_pca9685</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="760" height="470" fill="#fff"/>
+  <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">Gleisbesetztmelder und Endschalter</text>
+  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">Optokoppler-Melder (PC817) an GPIO des Pi und am MCP23017; Endschalter der Seilbahnen an GPIO.</text>
+  <rect x="30" y="80" width="170" height="280" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="115.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">Raspberry Pi 4</text>
+  <text x="115.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">GPIO (BCM), Pull-up intern</text>
+  <polyline points="200,120 214,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="194" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 4 (7)</text>
+  <polyline points="200,144 214,144" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="194" y="148" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 6 (31)</text>
+  <polyline points="200,168 214,168" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="194" y="172" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 16 (36)</text>
+  <polyline points="200,192 214,192" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="194" y="196" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 17 (11)</text>
+  <polyline points="200,216 214,216" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="194" y="220" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 22 (15)</text>
+  <polyline points="200,240 214,240" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="194" y="244" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 27 (13)</text>
+  <polyline points="200,264 214,264" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="194" y="268" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 20 (38)</text>
+  <polyline points="200,288 214,288" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="194" y="292" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 21 (40)</text>
+  <polyline points="200,312 214,312" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="194" y="316" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 23 (16)</text>
+  <polyline points="200,336 214,336" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="194" y="340" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPIO 24 (18)</text>
+  <polyline points="214,120 270,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="270" y="110.0" width="300" height="20" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="278" y="124" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">B1 Bahnhof Gleis 1</text>
+  <text x="564" y="124" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">PC817</text>
+  <polyline points="214,144 270,144" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="270" y="134.0" width="300" height="20" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="278" y="148" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">B2 Bahnhof Gleis 2</text>
+  <text x="564" y="148" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">PC817</text>
+  <polyline points="214,168 270,168" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="270" y="158.0" width="300" height="20" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="278" y="172" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">B3 Einfahrt A</text>
+  <text x="564" y="172" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">PC817</text>
+  <polyline points="214,192 270,192" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="270" y="182.0" width="300" height="20" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="278" y="196" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">B4 Einfahrt B</text>
+  <text x="564" y="196" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">PC817</text>
+  <polyline points="214,216 270,216" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="270" y="206.0" width="300" height="20" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="278" y="220" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">B5 Strecke Nord</text>
+  <text x="564" y="220" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">PC817</text>
+  <polyline points="214,240 270,240" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="270" y="230.0" width="300" height="20" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="278" y="244" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">B6 Strecke Süd</text>
+  <text x="564" y="244" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">PC817</text>
+  <polyline points="214,264 270,264" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="270" y="254.0" width="300" height="20" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="278" y="268" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">SSB-BERG Standseilbahn oben</text>
+  <text x="564" y="268" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Endschalter</text>
+  <polyline points="214,288 270,288" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="270" y="278.0" width="300" height="20" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="278" y="292" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">SSB-TAL Standseilbahn unten</text>
+  <text x="564" y="292" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Endschalter</text>
+  <polyline points="214,312 270,312" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="270" y="302.0" width="300" height="20" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="278" y="316" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">SB-TAL1 Seilbahn Kabine 1</text>
+  <text x="564" y="316" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Endschalter</text>
+  <polyline points="214,336 270,336" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="270" y="326.0" width="300" height="20" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="278" y="340" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">SB-TAL2 Seilbahn Kabine 2</text>
+  <text x="564" y="340" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Endschalter</text>
+  <text x="30" y="395" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Am MCP23017: B7 = mcp1:B7, B8 = mcp3:B7. Bahnübergang-Reeds: mcp1:B4–B6.</text>
+  <text x="30" y="410" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Jeder Optokoppler-Melder wie im Einzelplan sch_opto_melder: 2,2 kΩ + 1N4148 auf der Gleisseite,</text>
+  <text x="30" y="425" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Kollektor an den Eingang, Emitter an GND. Endschalter direkt zwischen Eingang und GND.</text>
+</svg>

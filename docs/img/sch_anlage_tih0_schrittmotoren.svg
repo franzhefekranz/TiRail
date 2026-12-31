@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 830" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="760" height="830" fill="#fff"/>
+  <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">mcp2 und mcp3 (MCP23017): Schrittmotoren der TiH0-Modelle und Ampel</text>
+  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">Je Achse eine ULN2003-Platine (IN1–IN4) mit 28BYJ-48 und ein Hall-Sensor A3144 als Nullpunkt.</text>
+  <rect x="30" y="80" width="120" height="360" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="90.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">mcp2 · 0x21</text>
+  <polyline points="150,114 164,114" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="118" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA0</text>
+  <polyline points="150,134 164,134" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="138" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA1</text>
+  <polyline points="150,154 164,154" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="158" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA2</text>
+  <polyline points="150,174 164,174" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="178" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA3</text>
+  <polyline points="150,194 164,194" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="198" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA4</text>
+  <polyline points="150,214 164,214" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="218" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA5</text>
+  <polyline points="150,234 164,234" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="238" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA6</text>
+  <polyline points="150,254 164,254" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="258" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA7</text>
+  <polyline points="150,274 164,274" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="278" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB0</text>
+  <polyline points="150,294 164,294" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="298" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB1</text>
+  <polyline points="150,314 164,314" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="318" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB2</text>
+  <polyline points="150,334 164,334" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="338" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB3</text>
+  <polyline points="150,354 164,354" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="358" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB4</text>
+  <polyline points="150,374 164,374" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="378" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB5</text>
+  <polyline points="150,394 164,394" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="398" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB6</text>
+  <polyline points="150,414 164,414" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="418" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB7</text>
+  <rect x="30" y="460" width="120" height="360" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="90.0" y="478" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">mcp3 · 0x22</text>
+  <polyline points="150,494 164,494" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="498" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA0</text>
+  <polyline points="150,514 164,514" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="518" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA1</text>
+  <polyline points="150,534 164,534" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="538" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA2</text>
+  <polyline points="150,554 164,554" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="558" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA3</text>
+  <polyline points="150,574 164,574" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="578" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA4</text>
+  <polyline points="150,594 164,594" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="598" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA5</text>
+  <polyline points="150,614 164,614" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="618" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA6</text>
+  <polyline points="150,634 164,634" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="638" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA7</text>
+  <polyline points="150,654 164,654" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="658" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB0</text>
+  <polyline points="150,674 164,674" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="678" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB1</text>
+  <polyline points="150,694 164,694" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="698" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB2</text>
+  <polyline points="150,714 164,714" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="718" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB3</text>
+  <polyline points="150,734 164,734" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="738" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB4</text>
+  <polyline points="150,754 164,754" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="758" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB5</text>
+  <polyline points="150,774 164,774" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="778" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB6</text>
+  <polyline points="150,794 164,794" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="144" y="798" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPB7</text>
+  <polyline points="164,114 200,114" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,134 200,134" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,154 200,154" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,174 200,174" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,114 200,174" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,144.0 230,144.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="230" y="129.0" width="300" height="30" rx="4" fill="#eaf7ee" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="143.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Schiebebühne SBU: ULN2003 IN1–IN4</text>
+  <text x="238" y="155.0" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">bestückt (Motor 2 von 2), Hall an GPA4</text>
+  <polyline points="164,194 200,194" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,194 200,194" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,194.0 230,194.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="230" y="185.0" width="300" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="198.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Hall SBU (A3144, Pull-up intern)</text>
+  <polyline points="164,214 200,214" fill="none" stroke="#cf222e" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,234 200,234" fill="none" stroke="#cf222e" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,254 200,254" fill="none" stroke="#cf222e" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,214 200,254" fill="none" stroke="#cf222e" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,234.0 230,234.0" fill="none" stroke="#cf222e" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="230" y="219.0" width="300" height="30" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="233.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Ampel: A rot/gelb/grün (2 LEDs je Ausgang)</text>
+  <text x="238" y="245.0" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">je LED 270 Ω (grün 100 Ω)</text>
+  <polyline points="164,274 200,274" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,294 200,294" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,314 200,314" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,334 200,334" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,274 200,334" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,304.0 230,304.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="230" y="289.0" width="300" height="30" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="303.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Klappbrücke KB: ULN2003 IN1–IN4</text>
+  <text x="238" y="315.0" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">nachrüsten · Fahrstrom-Relais rel1:P0</text>
+  <polyline points="164,354 200,354" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,354 200,354" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,354.0 230,354.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="230" y="345.0" width="300" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="358.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Hall KB</text>
+  <polyline points="164,374 200,374" fill="none" stroke="#cf222e" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,394 200,394" fill="none" stroke="#cf222e" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,414 200,414" fill="none" stroke="#cf222e" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,374 200,414" fill="none" stroke="#cf222e" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,394.0 230,394.0" fill="none" stroke="#cf222e" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="230" y="379.0" width="300" height="30" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="393.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Ampel: B rot/gelb/grün</text>
+  <text x="238" y="405.0" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">je LED 270 Ω (grün 100 Ω)</text>
+  <polyline points="164,494 200,494" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,514 200,514" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,534 200,534" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,554 200,554" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,494 200,554" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,524.0 230,524.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="230" y="509.0" width="300" height="30" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="523.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Portalkran fahren PDK-F: ULN2003</text>
+  <text x="238" y="535.0" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">nachrüsten · Hall an GPA4</text>
+  <polyline points="164,574 200,574" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,574 200,574" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,574.0 230,574.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="230" y="565.0" width="300" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="578.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Hall PDK-F</text>
+  <polyline points="164,594 200,594" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,614 200,614" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,634 200,634" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,594 200,634" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,614.0 230,614.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="230" y="599.0" width="300" height="30" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="613.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Brückenkran Katze BK-K: IN1–IN3</text>
+  <text x="238" y="625.0" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">nachrüsten · IN4 an GPB5</text>
+  <polyline points="164,654 200,654" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,674 200,674" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,694 200,694" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,714 200,714" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,654 200,714" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,684.0 230,684.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="230" y="669.0" width="300" height="30" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="683.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Brückenkran fahren BK-F: ULN2003</text>
+  <text x="238" y="695.0" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">nachrüsten · Hall an GPB4</text>
+  <polyline points="164,734 200,734" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,734 200,734" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,734.0 230,734.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="230" y="725.0" width="300" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="738.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Hall BK-F</text>
+  <polyline points="164,754 200,754" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="164,774 200,774" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,754 200,774" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,764.0 230,764.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="230" y="755.0" width="300" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="768.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">BK-K IN4 (GPB5), Hall BK-K (GPB6)</text>
+  <polyline points="164,794 200,794" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,794 200,794" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <polyline points="200,794.0 230,794.0" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="230" y="779.0" width="300" height="30" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="238" y="793.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Eingang: Melder B8 Abstellgleis 2</text>
+  <text x="238" y="805.0" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">Optokoppler</text>
+  <rect x="560" y="90" width="180" height="140" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="570" y="108" font-size="11" fill="#1f2328" text-anchor="start" font-weight="600">ULN2003-Platine</text>
+  <text x="570" y="126" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">IN1–IN4 ← MCP-Pins</text>
+  <text x="570" y="141" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">+ ← 5 V (F2)</text>
+  <text x="570" y="156" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">− ← GND (Sternpunkt)</text>
+  <text x="570" y="171" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">Motorstecker 28BYJ-48</text>
+  <text x="570" y="186" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">(5-V-Version)</text>
+  <text x="570" y="201" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">Motor 1 von 2: Drehscheibe D1</text>
+  <text x="570" y="216" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">an GPIO 5/12/13/19</text>
+  <rect x="560" y="240" width="180" height="124" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="570" y="258" font-size="11" fill="#1f2328" text-anchor="start" font-weight="600">Hall-Sensor A3144</text>
+  <text x="570" y="276" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">VCC ← 3,3 V</text>
+  <text x="570" y="291" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">GND ← GND</text>
+  <text x="570" y="306" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">OUT → MCP-Pin</text>
+  <text x="570" y="321" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">(aktiv LOW, Pull-up</text>
+  <text x="570" y="336" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">intern), Magnet am</text>
+  <text x="570" y="351" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">Schlitten/Segment</text>
+  <rect x="560" y="384" width="180" height="64" rx="4" fill="#eaf7ee" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="570" y="402" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">Grün: mit den 2 vorhandenen</text>
+  <text x="570" y="417" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">Motoren bestückt. Übrige</text>
+  <text x="570" y="432" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">Achsen: je 1 Satz nachrüsten.</text>
+  <text x="560" y="480" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Einzel-Schaltplan:</text>
+  <text x="560" y="495" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">sch_drehscheibe</text>
+  <text x="560" y="510" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">(gleiche Schaltung</text>
+  <text x="560" y="525" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">mit GPIO)</text>
+</svg>

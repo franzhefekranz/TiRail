@@ -655,6 +655,7 @@ class Motor(Accessory):
     max_on_s          schaltet nach dieser Zeit ab (Sicherheit, 0 = aus)
     reverse           Drehrichtung umkehren
     controls          "slider" (Standard), "onoff" oder "hold" (Seilwinde: ▲/▼ halten)
+    light             true: dimmbare Beleuchtung (Anzeige "an 70 %" statt "läuft")
     """
     TYPE = "motor"
     TICK = 0.05
@@ -681,6 +682,9 @@ class Motor(Accessory):
 
     def _update_status(self):
         s = self.speed
+        if self.cfg.get("light"):            # dimmbare Beleuchtung an einem MOSFET
+            self.status = "aus" if abs(s) < 0.005 else f"an {abs(s) * 100:.0f} %"
+            return
         self.status = "steht" if abs(s) < 0.005 else \
             ("rückwärts " if s < 0 else "läuft ") + f"{abs(s) * 100:.0f} %"
 

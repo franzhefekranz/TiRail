@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="760" height="520" fill="#fff"/>
+  <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">Beleuchtung: LED-Gruppen dimmbar (pwm3) und Glühlampen über Relais</text>
+  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">LEDs mit eigenen Vorwiderständen für 16 V. Glühlampen und Märklin-Beleuchtung über die Relaiskarten.</text>
+  <rect x="30" y="80" width="130" height="280" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="95.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">pwm3 · 0x42</text>
+  <text x="95.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">1000 Hz</text>
+  <polyline points="160,120 174,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 2</text>
+  <polyline points="160,160 174,160" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="164" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 3</text>
+  <polyline points="160,200 174,200" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="204" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 4</text>
+  <polyline points="160,240 174,240" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="244" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 5</text>
+  <polyline points="160,280 174,280" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="284" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 6</text>
+  <polyline points="160,320 174,320" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="154" y="324" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">Kanal 7</text>
+  <polyline points="174,120 210,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="210,120 218,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="218" y="114" width="24" height="12" rx="1" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <polyline points="242,120 250,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="230" y="109" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">100 Ω</text>
+  <polyline points="250,120 270,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="270,110 270,130" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="276,108 276,132" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="276,112 292,112 292,104" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="276,128 292,128 292,136" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="298" y="140" font-size="9" fill="#57606a" text-anchor="start" font-weight="normal">GND</text>
+  <polyline points="292,104 360,104" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="360" y="94" width="200" height="20" rx="4" fill="#fff8f0" stroke="#d4700a" stroke-width="1.4"/>
+  <text x="368" y="108" font-size="10" fill="#1f2328" text-anchor="start" font-weight="600">LI1 Bahnsteige</text>
+  <text x="556" y="108" font-size="9.5" fill="#d4700a" text-anchor="end" font-weight="normal">+16 V</text>
+  <polyline points="174,160 210,160" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="210,160 218,160" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="218" y="154" width="24" height="12" rx="1" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <polyline points="242,160 250,160" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="230" y="149" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">100 Ω</text>
+  <polyline points="250,160 270,160" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="270,150 270,170" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="276,148 276,172" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="276,152 292,152 292,144" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="276,168 292,168 292,176" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="298" y="180" font-size="9" fill="#57606a" text-anchor="start" font-weight="normal">GND</text>
+  <polyline points="292,144 360,144" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="360" y="134" width="200" height="20" rx="4" fill="#fff8f0" stroke="#d4700a" stroke-width="1.4"/>
+  <text x="368" y="148" font-size="10" fill="#1f2328" text-anchor="start" font-weight="600">LI2 Straßenlaternen</text>
+  <text x="556" y="148" font-size="9.5" fill="#d4700a" text-anchor="end" font-weight="normal">+16 V</text>
+  <polyline points="174,200 210,200" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="210,200 218,200" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="218" y="194" width="24" height="12" rx="1" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <polyline points="242,200 250,200" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="230" y="189" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">100 Ω</text>
+  <polyline points="250,200 270,200" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="270,190 270,210" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="276,188 276,212" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="276,192 292,192 292,184" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="276,208 292,208 292,216" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="298" y="220" font-size="9" fill="#57606a" text-anchor="start" font-weight="normal">GND</text>
+  <polyline points="292,184 360,184" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="360" y="174" width="200" height="20" rx="4" fill="#fff8f0" stroke="#d4700a" stroke-width="1.4"/>
+  <text x="368" y="188" font-size="10" fill="#1f2328" text-anchor="start" font-weight="600">LI3 Häuser Dorf</text>
+  <text x="556" y="188" font-size="9.5" fill="#d4700a" text-anchor="end" font-weight="normal">+16 V</text>
+  <polyline points="174,240 210,240" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="210,240 218,240" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="218" y="234" width="24" height="12" rx="1" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <polyline points="242,240 250,240" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="230" y="229" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">100 Ω</text>
+  <polyline points="250,240 270,240" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="270,230 270,250" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="276,228 276,252" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="276,232 292,232 292,224" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="276,248 292,248 292,256" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="298" y="260" font-size="9" fill="#57606a" text-anchor="start" font-weight="normal">GND</text>
+  <polyline points="292,224 360,224" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="360" y="214" width="200" height="20" rx="4" fill="#fff8f0" stroke="#d4700a" stroke-width="1.4"/>
+  <text x="368" y="228" font-size="10" fill="#1f2328" text-anchor="start" font-weight="600">LI4 Bw / Lokschuppen</text>
+  <text x="556" y="228" font-size="9.5" fill="#d4700a" text-anchor="end" font-weight="normal">+16 V</text>
+  <polyline points="174,280 210,280" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="210,280 218,280" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="218" y="274" width="24" height="12" rx="1" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <polyline points="242,280 250,280" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="230" y="269" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">100 Ω</text>
+  <polyline points="250,280 270,280" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="270,270 270,290" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="276,268 276,292" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="276,272 292,272 292,264" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="276,288 292,288 292,296" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="298" y="300" font-size="9" fill="#57606a" text-anchor="start" font-weight="normal">GND</text>
+  <polyline points="292,264 360,264" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="360" y="254" width="200" height="20" rx="4" fill="#fff8f0" stroke="#d4700a" stroke-width="1.4"/>
+  <text x="368" y="268" font-size="10" fill="#1f2328" text-anchor="start" font-weight="600">LI5 Industrie</text>
+  <text x="556" y="268" font-size="9.5" fill="#d4700a" text-anchor="end" font-weight="normal">+16 V</text>
+  <polyline points="174,320 210,320" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="210,320 218,320" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="218" y="314" width="24" height="12" rx="1" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <polyline points="242,320 250,320" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="230" y="309" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">100 Ω</text>
+  <polyline points="250,320 270,320" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="270,310 270,330" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="276,308 276,332" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="276,312 292,312 292,304" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="276,328 292,328 292,336" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="298" y="340" font-size="9" fill="#57606a" text-anchor="start" font-weight="normal">GND</text>
+  <polyline points="292,304 360,304" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="360" y="294" width="200" height="20" rx="4" fill="#fff8f0" stroke="#d4700a" stroke-width="1.4"/>
+  <text x="368" y="308" font-size="10" fill="#1f2328" text-anchor="start" font-weight="600">LI6 Kirmes</text>
+  <text x="556" y="308" font-size="9.5" fill="#d4700a" text-anchor="end" font-weight="normal">+16 V</text>
+  <text x="30" y="392" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">MOSFET: Logic-Level-N-MOSFET, der bei 2,5 V Gate-Spannung voll durchschaltet</text>
+  <text x="30" y="407" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">(z. B. IRLML6344, AO3400 oder fertiges MOSFET-Modul). Gate über 100 Ω, 10 kΩ nach GND.</text>
+  <text x="30" y="422" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">LED-Gruppe zwischen +16 V und Drain; jede LED mit eigenem Vorwiderstand</text>
+  <text x="30" y="437" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">(16 V, 5 mA, weiße LED: ca. 2,7 kΩ; 3 LEDs in Reihe: ca. 1 kΩ).</text>
+  <rect x="590" y="80" width="150" height="210" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="600" y="98" font-size="11" fill="#1f2328" text-anchor="start" font-weight="600">Glühlampen 16 V</text>
+  <text x="600" y="116" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">über Relais rel1/rel2:</text>
+  <text x="600" y="131" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">SW1 Bahnhof</text>
+  <text x="600" y="146" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">SW2 Laternen</text>
+  <text x="600" y="161" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">SW3 Märklin-Häuser</text>
+  <text x="600" y="176" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">SW9 Lichterketten</text>
+  <text x="600" y="191" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">SW10 Lokschuppen</text>
+  <text x="600" y="206" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">SW11 Bw</text>
+  <text x="600" y="221" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal"></text>
+  <text x="600" y="236" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">Schaltplan:</text>
+  <text x="600" y="251" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">sch_anlage_relais</text>
+  <text x="30" y="470" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Abläufe: LI-ABEND dimmt LI1–LI6 nacheinander auf und schaltet die Kirmes-Lichterketten ein,</text>
+  <text x="30" y="485" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">LI-MORGEN dimmt in umgekehrter Reihenfolge ab.</text>
+</svg>
