@@ -201,6 +201,7 @@ Die Schiebebühne als Beispiel:
 ```
 
 - Die ULN2003-Platine bekommt + von 5 V (F1), − von der Masseschiene.
+- Magnete: für jeden Hall-Sensor eine Scheibe 3 × 2 mm (N35/N42), Südpol zum Sensor. Für die Reedkontakte am Bahnübergang je Lok eine Scheibe 6 × 3 mm (N42/N45), seitlich versetzt, siehe Anleitung „Reedkontakte und Magnete“.
 - Die großen Servos (MG996R) hängen an pwm2 und damit an der Servoschiene, nicht am 5-V-Logiknetzteil.
 - Der Förderband-Motor N20 läuft über einen DRV8833 an pwm3 Kanal 0/1, VM an der Servoschiene (F7).
 - Der Leuchtturm (WS2812) hängt an GPIO 18 mit 330 Ω in der Datenleitung.

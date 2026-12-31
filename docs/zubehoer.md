@@ -66,7 +66,7 @@ Eine Aktion ist ein Text `aktion` oder `aktion:wert` oder ein Objekt mit weitere
 
 ## Schrittmotor-Achse (`stepper_axis`)
 
-Für alles, was mit einem 28BYJ-48 an einer ULN2003-Platine geradeaus fährt oder schwenkt: Schiebebühne, Klappbrücke, Kranfahrwerke und Laufkatzen. Ein Hall-Sensor A3144 am unteren Ende der Bahn ist der Bezugspunkt. Nach dem Start fährt die Achse langsam dorthin (Referenzfahrt).
+Für alles, was mit einem 28BYJ-48 an einer ULN2003-Platine geradeaus fährt oder schwenkt: Schiebebühne, Klappbrücke, Kranfahrwerke und Laufkatzen. Ein Hall-Sensor A3144 am unteren Ende der Bahn ist der Bezugspunkt, ausgelöst von einem Magneten 3 × 2 mm am Schlitten (Südpol zum Sensor). Nach dem Start fährt die Achse langsam dorthin (Referenzfahrt).
 
 ```json
 { "id": "SBU", "name": "Schiebebühne", "type": "stepper_axis",

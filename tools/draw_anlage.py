@@ -308,9 +308,9 @@ def tih0_schritt():
     s.text(570, 108, "ULN2003-Platine", size=11, weight="600")
     s.note(570, 126, ["IN1–IN4 ← MCP-Pins", "+ ← 5 V (F1)", "− ← GND (Sternpunkt)",
                       "Motorstecker 28BYJ-48", "(5-V-Version)", "Motor 1 von 2: Drehscheibe D1", "an GPIO 5/12/13/19"], size=9.5)
-    s.rect(560, 240, 180, 124, fill="#fff")
+    s.rect(560, 240, 180, 138, fill="#fff")
     s.text(570, 258, "Hall-Sensor A3144", size=11, weight="600")
-    s.note(570, 276, ["VCC ← 5 V (wie MCP)", "GND ← GND", "OUT → MCP-Pin", "(aktiv LOW, Pull-up", "intern), Magnet am", "Schlitten/Segment"], size=9.5)
+    s.note(570, 276, ["VCC ← 5 V (wie MCP)", "GND ← GND", "OUT → MCP-Pin", "(aktiv LOW, Pull-up", "intern), Magnet", "3 × 2 mm am Schlitten,", "Südpol zum Sensor"], size=9.5)
     s.rect(560, 384, 180, 64, fill=OK, rx=4)
     s.note(570, 402, ["Grün: mit den 2 vorhandenen", "Motoren bestückt. Übrige", "Achsen: je 1 Satz nachrüsten."], size=9.5)
     s.note(560, 480, ["Einzel-Schaltplan:", "sch_drehscheibe", "(gleiche Schaltung", "mit GPIO)"], size=10)

@@ -35,9 +35,9 @@ Für eine kleine Anlage reichen ein Pi mit CAN-HAT, die Gleisbox und je ein Baus
 | PCF8574-Relaismodul | Beleuchtung, Entkuppler, Gleisabschnitte | 8 Relais, meist aktiv LOW → `"invert": true` |
 | Netzteil 5 V, mind. 3 A | Servos und Relaisspulen | Getrennt vom Pi-Netzteil, GND verbinden |
 | Optokoppler PC817, Dioden 1N4148, Widerstände | Besetztmelder | Siehe Kapitel Gleisbesetztmeldung |
-| Reedkontakte + kleine Neodym-Magnete | Kontaktmelder, Blöcke | Reed zwischen die Schwellen, Magnet unter Lok oder Wagen |
+| Reedkontakte + Neodym-Magnete 6 × 3 mm (N42/N45) | Kontaktmelder, Blöcke | Reed zwischen die Schwellen, Magnet unter Lok oder Wagen, beide seitlich versetzt |
 | ULN2803 (optional) | LED-Streifen, 12-V-Lampen | 8 Darlington-Ausgänge, schaltet gegen GND |
-| Schrittmotor 28BYJ-48 + ULN2003-Platine (optional) | Drehscheibe | Set für ca. 3 €, dazu Hall-Sensor A3144, Magnet 3 × 2 mm, 10 kΩ, Kugellager 623ZZ |
+| Schrittmotor 28BYJ-48 + ULN2003-Platine (optional) | Drehscheibe | Set für ca. 3 €, dazu Hall-Sensor A3144, Magnet 3 × 2 mm (N35/N42, Südpol zum Sensor), 10 kΩ, Kugellager 623ZZ |
 
 # Raspberry Pi vorbereiten und TiRail installieren
 
@@ -324,8 +324,12 @@ Ein Reedkontakt ist ein kleiner Glasröhrchen-Schalter, der schließt, wenn ein 
 
 **Einbau**
 
-- Den Reed zwischen zwei Schwellen in die Gleismitte legen, quer zur Fahrtrichtung, und leicht versenken. Er darf nicht am Mittelleiter oder an den Schleifern anstoßen.
-- Einen kleinen Neodym-Magneten (z. B. 5 × 2 mm) unter die Lok oder unter den letzten Wagen kleben, mittig und mit wenigen Millimetern Abstand zum Reed. Nicht in die Nähe des Lokmotors oder des Schleifers.
+- Den Reed zwischen zwei Schwellen legen, quer zur Fahrtrichtung, und leicht versenken. **Nicht in die Gleismitte**, sondern etwa 8–10 mm zu einer Schiene hin versetzt. Er darf nicht am Mittelleiter oder an den Schleifern anstoßen.
+- Einen Neodym-Magneten unter die Lok oder unter den letzten Wagen kleben, **auf derselben Seite versetzt** wie der Reed. Mit Sekundenkleber oder 2K-Kleber, nicht bohren. Abstand halten zum Schleifer und zum Motor.
+- Warum nicht mittig: Die Punktkontakte des C-Gleises sind vermutlich aus Stahl. Ein starker Magnet direkt darüber wird angezogen und klappert. Einmal mit dem Magneten an einem Gleisstück ausprobieren.
+- Welcher Magnet: Scheibe **6 × 3 mm, N42 oder N45, axial magnetisiert**, wenn der Reed unter der C-Gleis-Bettung liegt (etwa 5–8 mm Abstand zum Lokboden). Liegt der Reed direkt unter den Schwellen, reicht 5 × 2 mm. Der Reed reagiert auf beide Pole.
+- Ein Magnet pro Lok; ein zweiter unter dem letzten Wagen, wenn der Block erst mit dem Zugende frei werden soll (`clear_by`). Bei `toggle_by` dagegen genau ein Magnet pro Zug.
+- Liegt die Scheibe flach über dem Reed, schließt er manchmal zweimal kurz hintereinander. Die Haltezeit `off_ms` des Melders (z. B. 300 ms) fasst das zu einer Meldung zusammen.
 - Erst ausprobieren: Den Zug langsam und schnell überfahren lassen und im Protokoll prüfen, ob jedes Mal „Kontakt … ausgelöst“ erscheint.
 - Mehrere Reeds dürfen parallel am selben Eingang hängen.
 
@@ -416,6 +420,7 @@ TiRail steuert eine Drehscheibe mit Schrittmotor direkt über vier GPIO-Pins. Di
 
 - Schrittmotor 28BYJ-48 (5 V) mit Ritzel 12 Z. auf Zahnrad 40 Z. am Königszapfen: rund 13 600 Halbschritte je Bühnenumdrehung, am Bühnenende etwa 0,06 mm je Schritt.
 - Nullpunkt: Magnet im Zahnrad über dem Hall-Sensor. Nach dem Start fährt die Bühne einmal langsam dorthin (Referenzfahrt).
+- Magnet für den Hall-Sensor: Scheibe **3 × 2 mm, N35 oder N42**, 2–4 mm vor der beschrifteten Seite des A3144. Der A3144 reagiert **nur auf den Südpol**. Kommt keine Meldung, die Scheibe umdrehen. Die Pole vor dem Einkleben mit Filzstift markieren und bei allen Achsen dieselbe Seite zum Sensor kleben.
 - Das Bühnengleis bekommt seinen Strom über eine flexible Litze durch den Grubenboden. TiRail dreht die Bühne deshalb nie mehr als eine Umdrehung (`cable_min_deg` bis `cable_min_deg` + 360°). Beim Märklin-Dreileitersystem gibt es beim Wenden keinen Kurzschluss, Trennstellen sind nicht nötig.
 - Das Getriebe des Motors hat etwas Spiel. TiRail fährt jedes Ziel deshalb immer aus derselben Richtung an (`backlash_deg`).
 - Im Stillstand ist der Motor stromlos, das Getriebe hält die Bühne.
