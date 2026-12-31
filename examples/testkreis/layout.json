@@ -1,0 +1,32 @@
+{
+  "cols": 12,
+  "rows": 7,
+  "tiles": [
+    {"x": 2, "y": 1, "type": "straight", "rot": 0},
+    {"x": 3, "y": 1, "type": "straight", "rot": 0},
+    {"x": 4, "y": 1, "type": "straight", "rot": 0},
+    {"x": 5, "y": 1, "type": "straight", "rot": 0},
+    {"x": 6, "y": 1, "type": "straight", "rot": 0},
+    {"x": 7, "y": 1, "type": "straight", "rot": 0},
+    {"x": 8, "y": 1, "type": "straight", "rot": 0},
+    {"x": 9, "y": 1, "type": "straight", "rot": 0},
+    {"x": 2, "y": 4, "type": "straight", "rot": 0},
+    {"x": 3, "y": 4, "type": "straight", "rot": 0},
+    {"x": 4, "y": 4, "type": "straight", "rot": 0},
+    {"x": 5, "y": 4, "type": "straight", "rot": 0},
+    {"x": 6, "y": 4, "type": "straight", "rot": 0},
+    {"x": 7, "y": 4, "type": "straight", "rot": 0},
+    {"x": 8, "y": 4, "type": "straight", "rot": 0},
+    {"x": 9, "y": 4, "type": "straight", "rot": 0},
+    {"x": 1, "y": 2, "type": "straight", "rot": 2},
+    {"x": 10, "y": 2, "type": "straight", "rot": 2},
+    {"x": 1, "y": 3, "type": "straight", "rot": 2},
+    {"x": 10, "y": 3, "type": "straight", "rot": 2},
+    {"x": 1, "y": 1, "type": "curve90", "rot": 4},
+    {"x": 10, "y": 1, "type": "curve90", "rot": 6},
+    {"x": 10, "y": 4, "type": "curve90", "rot": 0},
+    {"x": 1, "y": 4, "type": "curve90", "rot": 2},
+    {"x": 3, "y": 2, "type": "label", "rot": 0, "text": "Testkreis C-Gleis R1"},
+    {"x": 4, "y": 5, "type": "label", "rot": 0, "text": "Einspeisung 24088"}
+  ]
+}

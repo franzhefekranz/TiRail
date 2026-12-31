@@ -19,7 +19,7 @@ done
 [ -n "$CHROME" ] || { echo "Kein Chrome/Chromium gefunden" >&2; exit 1; }
 
 echo "Pandoc: Markdown → HTML (Version $VERSION)"
-pandoc "$ROOT/docs/anleitung.md" "$ROOT/docs/zubehoer.md" "$ROOT/API.md" \
+pandoc "$ROOT/docs/anleitung.md" "$ROOT/docs/testkreis.md" "$ROOT/docs/zubehoer.md" "$ROOT/API.md" \
   --from markdown --to html5 --standalone --embed-resources \
   --resource-path="$ROOT/docs:$ROOT" \
   --css "$ROOT/docs/pdf.css" \

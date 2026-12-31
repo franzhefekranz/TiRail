@@ -1,0 +1,37 @@
+{
+  "data_dir": "/var/lib/tirail",
+  "simulate_hardware": false,
+  "can": {
+    "interface": "can0",
+    "uid": "0x54495241",
+    "power_on_start": false
+  },
+  "can2lan": {
+    "enabled": true,
+    "udp_listen_port": 15731,
+    "udp_dest_port": 15730,
+    "tcp_port": 15731,
+    "broadcast": "255.255.255.255"
+  },
+  "web": {
+    "host": "0.0.0.0",
+    "port": 8080
+  },
+  "boards": {},
+  "locos": [
+    {
+      "id": "L1",
+      "name": "Delta-Lok",
+      "address": 78,
+      "protocol": "mm",
+      "vmax": 1000,
+      "functions": [ { "fn": 0, "name": "Licht" } ]
+    }
+  ],
+  "turnouts": [],
+  "signals": [],
+  "switches": [],
+  "sensors": [],
+  "turntables": [],
+  "accessories": []
+}

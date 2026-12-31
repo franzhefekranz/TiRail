@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="760" height="640" fill="#fff"/>
+  <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">Aufbauplan Testkreis: C-Gleis R1 (Draufsicht)</text>
+  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">12 × 24130 (R1, 30°) + 24088 Anschlussgleis + 24188 gegenüber. Maße auf Gleismitte.</text>
+  <path d="M332.9,120.0 L427.1,120.0 A180.0,180.0 0 0 1 427.1,480.0 L332.9,480.0 A180.0,180.0 0 0 1 332.9,120.0 Z" fill="none" stroke="#d8d2c4" stroke-width="20.0"/>
+  <path d="M332.9,120.0 L427.1,120.0 A180.0,180.0 0 0 1 427.1,480.0 L332.9,480.0 A180.0,180.0 0 0 1 332.9,120.0 Z" fill="none" stroke="#8c959f" stroke-width="2.0"/>
+  <line x1="427.1" y1="107.0" x2="427.1" y2="133.0" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="332.9" y1="107.0" x2="332.9" y2="133.0" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="523.6" y1="132.9" x2="510.6" y2="155.4" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="236.4" y1="132.9" x2="249.4" y2="155.4" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="594.2" y1="203.5" x2="571.7" y2="216.5" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="165.8" y1="203.5" x2="188.3" y2="216.5" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="620.1" y1="300.0" x2="594.1" y2="300.0" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="139.9" y1="300.0" x2="165.9" y2="300.0" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="594.2" y1="396.5" x2="571.7" y2="383.5" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="165.8" y1="396.5" x2="188.3" y2="383.5" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="523.6" y1="467.1" x2="510.6" y2="444.6" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="236.4" y1="467.1" x2="249.4" y2="444.6" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="427.1" y1="493.0" x2="427.1" y2="467.0" stroke="#1f2328" stroke-width="1.6"/>
+  <line x1="332.9" y1="493.0" x2="332.9" y2="467.0" stroke="#1f2328" stroke-width="1.6"/>
+  <text x="465.38021867517307" y="161.0429777092179" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">24130</text>
+  <text x="294.61978132482693" y="161.0429777092179" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">24130</text>
+  <text x="531.726803615609" y="199.34819638439097" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">24130</text>
+  <text x="228.27319638439096" y="199.34819638439097" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">24130</text>
+  <text x="570.0320222907822" y="265.6947813248269" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">24130</text>
+  <text x="189.9679777092179" y="265.6947813248269" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">24130</text>
+  <text x="570.0320222907822" y="342.3052186751731" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">24130</text>
+  <text x="189.9679777092179" y="342.3052186751731" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">24130</text>
+  <text x="531.726803615609" y="408.651803615609" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">24130</text>
+  <text x="228.27319638439096" y="408.651803615609" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">24130</text>
+  <text x="465.38021867517307" y="446.9570222907821" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">24130</text>
+  <text x="294.61978132482693" y="446.9570222907821" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">24130</text>
+  <text x="380" y="104.0" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal">24188 gerade 188,3 mm</text>
+  <rect x="336.925" y="469.0" width="86.15" height="22.0" fill="none" stroke="#cf222e" stroke-width="2" rx="3"/>
+  <text x="380" y="464.0" font-size="10.5" fill="#cf222e" text-anchor="middle" font-weight="600">24088 Anschlussgleis</text>
+  <polyline points="152.925,300 607.075,300" fill="none" stroke="#57606a" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <text x="380" y="294" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal">≈ 908 mm (Gleismitte)</text>
+  <polyline points="440,120.0 440,480.0" fill="none" stroke="#57606a" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <text x="446" y="410" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">720 mm</text>
+  <text x="380" y="322" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal">Platzbedarf ca. 95 × 76 cm</text>
+  <rect x="310" y="528.0" width="140" height="44" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="380" y="546.0" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="600">Gleisbox 60116</text>
+  <text x="380" y="562.0" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">Gleisausgang → 24088</text>
+  <polyline points="380,528.0 380,491.0" fill="none" stroke="#cf222e" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="530" y="528.0" width="130" height="44" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="595" y="546.0" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="600">Schaltnetzteil</text>
+  <text x="595" y="562.0" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">rechte Buchse</text>
+  <polyline points="530,550.0 450,550.0" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="90" y="528.0" width="160" height="44" rx="6" fill="#eef6ff" stroke="#0969da" stroke-width="1.4"/>
+  <text x="170" y="546.0" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="600">Raspberry Pi 4</text>
+  <text x="170" y="562.0" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">+ Waveshare RS485 CAN HAT</text>
+  <polyline points="250,550.0 310,550.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
+  <text x="280" y="543.0" font-size="10" fill="#0969da" text-anchor="middle" font-weight="normal">CAN</text>
+  <text x="170" y="590.0" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">WLAN/LAN → Browser oder Qt-Client</text>
+</svg>

@@ -530,6 +530,123 @@ def drehscheibe():
     s.save("sch_drehscheibe.svg")
 
 
+def testkreis_aufbau():
+    """Aufbauplan: kleines Oval aus C-Gleis R1 mit Anschlussgleis, Gleisbox und Pi (Draufsicht)."""
+    import math
+    s = Sheet(760, 640, "Aufbauplan Testkreis: C-Gleis R1 (Draufsicht)",
+              "12 × 24130 (R1, 30°) + 24088 Anschlussgleis + 24188 gegenüber. Maße auf Gleismitte.")
+    k = 0.5                    # px pro mm
+    cx, cy = 380, 300          # Mitte des Ovals
+    r = 360 * k
+    half = 188.3 / 2 * k
+    bed = 20 * k               # halbe Bettungsbreite (ca. 40 mm)
+    def pt(px, py):
+        return f"{cx + px:.1f},{cy + py:.1f}"
+    # Bettung + Mittellinie
+    for rad, col, w in ((r, "#d8d2c4", 2 * bed), (r, "#8c959f", 2.0)):
+        d = (f"M{pt(-half, -rad)} L{pt(half, -rad)} A{rad},{rad} 0 0 1 {pt(half, rad)} "
+             f"L{pt(-half, rad)} A{rad},{rad} 0 0 1 {pt(-half, -rad)} Z")
+        s.add(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}"/>')
+    # Stoßstellen
+    def tick(px, py, ang):
+        nx, ny = math.cos(ang), math.sin(ang)
+        x1, y1 = cx + px + nx * (bed + 3), cy + py + ny * (bed + 3)
+        x2, y2 = cx + px - nx * (bed + 3), cy + py - ny * (bed + 3)
+        s.add(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{INK}" stroke-width="1.6"/>')
+    for i in range(7):
+        a = -math.pi / 2 + i * math.pi / 6           # rechter Halbkreis, oben → unten
+        tick(half + r * math.cos(a), r * math.sin(a), a)
+        tick(-half - r * math.cos(a), r * math.sin(a), math.pi - a)
+    # Beschriftung der Bögen
+    for i in range(6):
+        a = -math.pi / 2 + (i + 0.5) * math.pi / 6
+        for side in (1, -1):
+            x = cx + side * (half + (r - 32) * math.cos(a))
+            y = cy + (r - 32) * math.sin(a) + 4
+            s.text(x, y, "24130", size=9.5, color=MUTED, anchor="middle")
+    s.text(cx, cy - r - 16, "24188 gerade 188,3 mm", size=10.5, anchor="middle")
+    s.add(f'<rect x="{cx - half + 4}" y="{cy + r - bed - 1}" width="{2 * half - 8}" height="{2 * bed + 2}" '
+          f'fill="none" stroke="{RED}" stroke-width="2" rx="3"/>')
+    s.text(cx, cy + r - bed - 6, "24088 Anschlussgleis", size=10.5, color=RED, anchor="middle", weight="600")
+    # Maße
+    s.wire((cx - half - r, cy), (cx + half + r, cy), color=MUTED, width=0.8, dash="3 3")
+    s.text(cx, cy - 6, "≈ 908 mm (Gleismitte)", size=10.5, color=MUTED, anchor="middle")
+    s.wire((cx + 60, cy - r), (cx + 60, cy + r), color=MUTED, width=0.8, dash="3 3")
+    s.text(cx + 66, cy + 110, "720 mm", size=10.5, color=MUTED)
+    s.text(cx, cy + 22, "Platzbedarf ca. 95 × 76 cm", size=10.5, color=MUTED, anchor="middle")
+    # Geräte
+    gy = cy + r + 48
+    s.rect(cx - 70, gy, 140, 44)
+    s.text(cx, gy + 18, "Gleisbox 60116", size=11.5, weight="600", anchor="middle")
+    s.text(cx, gy + 34, "Gleisausgang → 24088", size=10, color=MUTED, anchor="middle")
+    s.wire((cx, gy), (cx, cy + r + bed + 1), color=RED, width=2)
+    s.rect(cx + 150, gy, 130, 44)
+    s.text(cx + 215, gy + 18, "Schaltnetzteil", size=11.5, weight="600", anchor="middle")
+    s.text(cx + 215, gy + 34, "rechte Buchse", size=10, color=MUTED, anchor="middle")
+    s.wire((cx + 150, gy + 22), (cx + 70, gy + 22))
+    s.rect(cx - 290, gy, 160, 44, fill="#eef6ff", stroke=ACCENT)
+    s.text(cx - 210, gy + 18, "Raspberry Pi 4", size=11.5, weight="600", anchor="middle")
+    s.text(cx - 210, gy + 34, "+ Waveshare RS485 CAN HAT", size=10, color=MUTED, anchor="middle")
+    s.wire((cx - 130, gy + 22), (cx - 70, gy + 22), color=ACCENT, width=2)
+    s.text(cx - 100, gy + 15, "CAN", size=10, color=ACCENT, anchor="middle")
+    s.text(cx - 210, gy + 62, "WLAN/LAN → Browser oder Qt-Client", size=10, color=MUTED, anchor="middle")
+    s.save("testkreis_aufbau.svg")
+
+
+def testkreis_schaltplan():
+    s = Sheet(760, 470, "Schaltplan Testkreis: Pi 4 + Waveshare RS485 CAN HAT + Gleisbox 60116",
+              "Der HAT steckt auf der Stiftleiste. Zur Gleisbox gehen nur drei Adern.")
+    # Pi + HAT
+    pi = s.ic(30, 80, 190, "Raspberry Pi 4", sub="Stiftleiste, vom HAT belegt",
+              right=["3,3 V (Pin 1)", "MOSI GPIO10 (19)", "MISO GPIO9 (21)", "SCLK GPIO11 (23)",
+                     "CE0 GPIO8 (24)", "INT GPIO25 (22)", "GND (6)"])
+    hat = s.ic(290, 80, 170, "RS485 CAN HAT", sub="MCP2515 + SN65HVD230",
+               left=["3V3", "MOSI", "MISO", "SCK", "CS", "INT", "GND"],
+               right=["CAN_H", "CAN_L", "GND ", "", "", "", ""])
+    for a, b in zip(["3,3 V (Pin 1)", "MOSI GPIO10 (19)", "MISO GPIO9 (21)", "SCLK GPIO11 (23)",
+                     "CE0 GPIO8 (24)", "INT GPIO25 (22)", "GND (6)"],
+                    ["3V3", "MOSI", "MISO", "SCK", "CS", "INT", "GND"]):
+        s.wire(pi[a], hat[b])
+    s.text(375, 298, "120 Ω: EIN (DIP-Schalter/Jumper)", size=10.5, color=ACCENT, anchor="middle")
+    s.text(375, 314, "Quarz 12 MHz (alt: 8 MHz) prüfen", size=10.5, color=ACCENT, anchor="middle")
+    gb = s.ic(560, 80, 170, "Gleisbox 60116", sub="MS2-Buchse (Mini-DIN 10)",
+              left=["Pin 4  CAN-H", "Pin 6  CAN-L", "Pin 2  GND", "Pin 1  +18 V"],
+              right=["", "", "", ""])
+    s.wire(hat["CAN_H"], gb["Pin 4  CAN-H"])
+    s.wire(hat["CAN_L"], gb["Pin 6  CAN-L"])
+    s.wire(hat["GND "], (500, hat["GND "][1]), (500, gb["Pin 2  GND"][1]), gb["Pin 2  GND"])
+    vx, vy = gb["Pin 1  +18 V"]
+    s.wire((vx, vy), (vx - 24, vy), dash="4 3", color=RED)
+    s.add(f'<path d="M{vx-32},{vy-7}l14,14M{vx-32},{vy+7}l14,-14" stroke="{RED}" stroke-width="2"/>')
+    s.text(vx - 36, vy + 20, "frei lassen", size=10, color=RED, anchor="end")
+    # Gleis + Netzteil
+    s.rect(560, 250, 170, 50)
+    s.text(645, 270, "Gleisausgang 60116", size=11.5, weight="600", anchor="middle")
+    s.text(645, 287, "Anschlusskabel", size=10, color=MUTED, anchor="middle")
+    s.wire((645, 208), (645, 250))
+    s.rect(560, 330, 170, 50, fill="#fff1f0", stroke=RED)
+    s.text(645, 350, "24088 Anschlussgleis", size=11.5, weight="600", anchor="middle")
+    s.text(645, 367, "rot: Mittelleiter, braun: Schiene", size=9.5, color=MUTED, anchor="middle")
+    s.wire((620, 300), (620, 330), color=RED, width=2)
+    s.wire((670, 300), (670, 330), color=BROWN, width=2)
+    s.rect(560, 400, 170, 44)
+    s.text(645, 420, "Märklin-Schaltnetzteil", size=11.5, weight="600", anchor="middle")
+    s.text(645, 436, "230 V → rechte Buchse", size=10, color=MUTED, anchor="middle")
+    s.wire((730, 422), (746, 422), (746, 190), (730, 190))
+    s.text(742, 300, "Netz", size=10, color=MUTED, anchor="end")
+    s.rect(30, 330, 190, 44)
+    s.text(125, 350, "USB-C-Netzteil 5 V / 3 A", size=11.5, weight="600", anchor="middle")
+    s.text(125, 366, "für den Pi 4", size=10, color=MUTED, anchor="middle")
+    s.wire((125, 330), (125, 274))
+    s.note(240, 340, ["config.txt:",
+                      "dtparam=spi=on",
+                      "dtoverlay=mcp2515-can0,oscillator=12000000,",
+                      "    interrupt=25,spimaxfrequency=2000000",
+                      "(alter HAT mit 8-MHz-Quarz: oscillator=8000000,",
+                      "    spimaxfrequency=1000000)"], size=10)
+    s.save("testkreis_schaltplan.svg")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     can_gleisbox()
@@ -539,3 +656,5 @@ if __name__ == "__main__":
     reed_contact()
     relais_pcf()
     drehscheibe()
+    testkreis_aufbau()
+    testkreis_schaltplan()
