@@ -57,7 +57,7 @@
   <polyline points="546,120 560,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <text x="566" y="124" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">Pin 4  CAN-H</text>
   <polyline points="546,142 560,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="566" y="146" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">Pin 6  CAN-L</text>
+  <text x="566" y="146" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">Pin 8  CAN-L</text>
   <polyline points="546,164 560,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <text x="566" y="168" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">Pin 2  GND</text>
   <polyline points="546,186 560,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>

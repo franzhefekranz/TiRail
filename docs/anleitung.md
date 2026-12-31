@@ -120,10 +120,10 @@ Die 60116 hat zwei 10-polige Mini-DIN-Buchsen für Mobile Stations. Die rechte B
 | 1 | Versorgung für die MS2 (+, ca. 18 V) | **nein**, gut isolieren |
 | 2 | Masse (GND) | ja, an GND des CAN-HAT bzw. des Pi |
 | 4 | CAN-H | ja, an H des CAN-HAT |
-| 6 | CAN-L | ja, an L des CAN-HAT |
-| 3, 5, 7–10 | nicht belegt | nein |
+| 8 | CAN-L | ja, an L des CAN-HAT |
+| 3, 5–7, 9, 10 | nicht belegt bzw. nicht nötig | nein |
 
-Lage der Pins: Pin 1 sitzt unten links, Pin 2 in der Mitte. „Unten“ ist die runde Seite ohne Abflachung. Prüfe die Belegung trotzdem vor dem ersten Anschließen. Bei eingeschalteter Gleisbox muss zwischen Pin 1 und Pin 2 die Versorgungsspannung anliegen, an Pin 4 und Pin 6 nicht.
+Lage der Pins: Für den 10-poligen Märklin-Stecker gibt es keine verlässlich veröffentlichte Zeichnung, und Stecker- und Buchsenansicht sind spiegelverkehrt. Verlass dich deshalb nicht auf eine Skizze, sondern miss nach: Bei eingeschalteter Gleisbox liegt zwischen Pin 1 (+) und Pin 2 (GND) die Versorgungsspannung von etwa 18 V, CAN-H und CAN-L zeigen gegen GND je etwa 2,5 V. Mit dem Ersatzkabel E146781 brauchst du die Pin-Lage gar nicht (siehe unten).
 
 ![Schaltplan: CAN-Verbindung zur Gleisbox mit Pinbelegung](img/sch_can_gleisbox.svg)
 
@@ -136,21 +136,22 @@ Lage der Pins: Pin 1 sitzt unten links, Pin 2 in der Mitte. „Unten“ ist die 
 | 10-poliger Mini-DIN-Stecker zum Selbstlöten | frei wählbare Kabellänge | sehr enge Lötstellen |
 | Litzen innen an die Buchse der Gleisbox löten und eine eigene Buchse (z. B. Sub-D) ins Gehäuse setzen | robuste, steckbare Verbindung | Gehäuse öffnen, Garantie erlischt |
 
-**Ersatzkabel E146781: Aderfarben bestimmen**
+**Ersatzkabel E146781: Adern bestimmen**
 
-Das E146781 ist das Ersatzkabel der MS2 (60653, 60657, Trix 66955) mit 10-poligem Mini-DIN-Stecker und Zugentlastung. Märklin veröffentlicht dafür keine Farbtabelle, und die Angaben in Foren widersprechen sich. Die Farben daher einmal selbst durchmessen, das dauert fünf Minuten:
+Das E146781 ist das Ersatzkabel der MS2 (60653, 60657, Trix 66955): am einen Ende der 10-polige Stecker mit Zugentlastung, am anderen ein kleiner 4-poliger Stecker für die MS2-Platine. Es hat nur **vier Adern**, genau die vier belegten Pins 1, 2, 4 und 8. Märklin veröffentlicht keine Farbtabelle, und die Angaben in Foren widersprechen sich. Die Adern lassen sich aber ohne Pin-Skizze eindeutig bestimmen:
 
-1. Multimeter auf Durchgang stellen. Eine Messspitze nacheinander an Pin 1, 2, 4 und 6 des Steckers halten (Lage siehe oben), mit der anderen die abisolierten Adern am anderen Ende abtasten.
-2. Die Farben in die Tabelle unten eintragen. Übrige Adern kürzen und isolieren.
-3. Gegenprobe an der eingeschalteten Gleisbox, Stecker in der linken oder mittleren MS2-Buchse, Multimeter auf Gleichspannung: Pin 1 gegen Pin 2 zeigt die Versorgungsspannung (etwa 18 V). CAN-H gegen GND und CAN-L gegen GND zeigen im Ruhezustand je etwa 2,5 V, nicht 18 V.
-4. Die Ader von Pin 1 nie an den HAT anschließen.
+1. Den kleinen Stecker abschneiden (oder die Adern herausziehen: die weißen Rastnasen am Stecker vorsichtig anheben) und die vier Adern abisolieren. Die Enden dürfen sich nicht berühren.
+2. Den 10-poligen Stecker in die linke oder mittlere MS2-Buchse der Gleisbox stecken und die Gleisbox einschalten.
+3. Multimeter auf Gleichspannung. Das Adernpaar suchen, zwischen dem etwa 18 V liegen. Zeigt das Messgerät +18 V, liegt die rote Spitze an **Pin 1 (Versorgung)** und die schwarze an **Pin 2 (GND)**. Die Ader von Pin 1 sofort isolieren, sie kommt nie an den HAT.
+4. Die beiden übrigen Adern sind CAN-H und CAN-L. Gegen GND zeigen beide etwa 2,5 V. Welche welche ist, findest du am einfachsten durch Ausprobieren: anschließen und TiRail starten.
+5. Die Farben in die Tabelle eintragen.
 
 | Pin | Signal | Aderfarbe (selbst eintragen) |
 | --- | --- | --- |
 | 1 | Versorgung, nicht anschließen | |
 | 2 | GND | |
 | 4 | CAN-H | |
-| 6 | CAN-L | |
+| 8 | CAN-L | |
 
 Sind CAN-H und CAN-L vertauscht, geht nichts kaputt: Es kommt nur keine Verbindung zustande. Dann die beiden Adern am HAT tauschen.
 

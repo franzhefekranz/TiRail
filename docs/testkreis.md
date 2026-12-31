@@ -33,7 +33,7 @@ Hast du kein Anschlussgleis 24088, kannst du den Gleisausgang auch mit einer Ans
 1. Den HAT auf die Stiftleiste des Pi stecken. Er nutzt SPI (GPIO 8–11) und GPIO 25 als Interrupt.
 2. Am HAT den 120-Ω-Abschlusswiderstand für CAN einschalten (DIP-Schalter bzw. Jumper).
 3. Den Quarz auf dem HAT ansehen: 12 MHz bei aktuellen Versionen, 8 MHz bei alten. Davon hängt die Zeile in `config.txt` ab.
-4. Am MS2-Stecker nur Pin 4 (CAN-H), Pin 6 (CAN-L) und Pin 2 (GND) anschließen, Pin 1 frei lassen und isolieren.
+4. Am MS2-Stecker nur Pin 4 (CAN-H), Pin 8 (CAN-L) und Pin 2 (GND) anschließen, Pin 1 frei lassen und isolieren.
 5. CAN-H an **CAN_H**, CAN-L an **CAN_L** des HAT. GND an die GND-Klemme des HAT oder an einen GND-Pin des Pi.
 6. Den Stecker in eine der beiden MS2-Buchsen der Gleisbox stecken, nicht in die rechte Buchse (Netzteil).
 

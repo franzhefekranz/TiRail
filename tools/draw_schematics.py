@@ -217,9 +217,9 @@ def can_gleisbox():
                right=["CAN-H (H)", "CAN-L (L)", "GND", ""])
     s.text(135, 186, "Jumper 120 Ω: EIN", size=11, color=ACCENT, anchor="middle")
     gb = s.ic(440, 80, 180, "Gleisbox 60116", sub="10-pol. Mini-DIN (MS2)",
-              left=["Pin 4  CAN-H", "Pin 6  CAN-L", "Pin 2  GND", "Pin 1  +18 V"],
+              left=["Pin 4  CAN-H", "Pin 8  CAN-L", "Pin 2  GND", "Pin 1  +18 V"],
               right=["Gleis rot (B)", "Gleis braun (0)", "", ""])
-    pairs = (("CAN-H (H)", "Pin 4  CAN-H"), ("CAN-L (L)", "Pin 6  CAN-L"), ("GND", "Pin 2  GND"))
+    pairs = (("CAN-H (H)", "Pin 4  CAN-H"), ("CAN-L (L)", "Pin 8  CAN-L"), ("GND", "Pin 2  GND"))
     for a, b in pairs:
         s.wire(hat[a], gb[b])
     # Verdrillung andeuten
@@ -610,10 +610,10 @@ def testkreis_schaltplan():
     s.text(375, 298, "120 Ω: EIN (DIP-Schalter/Jumper)", size=10.5, color=ACCENT, anchor="middle")
     s.text(375, 314, "Quarz 12 MHz (alt: 8 MHz) prüfen", size=10.5, color=ACCENT, anchor="middle")
     gb = s.ic(560, 80, 170, "Gleisbox 60116", sub="MS2-Buchse (Mini-DIN 10)",
-              left=["Pin 4  CAN-H", "Pin 6  CAN-L", "Pin 2  GND", "Pin 1  +18 V"],
+              left=["Pin 4  CAN-H", "Pin 8  CAN-L", "Pin 2  GND", "Pin 1  +18 V"],
               right=["", "", "", ""])
     s.wire(hat["CAN_H"], gb["Pin 4  CAN-H"])
-    s.wire(hat["CAN_L"], gb["Pin 6  CAN-L"])
+    s.wire(hat["CAN_L"], gb["Pin 8  CAN-L"])
     s.wire(hat["GND "], (500, hat["GND "][1]), (500, gb["Pin 2  GND"][1]), gb["Pin 2  GND"])
     vx, vy = gb["Pin 1  +18 V"]
     s.wire((vx, vy), (vx - 24, vy), dash="4 3", color=RED)
