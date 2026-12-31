@@ -6,10 +6,13 @@ Dieses Kapitel zeigt eine komplette Anlage mit der folgenden Hardware:
 | --- | --- | --- |
 | 3 | PCA9685 (16 × PWM) | pwm1: Weichen und kleine Servos, pwm2: große Servos der TiH0-Modelle, pwm3: Motortreiber und dimmbare Beleuchtung |
 | 3 | MCP23017 (16 × E/A) | mcp1: Lichtsignale und Bahnübergang, mcp2/mcp3: Schrittmotoren, Ampel, Melder |
-| 3 | PCF8574-Relaiskarte (8 Relais) | rel1/rel2: Glühlampen, Entkuppler, Formsignal, Fahrstrom; rel3: Reserve |
+| 3 | PCF8574-Relaiskarte (8 Relais) | rel1: Fahrstrom isolierter Abschnitte, rel2: Lichtausgänge der Märklin-Trafos, rel3: Reserve |
+| 1 | I2C-Pegelwandler 3,3 ↔ 5 V (z. B. BSS138-Modul, 4 Kanäle) | trennt den 3,3-V-Bus des Pi vom 5-V-Bus der Platinen |
+| 1 | I2C-Switch TCA9548A (8 Kanäle) | Kanal 0: PCA9685, Kanal 1: MCP23017, Kanal 2: Relaiskarten |
 | 2 | 28BYJ-48 + ULN2003-Platine | Drehscheibe D1 (GPIO) und Schiebebühne SBU (mcp2) |
-| 1 | Netzteil 5 V / 5 A | Servos pwm1, Schrittmotoren, Relaisspulen, WS2812 |
-| 1 | regelbares Netzteil 0–48 V / 10 A | fest auf 16 V: Glühlampen, LED-Gruppen, Spulen, Step-down auf 6 V |
+| 1 | Netzteil 5 V / 5 A | Schrittmotoren, Relaisspulen, WS2812, LED-Gruppen |
+| 1 | regelbares Netzteil 0–48 V / 10 A | fest auf 5 V: alle Servos und der Förderband-Motor |
+| 2 | Märklin-Trafo | nur bei Bedarf: Lichtausgang über rel2 schaltbar |
 | 1 | Raspberry Pi 4 + Waveshare RS485 CAN HAT + Gleisbox 60116 | wie im Kapitel „Testkreis“ |
 
 Die fertige Konfiguration liegt unter `examples/anlage/config.json`. Erzeugt wird sie mit `python3 tools/make_anlage_example.py`; die Pläne in diesem Kapitel zeichnet `python3 tools/draw_anlage.py`.
@@ -18,59 +21,85 @@ Die fertige Konfiguration liegt unter `examples/anlage/config.json`. Erzeugt wir
 
 ![Spannungsversorgung](img/sch_anlage_versorgung.svg)
 
-1. Das regelbare Netzteil **vor dem Anschließen** ohne Last auf 16,0 V einstellen und die Strombegrenzung auf 3 A setzen. Danach den Spannungsregler nicht mehr verstellen (Abdeckung oder Klebeband).
-2. Hinter jedes Netzteil eine Sicherungsleiste setzen (Flachsicherungen oder Feinsicherungen), Werte wie im Plan.
-3. Den Step-down 16 → 6 V **vor dem Anschließen der Servos** ohne Last auf 6,0 V einstellen.
-4. Alle Minus-Leitungen sternförmig an eine Masseschiene führen: 5-V-Netzteil, 16-V-Netzteil, Step-down-Ausgang, alle Platinen, GND des Pi.
-5. Die Gleisbox hat ihr eigenes Märklin-Netzteil. Sie ist nur über die CAN-Masse (MS2-Stecker Pin 2) mit dem Rest verbunden. Gleis und 16-V-Schiene niemals miteinander verbinden.
-6. Der Pi bekommt sein eigenes USB-C-Netzteil, nicht die 5-V-Schiene (Störungen durch Servos und Relais).
+Alle Verbraucher der Anlage laufen mit 5 V. Es gibt zwei getrennte 5-V-Schienen, damit Anlaufströme der Servos die Schrittmotoren, Relais und LEDs nicht stören.
+
+1. **5-V-Netzteil (5 A):** Schrittmotoren (F1), Relaiskarten (F2), Leuchtturm (F3), LED-Gruppen (F4) und die I2C-Logik (F8): HV-Seite des Pegelwandlers, TCA9548A und VCC aller Platinen.
+2. **Labornetzteil als Servo-Netzteil:** **Ohne Last** auf 5,0 V einstellen, Strombegrenzung auf 6 A. Erst dann anschließen. Dahinter kommen die Hauptsicherung F0 (5 A träge) und die Suppressordiode D1 (1.5KE6.8A, Kathode an +). Verstellt jemand den Regler und die Spannung steigt über etwa 6,5 V, schließt D1 kurz und F0 löst aus. Ohne D1 würde ein Dreh am Regler alle Servos und Platinen zerstören. Den Regler zusätzlich abkleben.
+3. Alle Minus-Leitungen beider 5-V-Netzteile, alle Platinen und GND des Pi sternförmig an eine Masseschiene führen.
+4. Der Pi bekommt sein eigenes USB-C-Netzteil.
+5. Die Gleisbox hat ihr eigenes Märklin-Netzteil und hängt nur über die CAN-Masse (MS2-Stecker Pin 2) an der Anlage.
+6. Die **Märklin-Trafos** brauchst du nur, wenn später etwas mit 16 V Wechselspannung dazukommt. Ihr Lichtausgang (gelb/braun) läuft über die Relais rel2 P0/P1. Dieser Kreis bleibt für sich: nicht an die Masseschiene, nicht ans Gleis. Den Fahrregler-Ausgang der Trafos nicht verwenden, das Gleis wird digital von der Gleisbox versorgt.
+
+Wer lieber kein regelbares Netzteil im Dauerbetrieb nutzen möchte, nimmt statt dessen ein zweites festes 5-V-Netzteil mit mindestens 6 A. F0 und D1 können dann bleiben, sind aber nicht mehr zwingend.
 
 ### Strombilanz
 
 | Schiene | Verbraucher | typisch | Spitze |
 | --- | --- | --- | --- |
-| 5 V (F1) | 8 Weichen-Servos SG90 nacheinander, Schranken, Tore, Drehkran | 0,3 A | 2,5 A |
-| 5 V (F2) | 2 × 28BYJ-48 (je ca. 240 mA, nur beim Fahren) | 0,5 A | 0,5 A |
-| 5 V (F3) | 16 Relaisspulen (je ca. 70 mA), wenn alle an | 0,6 A | 1,2 A |
-| 5 V (F4) | WS2812-Ring 8 LEDs | 0,1 A | 0,5 A |
-| 16 V (F5) | Glühlampen, Entkuppler, Formsignalspulen | 1 A | 2 A |
-| 16 V (F6) | sechs LED-Gruppen | 0,3 A | 0,6 A |
-| 16 V (F7) | Step-down → 6 V: MG996R-Servos, N20-Motor | 0,5 A | 3 A |
+| 5 V Logik (F1) | 2 × 28BYJ-48 (je ca. 240 mA, nur beim Fahren) | 0,5 A | 0,5 A |
+| 5 V Logik (F2) | Relaisspulen, die gerade angezogen sind (je ca. 70 mA, alle 24: 1,7 A) | 0,2 A | 1,7 A |
+| 5 V Logik (F3) | WS2812-Ring 8 LEDs | 0,1 A | 0,5 A |
+| 5 V Logik (F4) | sechs LED-Gruppen | 0,5 A | 1,5 A |
+| 5 V Logik (F8) | VCC von 9 Platinen, Switch, Pegelwandler, Signal-LEDs am MCP23017 | 0,1 A | 0,3 A |
+| 5 V Servos (F5) | 8 Weichen-Servos SG90 (nacheinander), Schranken, Tore, Drehkran | 0,3 A | 2,5 A |
+| 5 V Servos (F6) | 4 × MG996R, 2 × FS90R, 2 × SG90 der TiH0-Modelle | 1 A | 4 A |
+| 5 V Servos (F7) | N20-Motor über DRV8833 | 0,1 A | 0,5 A |
 
-Das 5-V-Netzteil reicht damit sicher aus. Vom Labornetzteil werden höchstens etwa 5 A gebraucht; die Strombegrenzung von 3 A dient als Schutz, bei vielen Glühlampen auf 5 A erhöhen.
+Das 5-V-Netzteil ist selbst im ungünstigsten Fall mit etwa 4,5 A gut ausgelastet, aber nicht überlastet. Auf der Servoschiene laufen nie alle Servos gleichzeitig an; 6 A Strombegrenzung reichen.
 
-## I2C-Bus und Adressen
+Die MG996R sind für 4,8–7,2 V gebaut. An 5 V haben sie etwas weniger Kraft als an 6 V, für die TiH0-Modelle reicht das.
+
+## I2C-Bus, Pegelwandler und I2C-Switch
 
 ![I2C-Bus](img/sch_anlage_i2c.svg)
 
-| Board-ID | Platine | Adresse | Lötbrücken |
-| --- | --- | --- | --- |
-| pwm1 | PCA9685 | 0x40 | alle offen |
-| pwm2 | PCA9685 | 0x41 | A0 |
-| pwm3 | PCA9685 (1000 Hz) | 0x42 | A1 |
-| mcp1 | MCP23017 | 0x20 | A2 A1 A0 = 0 0 0 |
-| mcp2 | MCP23017 | 0x21 | 0 0 1 |
-| mcp3 | MCP23017 | 0x22 | 0 1 0 |
-| rel1 | PCF8574 | 0x24 | 1 0 0 |
-| rel2 | PCF8574 | 0x25 | 1 0 1 |
-| rel3 | PCF8574 | 0x26 | 1 1 0 |
+Der Pi arbeitet mit 3,3 V und verträgt an SDA/SCL keine 5 V. Deshalb sitzt direkt am Pi ein Pegelwandler. Dahinter läuft der Bus mit 5 V, und alle Platinen bekommen 5 V an VCC. Das hat drei Vorteile: Die Relaiskarten schalten sicher (auch Karten ohne JD-VCC-Jumper), die PCA9685 geben 5-V-Steuersignale an Servos und MOSFETs, und die Hall-Sensoren A3144 bekommen ihre Mindestspannung von 4,5 V.
 
-- Die Logikversorgung (VCC) aller I2C-Platinen kommt von 3,3 V des Pi. Die Lastspannungen (V+ der PCA9685, JD-VCC der Relaiskarten) kommen von den Netzteilen.
-- Relaiskarten mit JD-VCC-Jumper: Jumper ziehen, JD-VCC an 5 V (F3), VCC an 3,3 V. Karten ohne diesen Jumper brauchen 5 V an VCC; dann einen I2C-Pegelwandler davorsetzen.
-- Pull-ups nur an drei Platinen lassen. Mit `i2cdetect -y 1` müssen alle neun Adressen erscheinen.
-- Hat die Relaiskarte einen PCF8574A, liegen die Adressen bei 0x3C–0x3E. Dann in `boards` die Adressen ändern.
+Der I2C-Switch TCA9548A teilt den 5-V-Bus in getrennte Kanäle. Jeder Kanal hat nur drei Platinen, kurze Leitungen und eigene Pull-ups. Eine gestörte Platine legt nicht mehr den ganzen Bus lahm.
+
+**Anschluss**
+
+1. Pegelwandler LV an 3,3 V (Pin 1), LV1 an SDA (Pin 3), LV2 an SCL (Pin 5), GND an Pin 9.
+2. Pegelwandler HV an +5 V (F8), HV1/HV2 an SDA/SCL des TCA9548A, GND an GND.
+3. TCA9548A VIN an +5 V (F8). A0, A1 und A2 nach VCC brücken: Adresse **0x77**. Nicht 0x70 nehmen: Unter dieser Adresse antworten auch alle PCA9685 (All-Call-Adresse), sobald Kanal 0 offen ist.
+4. Von SD0/SC0 eine Kette zu pwm1, pwm2, pwm3; von SD1/SC1 zu mcp1–mcp3; von SD2/SC2 zu rel1–rel3. Jede Kette führt SDA, SCL, 5 V und GND.
+5. Pull-ups: Viele Platinen haben 10 kΩ an SDA/SCL. Drei je Kanal ergeben 3,3 kΩ, das passt; nichts ablöten. Der Pegelwandler bringt seine eigenen Pull-ups für beide Seiten mit.
+
+**Pi einrichten**
+
+In `/boot/firmware/config.txt` zusätzlich zu `dtparam=i2c_arm=on`:
+
+```text
+dtoverlay=i2c-mux,pca9548,addr=0x77
+```
+
+Nach dem Neustart legt Linux für jeden Kanal einen eigenen I2C-Bus an. `i2cdetect -l` zeigt sie als „i2c-1-mux (chan_id 0)“ bis „(chan_id 7)“. Die Busnummern (oft 22–29) sind nicht fest; deshalb gibst du in TiRail nicht die Nummer an, sondern den Kanal: `"bus": 1, "mux_channel": 0`. TiRail sucht den passenden Bus beim Start selbst. Prüfen mit `i2cdetect -y <Nummer>` für jeden Kanal.
+
+| Board-ID | Platine | Kanal | Adresse | Lötbrücken |
+| --- | --- | --- | --- | --- |
+| pwm1 | PCA9685 | 0 | 0x40 | alle offen |
+| pwm2 | PCA9685 | 0 | 0x41 | A0 |
+| pwm3 | PCA9685 (1000 Hz) | 0 | 0x42 | A1 |
+| mcp1 | MCP23017 | 1 | 0x20 | A2 A1 A0 = 0 0 0 |
+| mcp2 | MCP23017 | 1 | 0x21 | 0 0 1 |
+| mcp3 | MCP23017 | 1 | 0x22 | 0 1 0 |
+| rel1 | PCF8574 | 2 | 0x24 | 1 0 0 |
+| rel2 | PCF8574 | 2 | 0x25 | 1 0 1 |
+| rel3 | PCF8574 | 2 | 0x26 | 1 1 0 |
+
+Weil die Kanäle getrennt sind, dürften Platinen auf verschiedenen Kanälen sogar dieselbe Adresse haben. Die Tabelle hält die Adressen trotzdem verschieden, so findest du Fehler leichter. Hat die Relaiskarte einen PCF8574A, liegen die Adressen bei 0x3C–0x3E.
 
 ```json
 "boards": {
-  "pwm1": { "type": "pca9685", "bus": 1, "address": "0x40", "freq": 50 },
-  "pwm2": { "type": "pca9685", "bus": 1, "address": "0x41", "freq": 50 },
-  "pwm3": { "type": "pca9685", "bus": 1, "address": "0x42", "freq": 1000 },
-  "mcp1": { "type": "mcp23017", "bus": 1, "address": "0x20", "invert": false },
-  "mcp2": { "type": "mcp23017", "bus": 1, "address": "0x21", "invert": false },
-  "mcp3": { "type": "mcp23017", "bus": 1, "address": "0x22", "invert": false },
-  "rel1": { "type": "pcf8574",  "bus": 1, "address": "0x24", "invert": true },
-  "rel2": { "type": "pcf8574",  "bus": 1, "address": "0x25", "invert": true },
-  "rel3": { "type": "pcf8574",  "bus": 1, "address": "0x26", "invert": true },
+  "pwm1": { "type": "pca9685", "bus": 1, "mux_channel": 0, "address": "0x40", "freq": 50 },
+  "pwm2": { "type": "pca9685", "bus": 1, "mux_channel": 0, "address": "0x41", "freq": 50 },
+  "pwm3": { "type": "pca9685", "bus": 1, "mux_channel": 0, "address": "0x42", "freq": 1000 },
+  "mcp1": { "type": "mcp23017", "bus": 1, "mux_channel": 1, "address": "0x20", "invert": false },
+  "mcp2": { "type": "mcp23017", "bus": 1, "mux_channel": 1, "address": "0x21", "invert": false },
+  "mcp3": { "type": "mcp23017", "bus": 1, "mux_channel": 1, "address": "0x22", "invert": false },
+  "rel1": { "type": "pcf8574",  "bus": 1, "mux_channel": 2, "address": "0x24", "invert": true },
+  "rel2": { "type": "pcf8574",  "bus": 1, "mux_channel": 2, "address": "0x25", "invert": true },
+  "rel3": { "type": "pcf8574",  "bus": 1, "mux_channel": 2, "address": "0x26", "invert": true },
   "pi":   { "type": "gpio", "invert": false }
 }
 ```
@@ -95,7 +124,7 @@ Acht Servo-Weichen an pwm1, Kanal 0–7. Kanal 8–15 von pwm1 treiben die klein
 
 ![Lichtsignale an mcp1](img/sch_anlage_signale.svg)
 
-Vier Lichtsignale an mcp1 (A0–B1), ein Formsignal S5 mit Doppelspulenantrieb an rel2 P0/P1.
+Vier Lichtsignale an mcp1 (A0–B1).
 
 ```json
 { "id": "S1", "name": "Einfahrsignal A", "default": "Hp0",
@@ -105,9 +134,8 @@ Vier Lichtsignale an mcp1 (A0–B1), ein Formsignal S5 mit Doppelspulenantrieb a
     "Hp2": { "mcp1:A0": 0, "mcp1:A1": 1, "mcp1:A2": 1 } } }
 ```
 
-- Der MCP23017 schaltet hier **nach Plus** (HIGH = an): Ausgang → Vorwiderstand → LED → GND. Je Pin höchstens 20 mA, je Platine höchstens 125 mA.
+- Der MCP23017 schaltet hier **nach Plus** (HIGH = an, 5 V): Ausgang → Vorwiderstand → LED → GND. Bei etwa 10 mA: rot und gelb 330 Ω, grün 220 Ω. Je Pin höchstens 20 mA, je Platine höchstens 125 mA.
 - Signale mit gemeinsamer Anode (viele Fertigsignale) brauchen `"invert": true` beim Board oder vertauschte Werte 0/1.
-- Das Formsignal S5 bekommt `pulse_ms: 400`: Das Relais zieht nur kurz an, die Spule brennt nicht durch.
 
 ## Gleisbesetztmelder
 
@@ -134,22 +162,26 @@ Vier Lichtsignale an mcp1 (A0–B1), ein Formsignal S5 mit Doppelspulenantrieb a
 
 ![Relaiskarten](img/sch_anlage_relais.svg)
 
+Die Relais sind potentialfreie Schalter für fremde Stromkreise: den Fahrstrom der Gleisbox und den Lichtausgang der Märklin-Trafos. Alle 5-V-Verbraucher der Anlage hängen direkt an den Platinen und brauchen keine Relais.
+
 | Ausgang | Aufgabe | Konfiguration |
 | --- | --- | --- |
 | rel1 P0 | Fahrstrom vor der Klappbrücke | `release_output` der Klappbrücke KB |
-| rel1 P1–P3 | Glühlampen Bahnhof, Laternen, Märklin-Beleuchtung Häuser | SW1–SW3 |
-| rel1 P4–P5 | Entkupplungsgleise | SW4/SW5, `pulse_ms: 800` |
-| rel1 P6–P7 | Abstellgleise stromlos | SW6/SW7 |
-| rel2 P0–P1 | Formsignal S5 | Signal S5 |
-| rel2 P2 | Rauchgenerator | SW8, `max_on_s: 120` (schaltet nach 2 Minuten ab) |
-| rel2 P3–P5 | Lichterketten Kirmes, Lokschuppen, Bw | SW9–SW11 |
-| rel3 P0–P7 | Reserve | — |
+| rel1 P1–P2 | Abstellgleis 1/2 stromlos | SW1, SW2 |
+| rel1 P3–P4 | Lokschuppen Gleis 1/2 stromlos | SW3, SW4 |
+| rel1 P5–P7 | frei | — |
+| rel2 P0 | Lichtausgang Trafo 1 | SW5 |
+| rel2 P1 | Lichtausgang Trafo 2 | SW6 |
+| rel2 P2–P7, rel3 | Reserve | — |
 
 ```json
-{ "id": "SW4", "name": "Entkupplungsgleis Gleis 1", "output": "rel1:4", "pulse_ms": 800 }
+{ "id": "SW1", "name": "Abstellgleis 1 stromlos", "output": "rel1:1" },
+{ "id": "SW5", "name": "Trafo 1 Lichtausgang", "output": "rel2:0" }
 ```
 
-Die Relais für Fahrstrom (rel1 P0, P6, P7) schalten nur den **Mittelleiter** eines isolierten Abschnitts zum Gleisausgang der Gleisbox. Diese Kontakte nie mit der 16-V-Schiene verbinden.
+- **Fahrstrom:** Den Mittelleiter des Abschnitts isolieren (Mittelleiter-Isolierung beim C-Gleis). Rote Leitung der Gleisbox an COM, NC an den Mittelleiter des Abschnitts. Relais aus = Abschnitt hat Strom, Relais an = stromlos. So fährt nach einem Neustart des Pi alles wie gewohnt. Die braune Masse (Schienen) bleibt durchgehend verbunden.
+- **Trafo:** Gelb an COM, NO an den Verbraucher, Rückleitung an Braun. Nur an/aus, nicht dimmbar.
+- Fahrstrom-, Trafo- und 5-V-Kreise nie miteinander verbinden.
 
 ## Funktionsmodelle aus TiH0
 
@@ -168,19 +200,16 @@ Die Schiebebühne als Beispiel:
   "coils": ["mcp2:A0", "mcp2:A1", "mcp2:A2", "mcp2:A3"], "hall": "mcp2:A4", ... }
 ```
 
-- Die ULN2003-Platine bekommt + von 5 V (F2), − von der Masseschiene.
-- Die großen Servos (MG996R) hängen an pwm2 und der 6-V-Schiene, nicht an 5 V.
-- Der Förderband-Motor N20 läuft über einen DRV8833 an pwm3 Kanal 0/1.
+- Die ULN2003-Platine bekommt + von 5 V (F1), − von der Masseschiene.
+- Die großen Servos (MG996R) hängen an pwm2 und damit an der Servoschiene, nicht am 5-V-Logiknetzteil.
+- Der Förderband-Motor N20 läuft über einen DRV8833 an pwm3 Kanal 0/1, VM an der Servoschiene (F7).
 - Der Leuchtturm (WS2812) hängt an GPIO 18 mit 330 Ω in der Datenleitung.
 
 ## Beleuchtung
 
 ![Beleuchtung](img/sch_anlage_beleuchtung.svg)
 
-Es gibt zwei Arten:
-
-1. **Dimmbare LED-Gruppen** an pwm3 Kanal 2–7 (1000 Hz, kein Flackern auf Fotos). Jeder Kanal schaltet über einen Logic-Level-MOSFET eine Gruppe zwischen +16 V (F6) und Drain.
-2. **Glühlampen und Märklin-Beleuchtung** (z. B. Häuser mit 16-V-Birnchen) über die Relais SW1–SW3, SW9–SW11: nur ein/aus.
+Sechs LED-Gruppen hängen an pwm3 Kanal 2–7 (1000 Hz, kein Flackern auf Fotos). Jeder Kanal schaltet über einen Logic-Level-MOSFET eine Gruppe zwischen +5 V (F4) und GND. Was später 16 V Wechselspannung braucht, kommt an einen Märklin-Trafo und wird über rel2 geschaltet (SW5, SW6), dann aber nur an/aus.
 
 | ID | Gruppe | Kanal | Helligkeit |
 | --- | --- | --- | --- |
@@ -199,15 +228,16 @@ Es gibt zwei Arten:
 
 - `light: true` zeigt in der Oberfläche „an 80 %“ statt „läuft“.
 - `ramp_s: 4` blendet sanft auf und ab.
-- Vorwiderstände für 16 V: weiße LED mit 5 mA etwa 2,7 kΩ; drei LEDs in Reihe etwa 1 kΩ. Jede LED oder Reihe bekommt ihren eigenen Widerstand.
+- Vorwiderstände an 5 V: weiße oder blaue LED mit 5 mA etwa 390 Ω, gelbe, rote oder orange etwa 680 Ω. Jede LED bekommt ihren eigenen Widerstand, keine Reihen. Fertige LED-Streifen und Lichterketten für 5 V schließt du ohne Widerstand an.
+- Eine Gruppe darf mit dem MOSFET bis etwa 1,5 A ziehen; alle sechs zusammen höchstens 2 A (F4).
 - MOSFET: Logic-Level-Typ, der bei 2,5 V voll durchschaltet (IRLML6344, AO3400 oder fertiges MOSFET-Modul). Gate über 100 Ω an den PCA9685-Kanal, 10 kΩ vom Gate nach GND.
 
-Die Abläufe **LI-ABEND** und **LI-MORGEN** schalten die Beleuchtung nacheinander ein bzw. aus. LI-ABEND dimmt LI1–LI6 der Reihe nach hoch und schaltet am Ende die Kirmes-Lichterketten (SW9) ein. Beide lassen sich im Qt-Client und in der Weboberfläche unter „Abläufe“ starten.
+Die Abläufe **LI-ABEND** und **LI-MORGEN** schalten die Beleuchtung nacheinander ein bzw. aus: LI-ABEND dimmt LI1–LI6 der Reihe nach hoch, LI-MORGEN in umgekehrter Reihenfolge ab. Beide lassen sich im Qt-Client und in der Weboberfläche unter „Abläufe“ starten.
 
 ## In Betrieb nehmen
 
-1. Erst ohne Hardware testen: `python3 -m server --sim --config examples/anlage/config.json`. In der Weboberfläche müssen 2 Loks, 8 Weichen, 5 Signale, 11 Schalter, 15 Melder, 1 Drehscheibe und 41 Zubehörteile erscheinen.
+1. Erst ohne Hardware testen: `python3 -m server --sim --config examples/anlage/config.json`. In der Weboberfläche müssen 2 Loks, 8 Weichen, 4 Signale, 6 Schalter, 15 Melder, 1 Drehscheibe und 41 Zubehörteile erscheinen.
 2. Die Konfiguration nach `/etc/tirail/config.json` kopieren und die Lokadressen anpassen.
-3. Die Platinen einzeln anschließen und mit `i2cdetect -y 1` prüfen, ob die Adresse erscheint.
-4. Erst danach die Lastspannungen zuschalten: 5 V, dann 16 V, zuletzt den Step-down.
+3. Erst Pegelwandler und Switch anschließen: `i2cdetect -y 1` muss 0x77 zeigen. Dann die Platinen kanalweise anschließen und mit `i2cdetect -y <Busnummer des Kanals>` prüfen.
+4. Erst danach die Lastspannungen zuschalten: zuerst das 5-V-Netzteil, dann die Servoschiene (Spannung vorher am Labornetzteil prüfen).
 5. Jede Weiche, jedes Signal und jedes Zubehör einmal einzeln bedienen. Doppelt belegte Pins oder Kanäle meldet TiRail beim Start im Log.

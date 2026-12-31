@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="DejaVu Sans, Arial, sans-serif">
   <rect width="760" height="520" fill="#fff"/>
-  <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">Relaiskarten rel1–rel3 (PCF8574): Glühlampen, Entkuppler, Formsignal, Fahrstrom</text>
-  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">Lastseite aus der 16-V-Schiene (F5). Ausnahme rel1 P0, P6, P7: sie schalten den Mittelleiter (Gleisstrom).</text>
+  <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">Relaiskarten rel1–rel3 (PCF8574): Fahrstrom und Trafo-Lichtausgänge</text>
+  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">Die Relais sind potentialfreie Schalter. Sie schalten nur fremde Kreise, keine 5-V-Lasten der Anlage.</text>
   <rect x="30" y="80" width="100" height="200" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
   <text x="80.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">rel1 · 0x24</text>
   <polyline points="130,114 144,114" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
@@ -26,32 +26,29 @@
   <text x="410" y="118" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">KB</text>
   <polyline points="144,134 156,134" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="126.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="164" y="138" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Glühlampen Bahnhof</text>
+  <text x="164" y="138" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Abstellgleis 1 stromlos</text>
   <text x="410" y="138" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SW1</text>
   <polyline points="144,154 156,154" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="146.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="164" y="158" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Glühlampen Laternen</text>
+  <text x="164" y="158" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Abstellgleis 2 stromlos</text>
   <text x="410" y="158" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SW2</text>
   <polyline points="144,174 156,174" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="166.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="164" y="178" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Märklin-Beleuchtung</text>
+  <text x="164" y="178" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Lokschuppen Gleis 1 stromlos</text>
   <text x="410" y="178" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SW3</text>
   <polyline points="144,194 156,194" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="186.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="164" y="198" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Entkuppler Gleis 1</text>
-  <text x="410" y="198" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Impuls 0,8 s</text>
+  <text x="164" y="198" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Lokschuppen Gleis 2 stromlos</text>
+  <text x="410" y="198" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SW4</text>
   <polyline points="144,214 156,214" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="206.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="164" y="218" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Entkuppler Gleis 2</text>
-  <text x="410" y="218" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Impuls 0,8 s</text>
+  <text x="164" y="218" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">frei</text>
   <polyline points="144,234 156,234" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="226.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="164" y="238" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Abstellgleis 1 stromlos</text>
-  <text x="410" y="238" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SW6</text>
+  <text x="164" y="238" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">frei</text>
   <polyline points="144,254 156,254" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="246.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="164" y="258" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Abstellgleis 2 stromlos</text>
-  <text x="410" y="258" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SW7</text>
+  <text x="164" y="258" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">frei</text>
   <rect x="30" y="300" width="100" height="200" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
   <text x="80.0" y="318" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">rel2 · 0x25</text>
   <polyline points="130,334 144,334" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
@@ -72,64 +69,45 @@
   <text x="124" y="478" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">P7</text>
   <polyline points="144,334 156,334" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="326.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="164" y="338" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Formsignal S5 Spule Hp0</text>
-  <text x="410" y="338" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Impuls 0,4 s</text>
+  <text x="164" y="338" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Trafo 1 Lichtausgang</text>
+  <text x="410" y="338" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SW5</text>
   <polyline points="144,354 156,354" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="346.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="164" y="358" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Formsignal S5 Spule Hp1</text>
-  <text x="410" y="358" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">Impuls 0,4 s</text>
+  <text x="164" y="358" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Trafo 2 Lichtausgang</text>
+  <text x="410" y="358" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SW6</text>
   <polyline points="144,374 156,374" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="366.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="164" y="378" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Rauchgenerator</text>
-  <text x="410" y="378" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">max. 120 s</text>
+  <text x="164" y="378" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">frei</text>
   <polyline points="144,394 156,394" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="386.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="164" y="398" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Lichterketten Kirmes</text>
-  <text x="410" y="398" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SW9</text>
+  <text x="164" y="398" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">frei</text>
   <polyline points="144,414 156,414" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="406.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="164" y="418" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Glühlampen Lokschuppen</text>
-  <text x="410" y="418" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SW10</text>
+  <text x="164" y="418" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">frei</text>
   <polyline points="144,434 156,434" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="426.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="164" y="438" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Glühlampen Bw</text>
-  <text x="410" y="438" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">SW11</text>
+  <text x="164" y="438" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">frei</text>
   <polyline points="144,454 156,454" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="446.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="164" y="458" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">frei</text>
   <polyline points="144,474 156,474" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="156" y="466.0" width="260" height="16" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="164" y="478" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">frei</text>
-  <rect x="440" y="80" width="300" height="180" rx="6" fill="#fff8f0" stroke="#d4700a" stroke-width="1.4"/>
-  <text x="450" y="100" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="600">Lastkreis je Relais</text>
-  <circle cx="470" cy="124" r="4" fill="#fff" stroke="#1f2328" stroke-width="1.6"/>
-  <text x="482" y="128" font-size="10.5" fill="#d4700a" text-anchor="start" font-weight="normal">+16 V (F5)</text>
-  <polyline points="470,128 470,170" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <polyline points="470,170 480,170" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <polyline points="480,170 500,160" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
-  <polyline points="500,170 510,170" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <circle cx="480" cy="170" r="3.2" fill="#1f2328"/>
-  <text x="490" y="192" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">COM → NO</text>
-  <polyline points="510,170 580,170" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <polyline points="580,170 580,178" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <circle cx="580" cy="190" r="12" fill="#fff8c5" stroke="#1f2328" stroke-width="1.5"/>
-  <polyline points="572,182 588,198" fill="none" stroke="#1f2328" stroke-width="1.3" stroke-linejoin="round"/>
-  <polyline points="588,182 572,198" fill="none" stroke="#1f2328" stroke-width="1.3" stroke-linejoin="round"/>
-  <polyline points="580,202 580,210" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="598" y="194" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">Verbraucher</text>
-  <polyline points="580,210 580,226" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <polyline points="580,226 580,234" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <polyline points="568,234 592,234" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <polyline points="572,238 588,238" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <polyline points="576,242 584,242" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="596" y="242" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">GND (Sternpunkt)</text>
-  <text x="450" y="290" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">rel3 · 0x26: alle 8 Relais frei (Reserve)</text>
-  <text x="450" y="305" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal"></text>
-  <text x="450" y="320" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Klappbrücke: Relais schaltet den Mittelleiter</text>
-  <text x="450" y="335" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">der Gleise vor der Brücke (nur Fahrstrom,</text>
-  <text x="450" y="350" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">wenn die Brücke unten ist).</text>
-  <text x="450" y="365" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal"></text>
-  <text x="450" y="380" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Abstellgleis stromlos: Mittelleiter des</text>
-  <text x="450" y="395" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Abschnitts isolieren, rote Zuleitung über</text>
-  <text x="450" y="410" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">COM/NO. Gleisstrom nie mit 16 V verbinden!</text>
+  <rect x="440" y="80" width="300" height="150" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="450" y="100" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="600">Fahrstrom (rel1): Ruhekontakt NC</text>
+  <text x="450" y="120" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Gleisbox-Ausgang rot (Mittelleiter) → COM,</text>
+  <text x="450" y="135" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">NC → Mittelleiter des isolierten Abschnitts.</text>
+  <text x="450" y="150" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Relais aus = Abschnitt hat Strom,</text>
+  <text x="450" y="165" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Relais an = Abschnitt stromlos.</text>
+  <text x="450" y="180" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Masse (braun, Schienen) bleibt durchgehend.</text>
+  <text x="450" y="195" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Nie mit 5 V oder Trafo verbinden!</text>
+  <rect x="440" y="250" width="300" height="150" rx="6" fill="#fbf3ec" stroke="#8a4b1f" stroke-width="1.4"/>
+  <text x="450" y="270" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="600">Trafo (rel2): Arbeitskontakt NO</text>
+  <text x="450" y="290" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Trafo gelb → COM, NO → Verbraucher,</text>
+  <text x="450" y="305" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Verbraucher → Trafo braun.</text>
+  <text x="450" y="320" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Nur den Lichtausgang verwenden, nie den</text>
+  <text x="450" y="335" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Fahrregler-Ausgang, und nie ans Gleis:</text>
+  <text x="450" y="350" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">die Gleisbox fährt digital.</text>
+  <text x="450" y="365" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Kreis nicht mit GND der Anlage verbinden.</text>
+  <text x="450" y="430" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">rel3 · 0x26: alle 8 Relais frei (Reserve)</text>
 </svg>

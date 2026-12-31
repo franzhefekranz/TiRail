@@ -57,6 +57,21 @@ class ProtocolTest(unittest.TestCase):
             P.loco_uid(0)
 
 
+class I2CMuxTest(unittest.TestCase):
+    def test_resolve_bus(self):
+        from server.hardware import resolve_bus
+        with tempfile.TemporaryDirectory() as d:
+            for n, name in ((1, "bcm2835 (i2c@7e804000)"), (22, "i2c-1-mux (chan_id 0)"),
+                            (23, "i2c-1-mux (chan_id 1)")):
+                os.makedirs(f"{d}/i2c-{n}")
+                Path(f"{d}/i2c-{n}/name").write_text(name + "\n")
+            self.assertEqual(resolve_bus(1, None, d), 1)
+            self.assertEqual(resolve_bus(1, 0, d), 22)
+            self.assertEqual(resolve_bus("1", 1, d), 23)
+            with self.assertRaises(OSError):
+                resolve_bus(1, 5, d)
+
+
 class WsTestClient:
     def __init__(self, reader, writer):
         self.r, self.w = reader, writer

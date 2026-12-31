@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="DejaVu Sans, Arial, sans-serif">
   <rect width="760" height="470" fill="#fff"/>
   <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">pwm1 (PCA9685, 0x40): Weichen und Servos der TiH0-Modelle</text>
-  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">V+ vom 5-V-Netzteil (F1). Jeder Kanal: Signal orange, +5 V rot, GND braun.</text>
+  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">V+ von der 5-V-Servoschiene (F5). Jeder Kanal: Signal orange, +5 V rot, GND braun.</text>
   <rect x="30" y="80" width="150" height="392" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
   <text x="105.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">PCA9685 pwm1</text>
   <text x="105.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">0x40, 50 Hz</text>

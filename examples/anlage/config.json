@@ -22,54 +22,63 @@
     "pwm1": {
       "type": "pca9685",
       "bus": 1,
+      "mux_channel": 0,
       "address": "0x40",
       "freq": 50
     },
     "pwm2": {
       "type": "pca9685",
       "bus": 1,
+      "mux_channel": 0,
       "address": "0x41",
       "freq": 50
     },
     "pwm3": {
       "type": "pca9685",
       "bus": 1,
+      "mux_channel": 0,
       "address": "0x42",
       "freq": 1000
     },
     "mcp1": {
       "type": "mcp23017",
       "bus": 1,
+      "mux_channel": 1,
       "address": "0x20",
       "invert": false
     },
     "mcp2": {
       "type": "mcp23017",
       "bus": 1,
+      "mux_channel": 1,
       "address": "0x21",
       "invert": false
     },
     "mcp3": {
       "type": "mcp23017",
       "bus": 1,
+      "mux_channel": 1,
       "address": "0x22",
       "invert": false
     },
     "rel1": {
       "type": "pcf8574",
       "bus": 1,
+      "mux_channel": 2,
       "address": "0x24",
       "invert": true
     },
     "rel2": {
       "type": "pcf8574",
       "bus": 1,
+      "mux_channel": 2,
       "address": "0x25",
       "invert": true
     },
     "rel3": {
       "type": "pcf8574",
       "bus": 1,
+      "mux_channel": 2,
       "address": "0x26",
       "invert": true
     },
@@ -262,80 +271,38 @@
           "mcp1:B1": 1
         }
       }
-    },
-    {
-      "id": "S5",
-      "name": "Formsignal Nebenbahn (Spulen)",
-      "default": "Hp0",
-      "pulse_ms": 400,
-      "aspects": {
-        "Hp0": {
-          "rel2:0": 1
-        },
-        "Hp1": {
-          "rel2:1": 1
-        }
-      }
     }
   ],
   "switches": [
     {
       "id": "SW1",
-      "name": "Glühlampen Bahnhof (16 V)",
+      "name": "Abstellgleis 1 stromlos",
       "output": "rel1:1"
     },
     {
       "id": "SW2",
-      "name": "Glühlampen Laternen (16 V)",
+      "name": "Abstellgleis 2 stromlos",
       "output": "rel1:2"
     },
     {
       "id": "SW3",
-      "name": "Märklin-Beleuchtung Häuser (16 V)",
+      "name": "Lokschuppen Gleis 1 stromlos",
       "output": "rel1:3"
     },
     {
       "id": "SW4",
-      "name": "Entkupplungsgleis Gleis 1",
-      "output": "rel1:4",
-      "pulse_ms": 800
+      "name": "Lokschuppen Gleis 2 stromlos",
+      "output": "rel1:4"
     },
     {
       "id": "SW5",
-      "name": "Entkupplungsgleis Gleis 2",
-      "output": "rel1:5",
-      "pulse_ms": 800
+      "name": "Trafo 1 Lichtausgang",
+      "output": "rel2:0"
     },
     {
       "id": "SW6",
-      "name": "Abstellgleis 1 stromlos",
-      "output": "rel1:6"
-    },
-    {
-      "id": "SW7",
-      "name": "Abstellgleis 2 stromlos",
-      "output": "rel1:7"
-    },
-    {
-      "id": "SW8",
-      "name": "Rauchgenerator",
-      "output": "rel2:2",
-      "max_on_s": 120
-    },
-    {
-      "id": "SW9",
-      "name": "Lichterketten Kirmes (16 V)",
-      "output": "rel2:3"
-    },
-    {
-      "id": "SW10",
-      "name": "Glühlampen Lokschuppen (16 V)",
-      "output": "rel2:4"
-    },
-    {
-      "id": "SW11",
-      "name": "Glühlampen Bw (16 V)",
-      "output": "rel2:5"
+      "name": "Trafo 2 Lichtausgang",
+      "output": "rel2:1"
     }
   ],
   "sensors": [
@@ -1859,13 +1826,6 @@
           "wait": 3
         },
         {
-          "cmd": {
-            "cmd": "switch",
-            "id": "SW9",
-            "on": true
-          }
-        },
-        {
           "status": "Abend"
         }
       ]
@@ -1879,13 +1839,6 @@
       "steps": [
         {
           "status": "Morgengrauen"
-        },
-        {
-          "cmd": {
-            "cmd": "switch",
-            "id": "SW9",
-            "on": false
-          }
         },
         {
           "accessory": "LI6",

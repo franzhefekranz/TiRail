@@ -91,7 +91,7 @@
   <polyline points="200,234.0 230,234.0" fill="none" stroke="#cf222e" stroke-width="1.2" stroke-linejoin="round"/>
   <rect x="230" y="219.0" width="300" height="30" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="238" y="233.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Ampel: A rot/gelb/grün (2 LEDs je Ausgang)</text>
-  <text x="238" y="245.0" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">je LED 270 Ω (grün 100 Ω)</text>
+  <text x="238" y="245.0" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">je LED 330 Ω (grün 220 Ω)</text>
   <polyline points="164,274 200,274" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
   <polyline points="164,294 200,294" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
   <polyline points="164,314 200,314" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
@@ -113,7 +113,7 @@
   <polyline points="200,394.0 230,394.0" fill="none" stroke="#cf222e" stroke-width="1.2" stroke-linejoin="round"/>
   <rect x="230" y="379.0" width="300" height="30" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="238" y="393.0" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Ampel: B rot/gelb/grün</text>
-  <text x="238" y="405.0" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">je LED 270 Ω (grün 100 Ω)</text>
+  <text x="238" y="405.0" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">je LED 330 Ω (grün 220 Ω)</text>
   <polyline points="164,494 200,494" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
   <polyline points="164,514 200,514" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
   <polyline points="164,534 200,534" fill="none" stroke="#1f2328" stroke-width="1.2" stroke-linejoin="round"/>
@@ -165,7 +165,7 @@
   <rect x="560" y="90" width="180" height="140" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="570" y="108" font-size="11" fill="#1f2328" text-anchor="start" font-weight="600">ULN2003-Platine</text>
   <text x="570" y="126" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">IN1–IN4 ← MCP-Pins</text>
-  <text x="570" y="141" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">+ ← 5 V (F2)</text>
+  <text x="570" y="141" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">+ ← 5 V (F1)</text>
   <text x="570" y="156" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">− ← GND (Sternpunkt)</text>
   <text x="570" y="171" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">Motorstecker 28BYJ-48</text>
   <text x="570" y="186" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">(5-V-Version)</text>
@@ -173,7 +173,7 @@
   <text x="570" y="216" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">an GPIO 5/12/13/19</text>
   <rect x="560" y="240" width="180" height="124" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="570" y="258" font-size="11" fill="#1f2328" text-anchor="start" font-weight="600">Hall-Sensor A3144</text>
-  <text x="570" y="276" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">VCC ← 3,3 V</text>
+  <text x="570" y="276" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">VCC ← 5 V (wie MCP)</text>
   <text x="570" y="291" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">GND ← GND</text>
   <text x="570" y="306" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">OUT → MCP-Pin</text>
   <text x="570" y="321" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">(aktiv LOW, Pull-up</text>

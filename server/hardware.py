@@ -27,6 +27,34 @@ I2C_SLAVE = 0x0703
 # --------------------------------------------------------------------------
 # I2C
 # --------------------------------------------------------------------------
+SYS_I2C = "/sys/class/i2c-adapter"
+
+
+def resolve_bus(bus, mux_channel=None, sysfs: str = SYS_I2C) -> int:
+    """Busnummer für /dev/i2c-N bestimmen.
+
+    Ohne mux_channel ist das einfach `bus`. Mit I2C-Switch (TCA9548A/PCA9548A über
+    dtoverlay=i2c-mux) legt Linux je Kanal einen eigenen Bus an, dessen Nummer nicht
+    fest ist. Er heißt in sysfs „i2c-<bus>-mux (chan_id <kanal>)“ – danach wird gesucht."""
+    bus = int(bus)
+    if mux_channel is None:
+        return bus
+    want = f"i2c-{bus}-mux (chan_id {int(mux_channel)})"
+    try:
+        entries = os.listdir(sysfs)
+    except OSError:
+        entries = []
+    for e in sorted(entries):
+        try:
+            with open(os.path.join(sysfs, e, "name")) as f:
+                if f.read().strip() == want:
+                    return int(e.split("-")[1])
+        except (OSError, ValueError, IndexError):
+            continue
+    raise OSError(f"I2C-Switch Kanal {mux_channel} an Bus {bus} nicht gefunden "
+                  f"(dtoverlay=i2c-mux,pca9548,addr=… in /boot/firmware/config.txt?)")
+
+
 class I2CDevice:
     def __init__(self, bus: int, address: int):
         self.bus = bus
@@ -379,13 +407,13 @@ class Hardware:
                         self.outputs[name] = SimOutputs(name, c.get("invert", False),
                                                         PIN_PARSERS.get(t))
                 elif t == "pca9685":
-                    self.pwm[name] = PCA9685(c.get("bus", 1), _addr(c.get("address", 0x40)),
+                    self.pwm[name] = PCA9685(resolve_bus(c.get("bus", 1), c.get("mux_channel")), _addr(c.get("address", 0x40)),
                                              float(c.get("freq", 50)))
                 elif t == "mcp23017":
-                    self.outputs[name] = MCP23017(c.get("bus", 1), _addr(c.get("address", 0x20)),
+                    self.outputs[name] = MCP23017(resolve_bus(c.get("bus", 1), c.get("mux_channel")), _addr(c.get("address", 0x20)),
                                                   c.get("invert", False))
                 elif t == "pcf8574":
-                    self.outputs[name] = PCF8574(c.get("bus", 1), _addr(c.get("address", 0x20)),
+                    self.outputs[name] = PCF8574(resolve_bus(c.get("bus", 1), c.get("mux_channel")), _addr(c.get("address", 0x20)),
                                                  c.get("invert", False))
                 elif t == "gpio":
                     self.outputs[name] = GpioOutputs(c.get("invert", False))

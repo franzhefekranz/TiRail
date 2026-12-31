@@ -4,7 +4,7 @@
   <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">LEDs mit gemeinsamer Kathode, je ein Vorwiderstand. Eingänge mit internem Pull-up.</text>
   <rect x="30" y="80" width="150" height="392" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
   <text x="105.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">MCP23017 mcp1</text>
-  <text x="105.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">0x20, VDD 3,3 V</text>
+  <text x="105.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">0x20, VDD 5 V (Switch Kanal 1)</text>
   <polyline points="180,120 194,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <text x="174" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GPA0</text>
   <polyline points="180,142 194,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
@@ -40,51 +40,51 @@
   <polyline points="194,120 250,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="250" y="111.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="258" y="124" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">S1 Einfahrsignal A rot</text>
-  <text x="574" y="124" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">270 Ω</text>
+  <text x="574" y="124" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">330 Ω</text>
   <polyline points="194,142 250,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="250" y="133.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="258" y="146" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">S1 grün</text>
-  <text x="574" y="146" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">100 Ω</text>
+  <text x="574" y="146" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">220 Ω</text>
   <polyline points="194,164 250,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="250" y="155.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="258" y="168" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">S1 gelb</text>
-  <text x="574" y="168" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">270 Ω</text>
+  <text x="574" y="168" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">330 Ω</text>
   <polyline points="194,186 250,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="250" y="177.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="258" y="190" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">S2 Einfahrsignal B rot</text>
-  <text x="574" y="190" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">270 Ω</text>
+  <text x="574" y="190" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">330 Ω</text>
   <polyline points="194,208 250,208" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="250" y="199.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="258" y="212" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">S2 grün</text>
-  <text x="574" y="212" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">100 Ω</text>
+  <text x="574" y="212" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">220 Ω</text>
   <polyline points="194,230 250,230" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="250" y="221.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="258" y="234" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">S2 gelb</text>
-  <text x="574" y="234" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">270 Ω</text>
+  <text x="574" y="234" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">330 Ω</text>
   <polyline points="194,252 250,252" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="250" y="243.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="258" y="256" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">S3 Ausfahrsignal Gl. 1 rot</text>
-  <text x="574" y="256" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">270 Ω</text>
+  <text x="574" y="256" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">330 Ω</text>
   <polyline points="194,274 250,274" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="250" y="265.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="258" y="278" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">S3 grün</text>
-  <text x="574" y="278" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">100 Ω</text>
+  <text x="574" y="278" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">220 Ω</text>
   <polyline points="194,296 250,296" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="250" y="287.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="258" y="300" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">S4 Ausfahrsignal Gl. 2 rot</text>
-  <text x="574" y="300" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">270 Ω</text>
+  <text x="574" y="300" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">330 Ω</text>
   <polyline points="194,318 250,318" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="250" y="309.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="258" y="322" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">S4 grün</text>
-  <text x="574" y="322" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">100 Ω</text>
+  <text x="574" y="322" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">220 Ω</text>
   <polyline points="194,340 250,340" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="250" y="331.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="258" y="344" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">BU Blinklicht gelb (beide Seiten)</text>
-  <text x="574" y="344" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">2 LEDs parallel, je 270 Ω</text>
+  <text x="574" y="344" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">2 LEDs parallel, je 330 Ω</text>
   <polyline points="194,362 250,362" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="250" y="353.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="258" y="366" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">BU Blinklicht rot (beide Seiten)</text>
-  <text x="574" y="366" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">2 LEDs parallel, je 270 Ω</text>
+  <text x="574" y="366" font-size="9.5" fill="#57606a" text-anchor="end" font-weight="normal">2 LEDs parallel, je 330 Ω</text>
   <polyline points="194,384 250,384" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
   <rect x="250" y="375.0" width="330" height="18" rx="4" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
   <text x="258" y="388" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="600">Eingang: Reed BU Einschalt A</text>
@@ -109,7 +109,7 @@
   <text x="600" y="165" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal"></text>
   <text x="600" y="180" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Strom: ≤ 25 mA je Pin,</text>
   <text x="600" y="195" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">125 mA je Baustein</text>
-  <text x="600" y="210" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">(hier ca. 50 mA)</text>
+  <text x="600" y="210" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">(hier ca. 80 mA)</text>
   <text x="600" y="300" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Einzel-Schaltpläne:</text>
   <text x="600" y="315" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">sch_signal_mcp23017</text>
   <text x="600" y="330" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">sch_reed</text>

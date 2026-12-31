@@ -1,77 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="DejaVu Sans, Arial, sans-serif">
-  <rect width="760" height="470" fill="#fff"/>
-  <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">I2C-Bus: neun Platinen an einem Bus</text>
-  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">3,3 V, SDA, SCL und GND laufen als Kette von Platine zu Platine. Adressen mit den Lötbrücken A0–A2.</text>
-  <rect x="24" y="80" width="150" height="128" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="99.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">Raspberry Pi 4</text>
-  <text x="99.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">Stiftleiste</text>
-  <polyline points="174,120 188,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="168" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">3,3 V (1)</text>
-  <polyline points="174,142 188,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="168" y="146" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">SDA (3)</text>
-  <polyline points="174,164 188,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="168" y="168" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">SCL (5)</text>
-  <polyline points="174,186 188,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="168" y="190" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GND (9)</text>
-  <polyline points="188,120 200,120" fill="none" stroke="#1f2328" stroke-width="1.4" stroke-linejoin="round"/>
-  <polyline points="188,142 200,142" fill="none" stroke="#1f2328" stroke-width="1.4" stroke-linejoin="round"/>
-  <polyline points="188,164 200,164" fill="none" stroke="#1f2328" stroke-width="1.4" stroke-linejoin="round"/>
-  <polyline points="188,186 200,186" fill="none" stroke="#1f2328" stroke-width="1.4" stroke-linejoin="round"/>
-  <rect x="200" y="114" width="12" height="290" rx="3" fill="#0969da" fill-opacity="0.25" stroke="#0969da"/>
-  <text x="206" y="432" font-size="10" fill="#0969da" text-anchor="middle" font-weight="normal">I2C-Bus (4 Adern)</text>
-  <text x="250" y="192" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="600">PCA9685</text>
-  <polyline points="212,225 250,225" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="250" y="200" width="140" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="320" y="220" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="600">pwm1 · 0x40</text>
-  <text x="320" y="238" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">A0–A5 offen</text>
-  <polyline points="390,225 430,225" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="430" y="200" width="140" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="500" y="220" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="600">pwm2 · 0x41</text>
-  <text x="500" y="238" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">A0 gebrückt</text>
-  <polyline points="570,225 610,225" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="610" y="200" width="140" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="680" y="220" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="600">pwm3 · 0x42</text>
-  <text x="680" y="238" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">A1 gebrückt</text>
-  <text x="250" y="282" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="600">MCP23017</text>
-  <polyline points="212,315 250,315" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="250" y="290" width="140" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="320" y="310" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="600">mcp1 · 0x20</text>
-  <text x="320" y="328" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">A2 A1 A0 = 0 0 0</text>
-  <polyline points="390,315 430,315" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="430" y="290" width="140" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="500" y="310" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="600">mcp2 · 0x21</text>
-  <text x="500" y="328" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">0 0 1</text>
-  <polyline points="570,315 610,315" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="610" y="290" width="140" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="680" y="310" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="600">mcp3 · 0x22</text>
-  <text x="680" y="328" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">0 1 0</text>
-  <text x="250" y="372" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="600">PCF8574 Relaiskarte</text>
-  <polyline points="212,405 250,405" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="250" y="380" width="140" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="320" y="400" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="600">rel1 · 0x24</text>
-  <text x="320" y="418" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">A2 A1 A0 = 1 0 0</text>
-  <polyline points="390,405 430,405" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="430" y="380" width="140" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="500" y="400" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="600">rel2 · 0x25</text>
-  <text x="500" y="418" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">1 0 1</text>
-  <polyline points="570,405 610,405" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="610" y="380" width="140" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
-  <text x="680" y="400" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="600">rel3 · 0x26</text>
-  <text x="680" y="418" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal">1 1 0</text>
-  <text x="250" y="446" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Leitungslänge gesamt möglichst unter 2 m; SDA und SCL nicht neben Gleis- oder 16-V-Leitungen.</text>
-  <text x="24" y="220" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Pull-ups:</text>
-  <text x="24" y="235" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Fast jede Platine hat</text>
-  <text x="24" y="250" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">10 kΩ an SDA/SCL.</text>
-  <text x="24" y="265" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">9 × 10 kΩ ≈ 1,1 kΩ</text>
-  <text x="24" y="280" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">ist zu stark: nur an</text>
-  <text x="24" y="295" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">3 Platinen lassen</text>
-  <text x="24" y="310" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">(pwm1, mcp1, rel1),</text>
-  <text x="24" y="325" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">bei den anderen</text>
-  <text x="24" y="340" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">ablöten.</text>
-  <text x="610" y="80" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Adressen:</text>
-  <text x="610" y="95" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">0x20–0x22 MCP23017</text>
-  <text x="610" y="110" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">0x24–0x26 PCF8574</text>
-  <text x="610" y="125" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">0x40–0x42 PCA9685</text>
-  <text x="610" y="140" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">PCF8574A statt</text>
-  <text x="610" y="155" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">PCF8574: 0x3C–0x3E</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="760" height="560" fill="#fff"/>
+  <text x="24" y="30" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">I2C-Bus: Pegelwandler 3,3 → 5 V und I2C-Switch TCA9548A</text>
+  <text x="24" y="50" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">Der Pi bleibt bei 3,3 V. Hinter dem Pegelwandler läuft der Bus mit 5 V, der Switch teilt ihn in drei Kanäle.</text>
+  <rect x="24" y="80" width="130" height="128" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="89.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">Raspberry Pi 4</text>
+  <text x="89.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">Stiftleiste</text>
+  <polyline points="154,120 168,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="148" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">3,3 V (1)</text>
+  <polyline points="154,142 168,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="148" y="146" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">SDA (3)</text>
+  <polyline points="154,164 168,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="148" y="168" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">SCL (5)</text>
+  <polyline points="154,186 168,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="148" y="190" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GND (9)</text>
+  <rect x="214" y="80" width="130" height="128" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="279.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">Pegelwandler</text>
+  <text x="279.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">3,3 ↔ 5 V, z. B. BSS138</text>
+  <polyline points="200,120 214,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="220" y="124" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">LV</text>
+  <polyline points="200,142 214,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="220" y="146" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">LV1</text>
+  <polyline points="200,164 214,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="220" y="168" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">LV2</text>
+  <polyline points="200,186 214,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="220" y="190" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">GND </text>
+  <polyline points="344,120 358,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="338" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">HV</text>
+  <polyline points="344,142 358,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="338" y="146" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">HV1</text>
+  <polyline points="344,164 358,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="338" y="168" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">HV2</text>
+  <polyline points="344,186 358,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="338" y="190" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">GND</text>
+  <polyline points="168,120 200,120" fill="none" stroke="#1a7f37" stroke-width="1.4" stroke-linejoin="round"/>
+  <polyline points="168,142 200,142" fill="none" stroke="#1f2328" stroke-width="1.4" stroke-linejoin="round"/>
+  <polyline points="168,164 200,164" fill="none" stroke="#1f2328" stroke-width="1.4" stroke-linejoin="round"/>
+  <polyline points="168,186 200,186" fill="none" stroke="#1f2328" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="430" y="80" width="150" height="150" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="505.0" y="98" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">TCA9548A · 0x77</text>
+  <text x="505.0" y="111" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">I2C-Switch, VCC 5 V</text>
+  <polyline points="416,120 430,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="436" y="124" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">VIN</text>
+  <polyline points="416,142 430,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="436" y="146" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">SDA</text>
+  <polyline points="416,164 430,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="436" y="168" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">SCL</text>
+  <polyline points="416,186 430,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="436" y="190" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">GND</text>
+  <polyline points="416,208 430,208" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="436" y="212" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">A0 A1 A2</text>
+  <polyline points="580,120 594,120" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="574" y="124" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">SD0 / SC0</text>
+  <polyline points="580,142 594,142" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="574" y="146" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">SD1 / SC1</text>
+  <polyline points="580,164 594,164" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="574" y="168" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">SD2 / SC2</text>
+  <polyline points="580,186 594,186" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="574" y="190" font-size="11" fill="#1f2328" text-anchor="end" font-weight="normal">SD3–SD7</text>
+  <polyline points="358,120 416,120" fill="none" stroke="#cf222e" stroke-width="1.4" stroke-linejoin="round"/>
+  <polyline points="358,142 416,142" fill="none" stroke="#1f2328" stroke-width="1.4" stroke-linejoin="round"/>
+  <polyline points="358,164 416,164" fill="none" stroke="#1f2328" stroke-width="1.4" stroke-linejoin="round"/>
+  <polyline points="358,186 416,186" fill="none" stroke="#1f2328" stroke-width="1.4" stroke-linejoin="round"/>
+  <polyline points="378,120 378,62" fill="none" stroke="#cf222e" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="384" y="66" font-size="9.5" fill="#cf222e" text-anchor="start" font-weight="normal">+5 V (F8)</text>
+  <text x="410" y="224" font-size="9" fill="#57606a" text-anchor="end" font-weight="normal">alle 3 nach VCC gebrückt</text>
+  <text x="600" y="190" font-size="9.5" fill="#57606a" text-anchor="start" font-weight="normal">frei</text>
+  <polyline points="594,120 660,120 660,325 630,325" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
+  <text x="230" y="292" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="600">Kanal 0 · PCA9685</text>
+  <rect x="230" y="300" width="120" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="290" y="320" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="600">pwm1 · 0x40</text>
+  <text x="290" y="338" font-size="9" fill="#57606a" text-anchor="middle" font-weight="normal">A0–A5 offen</text>
+  <polyline points="350,325 370,325" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="370" y="300" width="120" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="430" y="320" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="600">pwm2 · 0x41</text>
+  <text x="430" y="338" font-size="9" fill="#57606a" text-anchor="middle" font-weight="normal">A0 gebrückt</text>
+  <polyline points="490,325 510,325" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="510" y="300" width="120" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="570" y="320" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="600">pwm3 · 0x42</text>
+  <text x="570" y="338" font-size="9" fill="#57606a" text-anchor="middle" font-weight="normal">A1 gebrückt</text>
+  <polyline points="594,142 682,142 682,405 630,405" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
+  <text x="230" y="372" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="600">Kanal 1 · MCP23017</text>
+  <rect x="230" y="380" width="120" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="290" y="400" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="600">mcp1 · 0x20</text>
+  <text x="290" y="418" font-size="9" fill="#57606a" text-anchor="middle" font-weight="normal">A2 A1 A0 = 0 0 0</text>
+  <polyline points="350,405 370,405" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="370" y="380" width="120" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="430" y="400" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="600">mcp2 · 0x21</text>
+  <text x="430" y="418" font-size="9" fill="#57606a" text-anchor="middle" font-weight="normal">0 0 1</text>
+  <polyline points="490,405 510,405" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="510" y="380" width="120" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="570" y="400" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="600">mcp3 · 0x22</text>
+  <text x="570" y="418" font-size="9" fill="#57606a" text-anchor="middle" font-weight="normal">0 1 0</text>
+  <polyline points="594,164 704,164 704,485 630,485" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
+  <text x="230" y="452" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="600">Kanal 2 · PCF8574-Relaiskarten</text>
+  <rect x="230" y="460" width="120" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="290" y="480" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="600">rel1 · 0x24</text>
+  <text x="290" y="498" font-size="9" fill="#57606a" text-anchor="middle" font-weight="normal">A2 A1 A0 = 1 0 0</text>
+  <polyline points="350,485 370,485" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="370" y="460" width="120" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="430" y="480" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="600">rel2 · 0x25</text>
+  <text x="430" y="498" font-size="9" fill="#57606a" text-anchor="middle" font-weight="normal">1 0 1</text>
+  <polyline points="490,485 510,485" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="510" y="460" width="120" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.4"/>
+  <text x="570" y="480" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="600">rel3 · 0x26</text>
+  <text x="570" y="498" font-size="9" fill="#57606a" text-anchor="middle" font-weight="normal">1 1 0</text>
+  <text x="24" y="236" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">VCC aller Platinen:</text>
+  <text x="24" y="251" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">5 V (F8), GND an</text>
+  <text x="24" y="266" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">die Masseschiene.</text>
+  <text x="24" y="281" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal"></text>
+  <text x="24" y="296" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Pull-ups: je Kanal</text>
+  <text x="24" y="311" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">3 × 10 kΩ ≈ 3,3 kΩ,</text>
+  <text x="24" y="326" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">nichts ablöten.</text>
+  <text x="24" y="341" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal"></text>
+  <text x="24" y="356" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">Je Kanal 4 Adern:</text>
+  <text x="24" y="371" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">SDA, SCL, 5 V, GND,</text>
+  <text x="24" y="386" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">unter 1 m.</text>
+  <text x="230" y="530" font-size="10" fill="#57606a" text-anchor="start" font-weight="normal">config.txt: dtoverlay=i2c-mux,pca9548,addr=0x77 · in TiRail: "bus": 1, "mux_channel": 0…2</text>
 </svg>

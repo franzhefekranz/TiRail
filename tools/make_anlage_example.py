@@ -84,12 +84,12 @@ LIGHTS.append({
              + [step for lid, _n, _c, level in LIGHT_GROUPS
                 for step in ({"accessory": lid, "action": "speed", "value": level, "wait": False},
                              {"wait": 3})]
-             + [{"cmd": {"cmd": "switch", "id": "SW9", "on": True}}, {"status": "Abend"}],
+             + [{"status": "Abend"}],
 })
 LIGHTS.append({
     "id": "LI-MORGEN", "name": "Beleuchtung Morgen", "group": "Beleuchtung", "type": "sequence",
     "loop": False,
-    "steps": [{"status": "Morgengrauen"}, {"cmd": {"cmd": "switch", "id": "SW9", "on": False}}]
+    "steps": [{"status": "Morgengrauen"}]
              + [step for lid, _n, _c, _l in reversed(LIGHT_GROUPS)
                 for step in ({"accessory": lid, "action": "off", "wait": False}, {"wait": 2})]
              + [{"status": "Tag"}],
@@ -104,16 +104,18 @@ cfg = {
     "can2lan": {"enabled": True, "udp_listen_port": 15731, "udp_dest_port": 15730,
                 "tcp_port": 15731, "broadcast": "255.255.255.255"},
     "web": {"host": "0.0.0.0", "port": 8080},
+    # I2C: Pi (3,3 V) → Pegelwandler → I2C-Switch TCA9548A 0x77 (5 V) → Kanal 0: PCA9685,
+    # Kanal 1: MCP23017, Kanal 2: PCF8574. Overlay: dtoverlay=i2c-mux,pca9548,addr=0x77
     "boards": {
-        "pwm1": {"type": "pca9685", "bus": 1, "address": "0x40", "freq": 50},
-        "pwm2": {"type": "pca9685", "bus": 1, "address": "0x41", "freq": 50},
-        "pwm3": {"type": "pca9685", "bus": 1, "address": "0x42", "freq": 1000},
-        "mcp1": {"type": "mcp23017", "bus": 1, "address": "0x20", "invert": False},
-        "mcp2": {"type": "mcp23017", "bus": 1, "address": "0x21", "invert": False},
-        "mcp3": {"type": "mcp23017", "bus": 1, "address": "0x22", "invert": False},
-        "rel1": {"type": "pcf8574", "bus": 1, "address": "0x24", "invert": True},
-        "rel2": {"type": "pcf8574", "bus": 1, "address": "0x25", "invert": True},
-        "rel3": {"type": "pcf8574", "bus": 1, "address": "0x26", "invert": True},
+        "pwm1": {"type": "pca9685", "bus": 1, "mux_channel": 0, "address": "0x40", "freq": 50},
+        "pwm2": {"type": "pca9685", "bus": 1, "mux_channel": 0, "address": "0x41", "freq": 50},
+        "pwm3": {"type": "pca9685", "bus": 1, "mux_channel": 0, "address": "0x42", "freq": 1000},
+        "mcp1": {"type": "mcp23017", "bus": 1, "mux_channel": 1, "address": "0x20", "invert": False},
+        "mcp2": {"type": "mcp23017", "bus": 1, "mux_channel": 1, "address": "0x21", "invert": False},
+        "mcp3": {"type": "mcp23017", "bus": 1, "mux_channel": 1, "address": "0x22", "invert": False},
+        "rel1": {"type": "pcf8574", "bus": 1, "mux_channel": 2, "address": "0x24", "invert": True},
+        "rel2": {"type": "pcf8574", "bus": 1, "mux_channel": 2, "address": "0x25", "invert": True},
+        "rel3": {"type": "pcf8574", "bus": 1, "mux_channel": 2, "address": "0x26", "invert": True},
         "pi": {"type": "gpio", "invert": False},
     },
     "locos": [
@@ -142,21 +144,16 @@ cfg = {
         {"id": "S4", "name": "Ausfahrsignal Gleis 2", "default": "Hp0",
          "aspects": {"Hp0": {"mcp1:B0": 1, "mcp1:B1": 0},
                      "Hp1": {"mcp1:B0": 0, "mcp1:B1": 1}}},
-        {"id": "S5", "name": "Formsignal Nebenbahn (Spulen)", "default": "Hp0", "pulse_ms": 400,
-         "aspects": {"Hp0": {"rel2:0": 1}, "Hp1": {"rel2:1": 1}}},
     ],
     "switches": [
-        {"id": "SW1", "name": "Glühlampen Bahnhof (16 V)", "output": "rel1:1"},
-        {"id": "SW2", "name": "Glühlampen Laternen (16 V)", "output": "rel1:2"},
-        {"id": "SW3", "name": "Märklin-Beleuchtung Häuser (16 V)", "output": "rel1:3"},
-        {"id": "SW4", "name": "Entkupplungsgleis Gleis 1", "output": "rel1:4", "pulse_ms": 800},
-        {"id": "SW5", "name": "Entkupplungsgleis Gleis 2", "output": "rel1:5", "pulse_ms": 800},
-        {"id": "SW6", "name": "Abstellgleis 1 stromlos", "output": "rel1:6"},
-        {"id": "SW7", "name": "Abstellgleis 2 stromlos", "output": "rel1:7"},
-        {"id": "SW8", "name": "Rauchgenerator", "output": "rel2:2", "max_on_s": 120},
-        {"id": "SW9", "name": "Lichterketten Kirmes (16 V)", "output": "rel2:3"},
-        {"id": "SW10", "name": "Glühlampen Lokschuppen (16 V)", "output": "rel2:4"},
-        {"id": "SW11", "name": "Glühlampen Bw (16 V)", "output": "rel2:5"},
+        # Fahrstrom: Relais trennt den Mittelleiter eines isolierten Abschnitts (Ruhekontakt NC)
+        {"id": "SW1", "name": "Abstellgleis 1 stromlos", "output": "rel1:1"},
+        {"id": "SW2", "name": "Abstellgleis 2 stromlos", "output": "rel1:2"},
+        {"id": "SW3", "name": "Lokschuppen Gleis 1 stromlos", "output": "rel1:3"},
+        {"id": "SW4", "name": "Lokschuppen Gleis 2 stromlos", "output": "rel1:4"},
+        # Lichtausgang (gelb/braun) der beiden Märklin-Trafos, potentialfrei über Arbeitskontakt NO
+        {"id": "SW5", "name": "Trafo 1 Lichtausgang", "output": "rel2:0"},
+        {"id": "SW6", "name": "Trafo 2 Lichtausgang", "output": "rel2:1"},
     ],
     "sensors": [
         {"id": f"B{i + 1}", "name": name, "kind": "occupancy", "input": inp,

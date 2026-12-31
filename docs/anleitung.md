@@ -504,6 +504,7 @@ Die meisten Probleme zeigt das Protokoll: `journalctl -u tirail -f`. Alternativ 
 | Lok reagiert nicht | Falsche Adresse oder Gleis aus | Adresse laut Lok prüfen, „Gleis EIN“ |
 | Lok fährt, aber der Richtungswechsel klappt nicht | Altes Delta-/MM1-Verhalten | Lok kurz anhalten, Richtung erneut senden |
 | Board „wird simuliert“ im Protokoll | I2C-Adresse falsch oder I2C aus | `i2cdetect -y 1`, Adresse in `boards` anpassen |
+| „I2C-Switch Kanal … nicht gefunden“ | Overlay für den TCA9548A fehlt oder Adresse falsch | `dtoverlay=i2c-mux,pca9548,addr=0x77` in `config.txt`, `i2cdetect -l` (siehe Kapitel Beispielanlage) |
 | Servo zittert oder Pi startet neu | Servos hängen am Pi-Netzteil | Eigenes 5-V-Netzteil an V+ des PCA9685 |
 | Servo brummt im Stand | `detach` aus oder Weiche drückt gegen den Anschlag | `detach: true`, Impuls nachjustieren |
 | Relais schaltet verkehrt herum | Aktiv-LOW-Karte | `"invert": true` am Board |
