@@ -144,14 +144,16 @@ Das E146781 ist das Ersatzkabel der MS2 (60653, 60657, Trix 66955): am einen End
 2. Den 10-poligen Stecker in die linke oder mittlere MS2-Buchse der Gleisbox stecken und die Gleisbox einschalten.
 3. Multimeter auf Gleichspannung. Das Adernpaar suchen, zwischen dem etwa 18 V liegen. Zeigt das Messgerät +18 V, liegt die rote Spitze an **Pin 1 (Versorgung)** und die schwarze an **Pin 2 (GND)**. Die Ader von Pin 1 sofort isolieren, sie kommt nie an den HAT.
 4. Die beiden übrigen Adern sind CAN-H und CAN-L. Gegen GND zeigen beide etwa 2,5 V. Welche welche ist, findest du am einfachsten durch Ausprobieren: anschließen und TiRail starten.
-5. Die Farben in die Tabelle eintragen.
+5. Die Farben mit der Tabelle vergleichen.
 
-| Pin | Signal | Aderfarbe (selbst eintragen) |
+| Pin | Signal | Aderfarbe (an einem E146781 gemessen, 01/2027) |
 | --- | --- | --- |
-| 1 | Versorgung, nicht anschließen | |
-| 2 | GND | |
-| 4 | CAN-H | |
-| 8 | CAN-L | |
+| 1 | Versorgung +18 V, nicht anschließen | rot |
+| 2 | GND | schwarz |
+| 4 | CAN-H | orange |
+| 8 | CAN-L | braun |
+
+Märklin kann die Farben ändern. Prüf bei deinem Kabel zumindest, dass rot gegen schwarz etwa +18 V zeigt, bevor du anklemmst.
 
 Sind CAN-H und CAN-L vertauscht, geht nichts kaputt: Es kommt nur keine Verbindung zustande. Dann die beiden Adern am HAT tauschen.
 
