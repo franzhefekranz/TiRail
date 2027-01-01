@@ -146,7 +146,7 @@ Das E146781 ist das Ersatzkabel der MS2 (60653, 60657, Trix 66955): am einen End
 4. Die beiden übrigen Adern sind CAN-H und CAN-L. Gegen GND zeigen beide etwa 2,5 V. Welche welche ist, findest du am einfachsten durch Ausprobieren: anschließen und TiRail starten.
 5. Die Farben mit der Tabelle vergleichen.
 
-| Pin | Signal | Aderfarbe (an einem E146781 gemessen, 01/2027) |
+| Pin | Signal | Aderfarbe (an einem E146781 gemessen und an Gleisbox 60116, SW 1.70, im Betrieb bestätigt, 01/2027) |
 | --- | --- | --- |
 | 1 | Versorgung +18 V, nicht anschließen | rot |
 | 2 | GND | schwarz |
