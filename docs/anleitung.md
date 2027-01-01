@@ -62,7 +62,7 @@ CAN und I2C werden in der Boot-Konfiguration eingeschaltet. Danach installierst 
 Unter „Releases“ im Repository liegen fertige Pakete: `tirail_<Version>_arm64.deb` für Raspberry Pi OS 64 Bit und `tirail_<Version>_amd64.deb` für einen Linux-PC. TiRail ist reines Python, der Inhalt beider Pakete ist gleich.
 
 ```bash
-sudo apt install ./tirail_0.2.0_arm64.deb
+sudo apt install ./tirail_0.2.1_arm64.deb
 sudo nano /etc/tirail/config.json          # Boards, Loks, Weichen … eintragen
 sudo systemctl enable --now tirail-can0 tirail
 ```
@@ -173,6 +173,8 @@ Sind CAN-H und CAN-L vertauscht, geht nichts kaputt: Es kommt nur keine Verbindu
 - `candump can0` (Paket `can-utils`) zeigt nach dem Start von TiRail alle 10 s einen Ping und die Antwort der Gleisbox.
 - In der Oberfläche steht dann unten „Gleisbox (SW x.y)“.
 - Kommt nichts an, sind meist CAN-H und CAN-L vertauscht oder der Quarzwert im Overlay ist falsch.
+- **Gleisbox ohne MS2:** Nach dem Einschalten läuft in der Gleisbox nur der Bootloader. Sie bestätigt dann zwar jede CAN-Nachricht (`ip link` zeigt `ERROR-ACTIVE`), antwortet aber weder auf Ping noch auf „Gleis ein“. Sonst startet die MS2 ihre Software mit dem Bootloader-Befehl 0x1B / 0x11. TiRail ab Version 0.2.1 sendet ihn selbst: beim Start und so lange, bis sich die Gleisbox meldet (Protokoll: „Gerät gefunden“). Ältere Versionen: von Hand starten mit `cansend can0 00360301#` und danach `cansend can0 00360301#0000000011`.
+- Diagnose in drei Stufen: `ip -details -statistics link show can0` zeigt `ERROR-PASSIVE` und keine TX-Pakete → Verdrahtung (Buchse, Adern, H/L vertauscht, GND). `ERROR-ACTIVE`, aber im Protokoll kein „Gerät gefunden“ → Gleisbox im Bootloader (siehe oben). „Gerät gefunden“, aber die Lok fährt nicht → Lokadresse oder Gleisanschluss.
 
 **Delta-Loks anlegen** (Verwaltung → Loks … oder direkt in `config.json`):
 

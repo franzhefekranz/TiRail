@@ -57,6 +57,18 @@ class ProtocolTest(unittest.TestCase):
             P.loco_uid(0)
 
 
+class BootloaderTest(unittest.TestCase):
+    def test_gleisbox_start_frames(self):
+        from server import protocol as P
+        b = P.Builder()
+        q, st = b.bootloader_query(), b.bootloader_start()
+        self.assertEqual(q.command, 0x1B)
+        self.assertEqual(q.data, b"")
+        self.assertEqual(st.command, 0x1B)
+        self.assertEqual(st.data, bytes([0, 0, 0, 0, 0x11]))
+        self.assertEqual(st.can_id >> 16, 0x0036)
+
+
 class I2CMuxTest(unittest.TestCase):
     def test_resolve_bus(self):
         from server.hardware import resolve_bus

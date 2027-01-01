@@ -25,6 +25,8 @@ CMD_LOCO_FUNCTION = 0x06
 CMD_ACCESSORY = 0x0B
 CMD_S88_EVENT = 0x11      # Rückmelde-Event (z. B. Link S88)
 CMD_PING = 0x18
+CMD_BOOTLOADER = 0x1B   # CAN-Bootloader-Dienst; 0x11 startet die Gleisbox-Software
+BOOT_START = 0x11
 
 # --- System-Unterbefehle (Datenbyte 4) -----------------------------------
 SYS_STOP = 0x00
@@ -178,6 +180,16 @@ class Builder:
     # Geräte
     def ping(self) -> Frame:
         return self._f(CMD_PING, b"")
+
+    def bootloader_query(self) -> Frame:
+        """Bootloader-Abfrage (DLC 0), wie sie die MS2 nach dem Einschalten sendet."""
+        return self._f(CMD_BOOTLOADER, b"")
+
+    def bootloader_start(self, uid: int = 0) -> Frame:
+        """Startet die Software der Gleisbox (uid 0 = alle). Ohne MS2 bleibt eine
+        frisch eingeschaltete Gleisbox sonst im Bootloader: Sie bestätigt CAN-Rahmen,
+        reagiert aber weder auf Ping noch auf Go."""
+        return self._f(CMD_BOOTLOADER, struct.pack(">IB", uid, BOOT_START))
 
 
 def describe(frame: Frame) -> dict:

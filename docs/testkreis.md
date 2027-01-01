@@ -84,6 +84,7 @@ Die Datei liegt im Repository unter `examples/testkreis/config.json`. Sie enthä
 
 - `address`: Die Adresse deiner Lok eintragen (Delta-Loks typisch 24, 60, 72 oder 78). Weitere Loks hängst du als weitere Einträge an, oder du legst sie später im Qt-Client unter Verwaltung → Loks an.
 - `power_on_start: false`: Das Gleis bleibt nach dem Start aus, bis du „Gleis EIN“ drückst.
+- `wake_gleisbox` (ohne Eintrag `true`): TiRail startet die Gleisbox aus dem Bootloader, wie es sonst die MS2 tut. Nur auf `false` stellen, wenn immer eine MS2 angeschlossen ist.
 - `layout.json` zeichnet das Oval im Gleisbild als Rundkurs.
 
 ## Erster Test

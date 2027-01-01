@@ -227,14 +227,32 @@ class Controller:
                 self._turntable_run(tt, "home")
         self._started = True
         await self._start_accessories()
+        await self._wake_gleisbox()
         asyncio.ensure_future(self._ping_loop())
         asyncio.ensure_future(self._sensor_loop())
         if self.cfg.get("can", {}).get("power_on_start", False):
             await self.hub.send(self.builder.system_go(), self)
 
+    async def _wake_gleisbox(self):
+        """Gleisbox aus dem Bootloader starten, so wie es sonst die MS2 tut."""
+        if not self.cfg.get("can", {}).get("wake_gleisbox", True):
+            return
+        try:
+            await self.hub.send(self.builder.bootloader_query(), self)
+            await asyncio.sleep(0.25)
+            await self.hub.send(self.builder.bootloader_start(0), self)
+            await asyncio.sleep(0.5)          # die Gleisbox braucht ca. 350 ms zum Start
+        except Exception as e:  # pragma: no cover
+            log.debug("Gleisbox-Start fehlgeschlagen: %s", e)
+
     async def _ping_loop(self):
+        first = True
         while True:
             try:
+                if not self.devices and not first:
+                    # noch niemand geantwortet: Gleisbox evtl. neu eingeschaltet → erneut starten
+                    await self._wake_gleisbox()
+                first = False
                 await self.hub.send(self.builder.ping(), self)
             except Exception as e:  # pragma: no cover
                 log.debug("Ping fehlgeschlagen: %s", e)

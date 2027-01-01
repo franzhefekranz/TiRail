@@ -62,7 +62,7 @@ Fertige Pakete gibt es unter **Releases**. Gebaut werden sie vom Workflow „Pak
 | `TiRail-Dokumentation-<Version>.pdf` | Anleitung mit Schaltplänen |
 
 ```bash
-sudo apt install ./tirail_0.2.0_arm64.deb
+sudo apt install ./tirail_0.2.1_arm64.deb
 sudo nano /etc/tirail/config.json
 sudo systemctl enable --now tirail-can0 tirail
 ```
