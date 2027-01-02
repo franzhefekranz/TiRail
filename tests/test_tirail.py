@@ -402,7 +402,7 @@ class AccessoryTest(unittest.IsolatedAsyncioTestCase):
     async def test_all_built_and_in_snapshot(self):
         self.assertEqual(self.hw.errors, [])
         snap = self.ctrl.snapshot()
-        self.assertEqual(len(snap["accessories"]), 33)
+        self.assertEqual(len(snap["accessories"]), 47)
         for a in snap["accessories"]:
             self.assertIn("controls", a)
             json.dumps(a)                          # alles muss als JSON verschickbar sein
@@ -543,7 +543,7 @@ class AccessoryTest(unittest.IsolatedAsyncioTestCase):
         await self.ctrl.handle({"cmd": "save_items", "kind": "accessories", "items": items})
         self.assertNotIn("LH", self.ctrl.accessories)
         saved = json.loads(self.cfg_path.read_text())
-        self.assertEqual(len(saved["accessories"]), 32)
+        self.assertEqual(len(saved["accessories"]), 46)
         self.assertNotIn("controls", saved["accessories"][0])
         with self.assertRaises(ValueError):
             await self.ctrl.handle({"cmd": "save_items", "kind": "accessories",

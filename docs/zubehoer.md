@@ -22,6 +22,9 @@ Alle Geräte stehen in `config.json` in der Liste `accessories`. Ein fertiges Be
 | Riesenrad | `motor` + `sequence` | RR-M, RR | MG996R 360 | 250 |
 | Portaldrehkran | `stepper_axis` + `servo` + `motor` + `sequence` | PDK-… | 28BYJ-48, SG90, FS90R | 251 … 254 |
 | Brückenkran | 2 × `stepper_axis` + `servo` + `motor` + `sequence` | BK-… | 2 × 28BYJ-48, SG90, FS90R | 273 … 277 |
+| Portalkran (über zwei Gleise) | 2 × `stepper_axis` + `motor` (Winde) + `motor` (Magnet, Ein/Aus) + `sequence` | PK-… | 2 × 28BYJ-48, FS90R, Haftmagnet 5 V | 286 … 292 |
+| Hafenkran | `stepper_axis` + `servo` + 2 × `motor` + `sequence` | HK-… | 28BYJ-48, SG90, FS90R, Haftmagnet | 293 … 299 |
+| Bekohlungskran | `servo` + 2 × `motor` + `sequence` | BEK-… | SG90, FS90R, Greifer mit Haftmagnet | 302 … 306 |
 | Ampelkreuzung | 2 × `sequence` | AMP, AMP-N | 12 LEDs an 6 Ausgängen | 278, 279 |
 | Leuchtturm | `beacon` | LH | WS2812-Ring | 280 |
 | Standseilbahn | `motor` + `sequence` | SSB-M, SSB | MG996R 360, 2 Endschalter | 281 |
@@ -36,12 +39,13 @@ Die Drehscheibe hat ihr eigenes Kapitel und ihren eigenen Abschnitt `turntables`
 
 | Board | Adresse | Wofür |
 | --- | --- | --- |
-| `pwm1` PCA9685 | 0x40 | Weichen (Kanal 0, 1), Schranken 2–3, Tore 4–7, Drehkran 8–9, Kettenkarussell 10, Portalkran 11–12, Standseilbahn 13, Riesenrad 14, Seilbahn 15 |
-| `pwm2` PCA9685 | 0x41 | Brückenkran: Drehkatze 0, Winde 1 |
-| `pwm3` PCA9685, 1000 Hz | 0x42 | Gleichstrommotoren: Förderband 0–1 |
+| `pwm1` PCA9685 | 0x40 | Weichen (Kanal 0, 1), Schranken 2–3, Tore 4–7, Drehkran 8–9, Kettenkarussell 10, Portaldrehkran 11–12, Standseilbahn 13, Riesenrad 14, Seilbahn 15 |
+| `pwm2` PCA9685 | 0x41 | Brückenkran: Drehkatze 0, Winde 1; Portalkran Winde 2; Hafenkran 3–4; Bekohlungskran 5–6 |
+| `pwm3` PCA9685, 1000 Hz | 0x42 | Gleichstrommotoren: Förderband 0–1; Haftmagnete Portalkran 2, Hafenkran 3, Bekohlung 4 (je ein Logic-Level-MOSFET mit Freilaufdiode) |
 | `mcp2` MCP23017 | 0x21 | Schiebebühne A0–A4, Klappbrücke B0–B5 |
-| `mcp3` MCP23017 | 0x22 | Portalkran A0–A4, Brückenkran fahren B0–B4 |
+| `mcp3` MCP23017 | 0x22 | Portaldrehkran A0–A4, Brückenkran fahren B0–B4 |
 | `mcp4` MCP23017 | 0x23 | Laufkatze A0–A4, Bahnübergang LEDs A5–A6, Kontakte A7/B6/B7, Ampel B0–B5 |
+| `mcp5` MCP23017 | 0x24 | Portalkran fahren A0–A4, Katze B0–B4; Hafenkran fahren A5–A7, B5, Hall B6 |
 | `pi` GPIO | – | Endschalter Seilbahnen 20, 21, 23, 24; Leuchtturm 18 |
 
 Die Adressen der Platinen stellt man mit den Lötbrücken A0–A2 ein. Servos und Motoren bekommen ein eigenes 5-V-Netzteil an V+ der PCA9685 (MG996R: mindestens 3 A), Masse gemeinsam mit dem Pi.
