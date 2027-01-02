@@ -518,6 +518,11 @@ class AccessoryTest(unittest.IsolatedAsyncioTestCase):
         cb = self.acc["CB"]
         await self.cmd(id="CB", action="magnet", value=1)
         await self.until(lambda: cb.data.get("magnet") == 1)
+        cs = self.acc["CS"]                      # Portalhubwagen im Car-System: Spreader und Magnet
+        labels = [c["label"] for c in cs.controls() if "Portalhubwagen" in c.get("row", "")]
+        self.assertEqual(labels, ["Heben", "Senken", "Magnet an", "Magnet aus"])
+        await self.cmd(id="CS", action="vehicle", args={"id": 15, "b": 7, "wert": 1})
+        await self.until(lambda: next(f for f in cs.data["fz"] if f["id"] == 15)["magnet"] == 1)
         bagger = self.acc["SRB"]
         await self.cmd(id="SRB", action="set", value=40, args={"arg": "rad"})
         await self.until(lambda: bagger.data.get("rad") == 40)

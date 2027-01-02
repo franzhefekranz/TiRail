@@ -1331,7 +1331,9 @@ class Esp32Device(Accessory):
                 "containerbruecke": {"portal": 0, "katze": 0, "hub": 0, "magnet": 0},
                 "carsystem": {"ladeplatz": 0, "fz": [
                     {"id": 1, "akku": 3900, "z": 0, "noetig": 0, "laden": 0, "bus": 1, "tempo": 60},
-                    {"id": 2, "akku": 3500, "z": 1, "noetig": 1, "laden": 1, "bus": 0, "tempo": 50}]},
+                    {"id": 2, "akku": 3500, "z": 1, "noetig": 1, "laden": 1, "bus": 0, "tempo": 50},
+                    {"id": 15, "akku": 3800, "z": 1, "noetig": 0, "laden": 0, "bus": 0, "tempo": 50,
+                     "art": 1, "magnet": 0, "hoehe": 100}]},
                 }.get(self.profile, {})
 
     def _sim_apply(self, path: str, args: dict):
@@ -1354,6 +1356,10 @@ class Esp32Device(Accessory):
                         f["z"] = 0
                     elif b == 2:
                         f["z"] = 1
+                    elif b == 6 and f.get("art") == 1:
+                        f["hoehe"] = int(args.get("wert", 0))
+                    elif b == 7 and f.get("art") == 1:
+                        f["magnet"] = int(args.get("wert", 0))
                     if "laden" in args:
                         f["laden"] = int(args["laden"])
 
@@ -1443,6 +1449,16 @@ class Esp32Device(Accessory):
                       ctl_button("Laden", "vehicle", None, row=row,
                                  args={"id": f["id"], "laden": 0 if f.get("laden") else 1},
                                  active=bool(f.get("laden")))]
+                if f.get("art") == 1:                      # Portalhubwagen (TiH0): Spreader und Haftmagnet
+                    krow = f"Portalhubwagen {f['id']} · Spreader {f.get('hoehe', 0)} % · Magnet {'an' if f.get('magnet') else 'aus'}"
+                    c += [ctl_button("Heben", "vehicle", None, row=krow, args={"id": f["id"], "b": 6, "wert": 100},
+                                     active=f.get("hoehe", 0) >= 95),
+                          ctl_button("Senken", "vehicle", None, row=krow, args={"id": f["id"], "b": 6, "wert": 0},
+                                     active=f.get("hoehe", 100) <= 5),
+                          ctl_button("Magnet an", "vehicle", None, row=krow, args={"id": f["id"], "b": 7, "wert": 1},
+                                     active=bool(f.get("magnet"))),
+                          ctl_button("Magnet aus", "vehicle", None, row=krow, args={"id": f["id"], "b": 7, "wert": 0},
+                                     active=not f.get("magnet"))]
             return c
         return [ctl_button(b.get("label", b.get("path", "?")), "http", None,
                            args={"path": b.get("path", "/"), "args": b.get("args", {})})
@@ -1487,8 +1503,8 @@ class Esp32Device(Accessory):
     async def do_all(self, value=1):
         await self.http("/alle", {"b": int(_num(value, 1))})
 
-    async def do_vehicle(self, id=1, b=None, laden=None, tempo=None):
-        await self.http("/cmd", {"id": int(_num(id, 1)), "b": b, "laden": laden, "tempo": tempo})
+    async def do_vehicle(self, id=1, b=None, laden=None, tempo=None, wert=None):
+        await self.http("/cmd", {"id": int(_num(id, 1)), "b": b, "laden": laden, "tempo": tempo, "wert": wert})
 
 
 # ==========================================================================

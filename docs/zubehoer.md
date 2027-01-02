@@ -180,6 +180,7 @@ Schaufelradbagger, Containerbrücke und Car-System-Zentrale haben einen eigenen 
 - Damit der Pi die Geräte erreicht, müssen sie im selben WLAN sein: in den Sketches `WLAN_SSID` und `WLAN_PASS` eintragen. Das eigene Netz des ESP32 bleibt zusätzlich bestehen. Die Namen `bagger.local`, `containerbruecke.local` und `carsystem.local` kommen über mDNS; geht das im Heimnetz nicht, die IP-Adresse eintragen (steht im seriellen Monitor).
 - **Car-System:** Im Heimnetz bestimmt der Router den Funkkanal, auch für ESP-NOW zu den Fahrzeugen. Im Router einen festen Kanal einstellen und denselben als `CS_KANAL` in `carsystem_protokoll.h` eintragen. Die Zentrale meldet im seriellen Monitor, wenn die Kanäle nicht passen.
 - **Bagger:** Fahren geht nur, solange die Taste gedrückt ist. Kommt 1 s lang kein Befehl, hält der Bagger von selbst an (Totmann im Sketch).
+- **Portalhubwagen (Car-System):** Er meldet sich bei der Car-System-Zentrale als eigene Fahrzeugart. TiRail zeigt für ihn zusätzlich „Heben“, „Senken“ und den Haftmagneten. Braucht die Zentrale mit dem Protokoll ab TiH0 v1.4 (Felder `art` und `kran`); ältere Fahrzeuge laufen unverändert weiter.
 - **Containerbrücke:** Positionen P1–P6 werden auf ihrer eigenen Bedienseite gespeichert. Die Umschlag-Tasten in TiRail stellt man mit `transfers` ein, z. B. `[[1, 2], [2, 1]]`.
 
 ## Ohne TiRail
